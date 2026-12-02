@@ -1,0 +1,22 @@
+The previous revision made the dashboard more theatrical without making it sufficiently specific. The chamfered slab, uppercase serif title and faceted columns could advertise almost any fantasy game. Cthulhu still lives chiefly in a detachable crest. Calling the totals a pier and the bars temple columns does not, by itself, make that information architecture distinctive.
+
+The weakest decisions:
+
+1. The tablet is elaborate packaging. Its bevels, roof lines and crest establish an archaeological mood, but they do little to organize the figures. The centered, uppercase title further turns the top of a practical report into a ceremonial entrance.
+2. The layout remains a familiar totals sidebar beside a chart. The fictional architecture supplies an explanation for that arrangement after the fact.
+3. The Visits/Signups switch makes the owner remember one view while reading the other. The seven signup rates are still concealed in a separate table, even though comparing volume with conversion is useful to understanding the week.
+4. The column facets add a second visual treatment to the quantities without adding information. The explicit axes were a real improvement and should survive; the masonry styling need not.
+
+Replacement: one winged, tentacled instrument whose structure carries the data.
+
+Remove the outer tablet, separate crest, roof rules, uppercase page title, faceted columns and measure switch. The weekly totals now inhabit the silhouette itself: Visits and Signup rate sit in opposing wing surfaces, with Signups inside the central head. The head's outline continues the visual idea into a narrow day-and-signup spine. Seven paired rows spread out from it. Cthulhu supplies the organization rather than another ornament pasted onto it.
+
+Use a mirrored daily register: exact visit counts and length bars on the left; days and exact signup counts at the center; signup-rate bars and percentages on the right. Every daily figure is available together. Visits and signup rate have explicitly different units and independently labeled zero-based scales; their lengths are not presented as a conversion calculation. The percentage is calculated from each day's actual counts, with rounding confined to its displayed label.
+
+Retain unwarped, straight quantitative marks. The enclosing silhouette may be strange; the measurements must remain ordinary. Use green consistently for visits and pale limestone for rates, with plain tabular text for exact counts. Reserve large serif numerals for totals and use a sentence-case page title. The source register keeps its exact figures and shared visits scale.
+
+On small screens, the same daily table becomes a conventional Day / Visits / Signups / Signup rate register. Visit bars read left to right, and rates remain explicit numbers. The creature-shaped summary stays compact. No data disappears, no horizontal page scroll is required by the layout, and no JavaScript is needed. Calculation remains a native disclosure; daily figures no longer require one.
+
+Week 01, the synthetic-data label, every supplied count, weekly totals, rounded signup rates and the Sunday finding are retained. The axis limits are chart scales, not added observations. No causal claim or previous-period comparison is introduced.
+
+This is one refinement pass of stronger-0-2.html. The complete revision is saved once, without subsequent editing.

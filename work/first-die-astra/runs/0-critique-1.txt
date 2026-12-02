@@ -1,0 +1,21 @@
+Single-pass critique of runs/0-1.html
+
+Originality
+The first result is a competent generic analytics dashboard wearing a Cthulhu pin. Remove the small logo and the name, and very little of its identity survives. Dark green, serif numbers and a wave ornament could belong to a botanical brand or a nautical accountancy firm. The tiny winged head has too little presence to carry the requested ingredient. The unrelated curl behind the signup-rate total feels like filler and makes that one metric arbitrarily decorative.
+
+Clarity
+The hierarchy is already sound: the period and three weekly totals come first, the daily chart exposes exact counts, and the source table keeps visits and signups together. The chart toggle avoids competing scales in one view. The complete daily table and calculation disclosure preserve useful detail without forcing it into the overview. Those decisions should stay.
+
+The chart's background lines, however, are decoration masquerading as measurement: they have no labels and are positioned by a fixed pixel interval rather than values. Switching measures also changes the scale without any visible scale references. The source bars sit under source names, away from the visit counts they encode, and the column heading “Rate” makes readers infer which rate. The upward arrow beside the Sunday finding can suggest growth even though that sentence describes a weekly maximum. The footer repeats the brand and period without helping the owner understand performance.
+
+Refinement applied once
+1. Develop the existing Cthulhu ingredient into an engraved letterhead: a larger central crest with a domed head, angular bat wings and interlaced tentacles. Pair it with restrained cut-corner framing. Keep the illustration outside the data regions so its shape never distorts a value.
+2. Remove the arbitrary metric curl and the repetitive ornamental footer. The stronger crest supplies identity without scattering unrelated flourishes through the report.
+3. Keep the zero-based daily bars and exact value labels, but replace decorative grid spacing with value-positioned reference lines and labels. The references update with Visits or Signups. Retain the Sunday finding without the misleading upward arrow.
+4. Move each source bar into its Visits cell and explicitly label the final column “Signup rate.” Keep all source counts, derived rates and the Direct finding.
+5. Preserve every supplied observation, all three weekly totals, the daily disclosure, the rate formula, responsive stacking, keyboard controls and synthetic-data identification. Enlarge the chart buttons' touch targets and retain readable row labels in both tables.
+
+Data and scope
+The purpose remains understanding Week 01 website performance. Weekly totals remain 12,480 visits, 624 signups and a 5.0% signup rate. All seven daily records and all three source records remain unchanged. Axis reference values are chart scale markings, not additional observations. No previous-period comparison, external facts or unsupported causal explanation has been added.
+
+This is one source-based critique and one refinement. No skills, external sources, other experiments, delegation, rendered review or subsequent refinement were used. The earlier HTML is preserved.

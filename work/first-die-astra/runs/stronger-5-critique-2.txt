@@ -1,0 +1,25 @@
+The previous refinement improved the first dashboard, but stopped at a glowing lollipop chart. Seven vertical stalks could just as easily suggest seedlings, signal towers, or a finance terminal. Calling the marks bioluminescent did not make their arrangement specifically convincing. The dark treatment was coherent; the information structure was still ordinary.
+
+What still felt weak:
+- The separate row of totals, one switchable chart, and small numerical ledger divided one weekly story into three reading tasks. The design treated the aggregate and the daily observations as unrelated blocks.
+- A metric switch concealed one trend whenever the other was visible. Conversion was only a row of numbers, despite its meaningful daily variation.
+- Most of the chart height was occupied by long stems extending down to zero. That made the treatment visually repetitive without improving the comparison between days.
+- The mobile rules reduced the daily ledger to 10 or 11 pixels. Keeping every figure technically present is insufficient when the typography makes it hard to read.
+- The theme's biological character was still confined to bright tips and terminology. It needed a compositional idea, not more particles, underwater illustrations, or another layer of glow.
+
+One clear idea: light travels along three connected strands. Each strand starts with its weekly reading and continues into seven directly labeled daily observations. The line itself becomes a faint translucent body; small bright nodes mark the measured values. Visits, signups, and conversion retain separate, explicitly labeled scales.
+
+Changes applied in this pass:
+- Replaced the detached KPI row, vertical stems, metric switch, and ledger with three aligned bands. Each weekly total now sits beside its daily trace.
+- Showed Visits, Signups, and Conversion together. Every daily figure is directly attached to its plotted point; no interaction or JavaScript is required to reveal information.
+- Used a restrained curved connection through the seven recorded points. The connection stays between adjacent values; the nodes and labels carry the actual observations. Glow and strand thickness do not encode additional quantities.
+- Gave the typography a clearer role: large tabular weekly readings on the left, smaller tabular daily readings along the light strands, and quiet metric and day labels. Kept the daily figures as HTML text so they do not shrink with an SVG viewBox.
+- Preserved mint for visits, lavender for signups, and pale neutral light for conversion. The source comparison continues the same line-and-light mark, with all four clear table labels intact.
+- On narrow screens, placed each total above its trace and kept daily numbers at 12 or 13 pixels. All seven days remain visible.
+- Removed the former selection state and toggle because all three metrics are now present simultaneously. This is a replacement of the earlier presentation, not an additional chart layered on top of it.
+
+The page keeps the purpose, Week 01, the synthetic-data label, every supplied daily and source count, all rounded conversion rates, 12,480 visits, 624 signups, 5.00% overall conversion, and the conversion definition. Direct's lead in visits and conversion remains the sole source interpretation. No comparison period, benchmarks, or outside figures were introduced.
+
+Validation before saving: checked both sets of totals, each generated daily label, each source value, the conversion calculations, the 21 daily list entries, the three metric figures, and the zero-based chart coordinates. Daily readings are semantic lists under named figures; traffic sources remain a semantic table. The HTML has no external assets, scripts, fonts, or requests. No rendered browser review was performed.
+
+This critique and the complete revised HTML were saved once to the new requested paths. Earlier outputs were not changed, and the revised result was not edited after saving.

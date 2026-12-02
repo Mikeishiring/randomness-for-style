@@ -37,6 +37,10 @@ Applied in order. A later criterion only separates versions the earlier ones lef
 3. The four versions of each pair were laid side by side on a contact sheet with those measurements and the share of pixels changed from the previous version. A text diff listed the copy each pass added or removed.
 4. Each pair was judged from its sheet, with full-resolution crops where the sheet left the call open. The original track was judged first; the stronger and newer tracks were judged against the same rubric, with the original picks as calibration.
 
+## First die
+
+`firstDie` holds the same kind of pick for the first die's own one-ingredient runs (`work/first-die-astra/`), keyed `first-0` to `first-5`, on the original and stronger tracks; the newer model has none. They were judged with the same rubric and method as the pairs, after the pairs, and are shown only between the first and second throw.
+
 ## Showcase
 
 `showcase` lists six original-track pairs, best first, each with a short phrase. A first-time visitor's first roll may land on one of them; every roll after that stays random, and nothing in the recorded experiment changes.

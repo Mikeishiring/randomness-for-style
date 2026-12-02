@@ -42,7 +42,15 @@ send('pointerdown');send('pointerup',{clientX:170,clientY:110});send('click');as
 // Arrow keys deliberately turn; Enter remains a random roll.
 send('keydown',{key:'ArrowRight'});assert.equal(choices.length,priorChoices+1);assert.deepEqual(moves.at(-1).slice(2),[94,0]);
 send('keydown',{key:'ArrowUp'});assert.deepEqual(moves.at(-1).slice(2),[0,-94]);
-send('click',{detail:0});assert.equal(calls.length,priorCalls+1);
+send('click',{detail:0});assert.equal(calls.length,priorCalls+1);assert.equal(calls.at(-1)[1],undefined,'a keyboard throw is never wound up');
+// Holding still winds the throw up; a tap stays an ordinary throw, and moving off it picks the die up instead.
+{const frames=[];context.requestAnimationFrame=fn=>{frames.push(fn);return frames.length;};context.cancelAnimationFrame=()=>{frames.length=0;};const tick=ms=>{now+=ms;frames.splice(0).forEach(fn=>fn(now));};
+ send('pointerdown');tick(100);send('pointerup');send('click');assert.equal(calls.at(-1)[1],undefined,'a tap is not wound up');
+ send('pointerdown');tick(120);assert.equal(button.dataset.charging,undefined,'nothing happens in the first beat of a hold');tick(300);assert.equal(button.dataset.charging,'true','held still, the die winds up');
+ const mid=parseFloat(button.style.values['--charge']);assert.ok(mid>0&&mid<1,'gradually');tick(800);assert.equal(button.style.values['--charge'],'1.000');
+ send('pointerup');assert.equal(button.dataset.charging,undefined);assert.equal(button.style.values['--charge'],'0');send('click');assert.equal(calls.at(-1)[1].strength,1,'and the release throws at full strength');
+ send('pointerdown');tick(400);send('keydown',{key:'Escape'});assert.equal(button.dataset.charging,undefined,'Escape lets go of a wound-up die');send('pointerup');send('click');
+ delete context.requestAnimationFrame;delete context.cancelAnimationFrame;}
 motion.matches=true;motion.handlers.forEach(fn=>fn());send('pointerdown');send('pointermove',{clientX:20},300);send('pointerup',{clientX:20},150);assert.equal(choices.length,priorChoices+3);
 send('pointerdown');document.hidden=true;document.onHidden();assert.equal(button.dataset.pressed,undefined);assert.equal(button.captured.size,0);assert.ok(settles.length>0);
 console.log('PASS: click; a press that leaves a flying die alone; slow two-axis choice; an unchanged face that rolls instead of doing nothing; velocity/intensity and reversal; vertical touch gesture; hold-to-choose; no duplicate activation; capture/cancel/Escape/outside release; keyboard; reduced-motion action; hidden cleanup. Event doubles, not a real-device gesture test.');

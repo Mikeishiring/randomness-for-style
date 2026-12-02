@@ -44,9 +44,17 @@ try{if(typeof localStorage!=='undefined')JSON.parse(localStorage.getItem('found-
 let passes=params.get('passes')==='1';
 document.documentElement.dataset.passes=String(passes);
 function plainItem(){return currentBaseline().steps[0];}
+// On the earlier model's tracks the first throw shows its die's own page: a later one-shot made with that one
+// ingredient. The newer model has none, so there the page still borrows the face the waiting die shows.
+// It has its own refinement passes on each of those tracks, so it is shown and refined like a pair until then.
+function firstDieRun(){return secondWaits&&!introMode&&typeof FIRST_DIE!=='undefined'?FIRST_DIE[method]?.[a]??null:null;}
+function firstDieItem(){return firstDieRun()?.steps[stage-1]??null;}
+// The versions on screen: the first die's own while the second waits, otherwise the pair's.
+function shownSteps(){return firstDieRun()?.steps??selected.steps;}
 // One throw adds one ingredient. After the first, the second die comes in at rest and waits to be thrown. Every
-// saved page used two ingredients, so until then the page pairs the first ingredient with the face that die
-// happens to show, and the sentence above the page says so: its second gap stays open, naming that face.
+// pair's saved page used two ingredients; until the second throw the page is the first die's own one-ingredient
+// page where there is one (firstDieItem). Otherwise it pairs the first ingredient with the face that die happens
+// to show, and the sentence above the page says so: its second gap stays open, naming that face.
 let secondWaits=false;
 // Once both ingredients are in, a tag says the dice can be thrown again; the next throw retires it.
 let againHint=false;
@@ -96,7 +104,9 @@ const storyBeats=[
  ['And again.','More distinct, or just more?']
 ];
 function storyFor(value){
- if(value>1&&sameReport(selected.steps[value-1],selected.steps[value-2]))return ['No change this pass.','The same prompt ran again; the model kept the last result.'];
+ const steps=shownSteps();
+ if(value>1&&sameReport(steps[value-1],steps[value-2]))return ['No change this pass.','The same prompt ran again; the model kept the last result.'];
+ if(firstDieRun())return value===1?['Now add randomness.','Same prompt, plus one ingredient.']:[storyBeats[value][0],storyBeats[value][1].replace('both ingredients','the ingredient')];
  return storyBeats[value];
 }
 function showStory(){
@@ -286,14 +296,14 @@ function updatePointer(delay=0){
 // added to the prompt, both ingredients in it, the die that just changed underlined. Tapping it opens the
 // whole one-shot prompt with that line marked.
 // What a push asks, in the prompt's own words: the opening sentence of the refinement prompt, exactly as sent.
-function pushAsk(){return String(selected.steps[stage-1]?.prompt||'').split(/(?<=[.!?])\s+/)[0];}
+function pushAsk(){return String(shownSteps()[stage-1]?.prompt||'').split(/(?<=[.!?])\s+/)[0];}
 const PUSH_TIMES=['','once','twice','three times'];
 function promptLineState(){
  if(view!=='dice')return null;
  // On the plain page the sentence is already there, with its two gaps: each die fills one.
  if(introMode)return {pending:true};
  const pushes=passes?stage-1:0;
- return {a:INGREDIENTS_A[a],b:secondWaits?null:INGREDIENTS_B[b],held:secondWaits?INGREDIENTS_B[b]:null,changed:lastEvent?.kind==='swap'||lastEvent?.kind==='choose'?lastEvent.index:null,pushes,same:pushes>0&&sameReport(selected.steps[stage-1],selected.steps[stage-2]),ask:pushes>0?pushAsk():'',fresh:lastEvent?.kind==='pair'?0:lastEvent?.kind==='second'?1:null};
+ return {a:INGREDIENTS_A[a],b:secondWaits?null:INGREDIENTS_B[b],held:secondWaits&&!firstDieItem()?INGREDIENTS_B[b]:null,changed:lastEvent?.kind==='swap'||lastEvent?.kind==='choose'?lastEvent.index:null,pushes,same:pushes>0&&sameReport(shownSteps()[stage-1],shownSteps()[stage-2]),ask:pushes>0?pushAsk():'',fresh:lastEvent?.kind==='pair'?0:lastEvent?.kind==='second'?1:null};
 }
 let promptLineKey='';
 function renderPromptLine(){
@@ -306,6 +316,7 @@ function renderPromptLine(){
  // The line is a recipe: the same data, plus what each die added, each ingredient a token in its die's colour
  // with the picture from the face that came up.
  const plus=()=>part('span',' + ','prompt-plus');
+ const pushLine=state=>{const push=part('span','','prompt-push');push.append(part('span','Then asked, '+PUSH_TIMES[state.pushes]+': ','prompt-line-label'),part('span',state.ask.replace(/[.!?]$/,'')+'…'));if(state.same)push.append(part('em',' This pass changed nothing.'));return push;};
  const token=(index,value,name,tag,className,fill)=>{const node=part(tag,name,className,fill?'fill':'');node.dataset.die=String(index);if(node.insertAdjacentHTML&&typeof diePicture==='function')node.insertAdjacentHTML('afterbegin',diePicture(index,value));return node;};
  if(state.pending){
   // Each sentence of the lead stays whole, so a narrow screen breaks between them.
@@ -316,6 +327,13 @@ function renderPromptLine(){
  }
  // One die thrown: its ingredient is in. The second gap stays open and names the face the waiting die shows,
  // because the saved page on screen was made with it. A word a throw brings drops in; nothing is underlined.
+ if(state.b===null&&state.held===null){
+  const parts=[part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),gap()];
+  if(state.pushes>0)parts.push(pushLine(state));
+  line.replaceChildren(...parts);
+  line.setAttribute('aria-label','Same data, redesigned with '+state.a+'.'+(state.pushes>0?' Then asked, '+PUSH_TIMES[state.pushes]+': '+state.ask+(state.same?' This pass changed nothing.':''):'')+' Throw the second die to add another ingredient.');
+  return;
+ }
  if(state.b===null){
   line.replaceChildren(part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),token(1,b,state.held,'span','prompt-gap prompt-held',state.fresh===0));
   line.setAttribute('aria-label','Same data, redesigned with '+state.a+' and, until the second die is thrown, the face it shows: '+state.held+'.');
@@ -323,12 +341,7 @@ function renderPromptLine(){
  }
  const parts=[part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),token(1,b,state.b,'b','',state.changed===1||state.fresh!==null)];
  // After a push, a second line says what was asked: the same sentence each time, so only the count changes.
- if(state.pushes>0){
-  const push=part('span','','prompt-push');
-  push.append(part('span','Then asked, '+PUSH_TIMES[state.pushes]+': ','prompt-line-label'),part('span',state.ask.replace(/[.!?]$/,'')+'\u2026'));
-  if(state.same)push.append(part('em',' This pass changed nothing.'));
-  parts.push(push);
- }
+ if(state.pushes>0)parts.push(pushLine(state));
  line.replaceChildren(...parts);
  line.setAttribute('aria-label','Same data, redesigned with '+state.a+' and '+state.b+'.'+(state.pushes>0?' Then asked, '+PUSH_TIMES[state.pushes]+': '+state.ask+(state.same?' This pass changed nothing.':''):'')+' Show the whole prompt.');
 }
@@ -436,6 +449,8 @@ function pressRefine(impact){
 function nextExperimentStep(){
  promptPeeks.forEach(peek=>peek.close());
  if(introMode){fireNextButton();roll();}
+ // A one-ingredient page has no passes of its own: the action throws the second die instead.
+ else if(firstDieRun()&&(!passes||stage>=4)){fireNextButton();roll(1);}
  else if(stage<4&&!pairKept()){const impact=reportImpactFor(()=>setAttempt(stage+1));pressRefine(impact);}
  else{fireNextButton();stage=1;comparing=false;roll();}
 }
@@ -667,9 +682,9 @@ function renderRail(){
   const button=$('#stage-'+n);button.setAttribute('aria-pressed',String(n===value));button.setAttribute('data-done',String(n<value));
   button.disabled=introMode&&n>1;
  }
- const kept=pairKept(),refining=!introMode&&stage<4&&!kept;
+ const kept=pairKept(),lone=!!firstDieRun(),refining=!introMode&&stage<4&&!kept;
  // Each pass pushes the same pair further: more distinct, not necessarily better, so the button says push.
- const label=introMode?'Add randomness':kept?'Roll a new pair':stage===1?'Critique and redo':stage<4?'Again':'Roll a new pair';
+ const label=introMode||lone&&stage>=4?'Add randomness':kept?'Roll a new pair':stage===1?'Critique and redo':stage<4?'Again':'Roll a new pair';
  // After the last pass the question has the stage: the action waits, quiet, until a version is kept.
  $('#experiment-next').dataset.wait=String(!introMode&&stage===4&&!kept);
  $('#experiment-next').dataset.passes=String(introMode?0:stage-1);
@@ -685,14 +700,14 @@ if(typeof reportWaiters!=='undefined')reportWaiters.push(()=>renderCritique());
 function renderResult(){
  quietBeforeAfterHint();stopBeforeAfterTween();releaseBeforeSection();
  const container=$('#report-view');container.classList.toggle('comparing',comparing);
- const current=introMode?plainItem():selected.steps[stage-1];
+ const lone=firstDieRun(),current=introMode?plainItem():shownSteps()[stage-1];
  // "Other" is each track's one alternative: the earlier model's two prompts compare with each
  // other from a shared one-shot; the newer model compares with the earlier original-prompt run.
- const other=(method==='original'?STRONGER_EXPERIMENT:EXPERIMENT).runs.find(run=>run.id===selected.id).steps[stage-1];
+ const other=lone?FIRST_DIE[method==='original'?'stronger':'original'][a].steps[stage-1]:(method==='original'?STRONGER_EXPERIMENT:EXPERIMENT).runs.find(run=>run.id===selected.id).steps[stage-1];
  const currentLabel=method==='newer'?'Newer model':method==='stronger'?'Stronger prompt':'Original prompt';
  const otherLabel=method==='newer'?'Earlier model':method==='stronger'?'Original prompt':'Stronger prompt';
  let entries=[{item:current,label:''}];
- const pairName=INGREDIENTS_A[a]+' × '+INGREDIENTS_B[b];
+ const pairName=lone?INGREDIENTS_A[a]:INGREDIENTS_A[a]+' × '+INGREDIENTS_B[b];
  if(comparing&&comparison==='plain')entries=[{item:plainItem(),label:'No dice'},{item:current,label:passes&&stage>1?pairName+' \u00b7 +'+(stage-1):pairName}];
  if(comparing&&comparison==='other')entries=stage===1&&method!=='newer'?[{item:current,label:'Shared one-shot'}]:method==='original'?[{item:current,label:currentLabel},{item:other,label:otherLabel}]:[{item:other,label:otherLabel},{item:current,label:currentLabel}];
  if(introMode)entries=[{item:current,label:''}];
@@ -700,7 +715,7 @@ function renderResult(){
  container.dataset.passes=String(!introMode&&entries.length===1?stage-1:0);
  showReports(container,entries);
  renderBeforeAfter();
- $('#pair-title').textContent=introMode?'No ingredients':selected.label;
+ $('#pair-title').textContent=introMode?'No ingredients':lone?INGREDIENTS_A[a]:selected.label;
  $('#compare').disabled=introMode;
  $('#compare').setAttribute('aria-pressed',String(comparing));
  $('#compare').setAttribute('aria-label',comparing&&comparison==='other'?(method==='newer'?'Compare model generations':'Compare refinement prompts'):'Compare with no ingredients');
@@ -709,9 +724,9 @@ function renderResult(){
  $('#method-original').setAttribute('aria-pressed',String(method==='original'));$('#method-stronger').setAttribute('aria-pressed',String(method==='stronger'));$('#method-newer').setAttribute('aria-pressed',String(method==='newer'));
  $('#model-toggle').setAttribute('aria-pressed',String(method==='newer'));$('#passes-toggle')?.setAttribute('aria-pressed',String(passes));
  $('#method-note').hidden=stage!==1;
- $('#method-note').textContent=method==='newer'?'Same prompts, a newer model, its own one-shot.':'Both prompts start from this one-shot.';
+ $('#method-note').textContent=method==='newer'?'Same prompts, a newer model, its own one-shot.':lone?'One ingredient, made later for the first throw.':'Both prompts start from this one-shot.';
  renderRail();
- showPrompt($('#current-prompt'),current.prompt,!introMode&&stage===1?`Combine ${INGREDIENTS_A[a]} and ${INGREDIENTS_B[b]} into a distinct visual identity.`:'');
+ showPrompt($('#current-prompt'),current.prompt,!introMode&&stage===1?lone?current.ingredient:`Combine ${INGREDIENTS_A[a]} and ${INGREDIENTS_B[b]} into a distinct visual identity.`:'');
  $('#prompt-title').textContent=introMode?'Prompt, no ingredients':stage===1?'One-shot prompt':'Refinement prompt';
  $('#copy-prompt').textContent=stage===1?'Copy with data':'Copy prompt';
  renderCritique(current);
@@ -761,8 +776,8 @@ function renderFoundMap(){
   const dot=document.createElement('button');dot.type='button';dot.className='found-dot';dot.dataset.pair=run.id;dot.title=run.label;dot.setAttribute('aria-label',run.label);
   dot.addEventListener('click',event=>{event.stopPropagation?.();selectPair(currentExperiment().runs.find(item=>item.id===run.id));});map.append(dot);
  }
- if(!introMode&&!found.has(selected.id)){found.add(selected.id);try{if(typeof localStorage!=='undefined')localStorage.setItem('found-pairs',JSON.stringify([...found]));}catch{}celebrateFound(selected.id);}
- for(const dot of map.children){dot.dataset.found=String(found.has(dot.dataset.pair));dot.setAttribute('aria-current',String(!introMode&&dot.dataset.pair===selected.id));}
+ if(!introMode&&!firstDieItem()&&!found.has(selected.id)){found.add(selected.id);try{if(typeof localStorage!=='undefined')localStorage.setItem('found-pairs',JSON.stringify([...found]));}catch{}celebrateFound(selected.id);}
+ for(const dot of map.children){dot.dataset.found=String(found.has(dot.dataset.pair));dot.setAttribute('aria-current',String(!introMode&&!firstDieItem()&&dot.dataset.pair===selected.id));}
  map.setAttribute('aria-label',found.size+' of '+EXPERIMENT.runs.length+' combinations found');
 }
 $('#found-map')?.addEventListener?.('click',()=>{const open=$('#atlas-body').hidden;setAtlasOpen(open);if(open)$('#atlas').scrollIntoView?.({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
@@ -776,7 +791,7 @@ function syncMatrix(){
  });
 }
 function render(sync=true){
- a=selected.a;b=selected.b;if(!passes)stage=shownStage(selected);stage=Math.min(stage,selected.steps.length);renderFoundMap();
+ a=selected.a;b=selected.b;{const shown=firstDieRun()??selected;if(!passes)stage=shownStage(shown);stage=Math.min(stage,shown.steps.length);}renderFoundMap();
  const journey=introMode?'original':'ingredients',previousJourney=document.documentElement.dataset.journey;
  document.documentElement.dataset.journey=journey;$('#reset').hidden=journey==='original';
  // In the plain step the dice are away; they keep their last names so an exit never shows placeholder labels.
@@ -795,7 +810,7 @@ function render(sync=true){
  const second=!introMode,hadSecond=document.documentElement.dataset.second;
  document.documentElement.dataset.second=String(second);
  if(hadSecond!==undefined&&hadSecond!==String(second)&&view==='dice')moveDice(second,[1],second?SECOND_DIE_WAIT:0);
- $('#status').textContent=introMode?'The report with no ingredients. Throw the die to add one.':secondWaits?selected.label+'. The second die has not been thrown yet: throw it to change its ingredient.':selected.label+'. '+attemptName(stage)+'.';
+ $('#status').textContent=introMode?'The report with no ingredients. Throw the die to add one.':firstDieItem()?INGREDIENTS_A[a]+'. One ingredient so far: throw the second die to add another.':secondWaits?selected.label+'. The second die has not been thrown yet: throw it to change its ingredient.':selected.label+'. '+attemptName(stage)+'.';
 }
 function selectPair(run){settlePresentation();introMode=false;secondWaits=false;againHint=false;lastEvent={kind:'pick'};ingredientsChosen=true;cancelDiceRoll();selected=currentExperiment().runs.find(item=>item.id===run.id);render();}
 function chooseDieFace(index,value){
@@ -848,9 +863,9 @@ function warmReports(){
   const runs=currentExperiment().runs,find=(a,b)=>runs.find(run=>run.a===a&&run.b===b),items=[];
   if(introMode){
    upcoming.intro??=introPair();
-   {const run=find(...upcoming.intro);if(run)items.push(run.steps[(passes?1:shownStage(run))-1]);}
+   {const run=find(...upcoming.intro),lone=method!=='newer'&&typeof FIRST_DIE!=='undefined'?FIRST_DIE[method]?.[upcoming.intro[0]]:null;if(lone)items.push(lone.steps[(passes?1:shownStage(lone))-1]);else if(run)items.push(run.steps[(passes?1:shownStage(run))-1]);}
   }else{
-   if(passes&&stage<4)items.push(selected.steps[stage]);
+   if(passes&&stage<4)items.push(shownSteps()[stage]);
    [0,1].forEach(i=>{
     const current=i?selected.b:selected.a;
     if(upcoming.faces[i]===null||upcoming.faces[i]===current)upcoming.faces[i]=nextIngredient(i,current);
@@ -876,8 +891,8 @@ const KEEP_LABELS=['No dice','Dice','+1','+2','+3'];
 function keepVersions(){return [{stage:0,label:'No dice',item:currentBaseline().steps[0]},...selected.steps.map((item,index)=>({stage:index+1,label:['Dice','+1','+2','+3'][index],item}))];}
 function renderKeep(){
  const panel=$('#keep'),list=$('#keep-versions');
- if(view==='dice'&&!introMode&&stage===4&&keep.pair!==selected.id){keep.pair=selected.id;keep.pick=null;}
- const show=passes&&view==='dice'&&!introMode&&keep.pair===selected.id;
+ if(view==='dice'&&!introMode&&!firstDieRun()&&stage===4&&keep.pair!==selected.id){keep.pair=selected.id;keep.pick=null;}
+ const show=passes&&view==='dice'&&!introMode&&!firstDieRun()&&keep.pair===selected.id;
  panel.hidden=!show;panel.dataset.picked=String(show&&keep.pick!==null);if(!show)return;
  const key=selected.id+'|'+method;
  if(keep.built!==key){
@@ -927,7 +942,9 @@ function roll(index,gesture=null,forced=null){
  const announce=!introduce&&(index===0||index===1),filling=!introduce&&index===1&&secondWaits;againHint=filling;
  // The demo passes authored faces; every visitor roll stays random.
  if(introduce){const drawn=upcoming.intro??introPair();upcoming.intro=null;if(!forced)guidedIn=true;values[0]=forced?.[0]??drawn[0];values[1]=forced?.[1]??drawn[1];secondWaits=true;}
- else{indices.forEach(i=>{values[i]=forced?.[i]??takeUpcoming(i,values[i]);});if(indices.includes(1))secondWaits=false;}
+ // While the first die's own page is up, the face the second die drew has not been seen, so its first throw lands on
+ // it: a guided first visit still reaches its showcase pair.
+ else{const unseen=filling&&!!firstDieRun();indices.forEach(i=>{values[i]=forced?.[i]??(i===1&&unseen?values[1]:takeUpcoming(i,values[i]));});if(indices.includes(1))secondWaits=false;}
  selected=currentExperiment().runs.find(run=>run.a===values[0]&&run.b===values[1]);
  if(filling)lastEvent={kind:'second'};
  else if(announce){const i=indices[0];lastEvent={kind:'swap',index:i,name:i?INGREDIENTS_B[values[1]]:INGREDIENTS_A[values[0]]};}
@@ -956,7 +973,7 @@ $('#model-toggle').addEventListener('click',()=>changeMethod(method==='newer'?pr
 // About the experiment can bring the passes back: the action, the step track and the keep question.
 $('#passes-toggle')?.addEventListener('click',()=>{settlePresentation();passes=!passes;document.documentElement.dataset.passes=String(passes);if(!introMode)markReady();render();});
 $('#plain-method').addEventListener('change',event=>changeMethod(event.target.value==='newer'?'newer':event.target.value==='original'?'original':'stronger'));
-function setAttempt(value){if(introMode)return;settlePresentation();promoteRefine(false);lastEvent=null;const next=Math.round(Number(value));if(selected.steps[next-1]){stage=next;render(false);}}
+function setAttempt(value){if(introMode)return;settlePresentation();promoteRefine(false);lastEvent=null;const next=Math.round(Number(value));if(shownSteps()[next-1]){stage=next;render(false);}}
 $('#stage-0').addEventListener('click',()=>changeFrom($('#stage-0'),showBrief));
 for(let value=1;value<=4;value++)$('#stage-'+value).addEventListener('click',()=>{
  if(introMode){if(value===1)showIngredients();}
@@ -968,7 +985,7 @@ $('#reset').addEventListener('click',()=>{changeFrom($('#reset'),showBrief);$('#
 function settleControlMotion(){actionAnimations.forEach(animation=>animation.cancel());actionAnimations.clear();syncRailMarker();}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){settlePresentation();settleControlMotion();}});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{settlePresentation();settleControlMotion();});
-$('#copy-prompt').addEventListener('click',()=>copyText((introMode?currentBaseline().steps[0]:selected.steps[stage-1]).fullPrompt,$('#current-prompt'),$('#copy-status')));
+$('#copy-prompt').addEventListener('click',()=>copyText((introMode?currentBaseline().steps[0]:firstDieItem()??selected.steps[stage-1]).fullPrompt,$('#current-prompt'),$('#copy-status')));
 $('#refinement-prompt').textContent=EXPERIMENT.refinementPrompt;
 const exportPrompt=document.createElement('pre');exportPrompt.hidden=true;$('#export-status').after(exportPrompt);
 $('#copy-plain').addEventListener('click',()=>copyText(EXPERIMENT.plain.fullPrompt,exportPrompt,$('#export-status')));

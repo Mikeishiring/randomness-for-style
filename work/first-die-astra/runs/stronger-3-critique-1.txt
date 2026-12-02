@@ -1,0 +1,17 @@
+The first result puts a conventional analytics dashboard in a stationery costume. The folder tab, punched holes, rotated week box and paper shadow do almost all the work of saying “bureaucracy.” Remove them and the underlying arrangement is familiar: three metric cards, a chart beside a table, then another table. The ingredient has not sufficiently shaped the information architecture.
+
+The weakest decisions:
+
+1. The ornamental filing details compete with an otherwise sober record. The tilted week looks like a prop, and the holes have no relationship to the content. Their specificity is theatrical rather than functional.
+2. The large Georgia heading introduces an editorial voice while the small uppercase labels attempt an administrative one. The typography does not commit to a clear division between printed labels and entered figures.
+3. The daily chart spends nearly half the section repeating values already in the adjacent table. The toggle hides one useful comparison at a time. Unlabelled gridlines add chart furniture without an interpretable scale.
+4. The Sunday annotation states something the figures already establish. The outlined final bar adds a second emphasis treatment for the same finding.
+5. The section-number badges and isolated metric boxes feel like reusable dashboard components. They do not form a coherent document structure.
+
+Revision: a single ruled statistical return.
+
+The sheet now uses one continuous grid, with a narrow numbered margin locating its three parts. The period is a normal header field. Weekly totals occupy the first row of the form; daily and source records follow within the same ruled structure. Plain sans-serif labels read as printed form text, while monospaced figures read as entered values. There are no filing props, simulated approvals, stamps or invented reference numbers.
+
+Daily visits and signups each have an inline bar beside their exact figure, so both comparisons remain visible within the ledger. Bars use a common zero baseline and a separate maximum for each labelled metric column; they compare days within a column. The source bars retain their original meaning: share of all visits. Sunday keeps one restrained row highlight. The redundant annotation and chart toggle are removed.
+
+All supplied daily and source counts, the weekly totals, the existing two-decimal conversion figures and the clear metric labels are retained. The synthetic-data notice, conversion definition and print action remain. The HTML is self-contained, uses semantic tables, supports narrow screens and includes a print layout. This is one refinement pass; the saved result was not subsequently edited.

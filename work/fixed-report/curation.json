@@ -545,6 +545,72 @@
    "note": "+1 drew the source bars the one-shot left empty, while +2 shrank the signup bars to slivers on the visits scale and +3 rendered identically, all keeping CONV jammed into Monday’s 4.0%."
   }
  },
+ "firstDie": {
+  "original": {
+   "first-0": {
+    "pick": 3,
+    "reason": "crest set into the masthead",
+    "note": "+1 brought in the tentacled crest but with 10px chart axis labels, +2 set the crest into the header and lifted the labels to 11px, and +3 changed nothing."
+   },
+   "first-1": {
+    "pick": 1,
+    "reason": "terracotta bars",
+    "note": "Every version has 10px axis labels, so the floor is tied, and the passes only turned the red-figure bars black and reworded the notes under the chart."
+   },
+   "first-2": {
+    "pick": 3,
+    "reason": "forecast strip under the chart",
+    "note": "+1 cleared the one-shot’s slightly faint captions and +2 added a row of daily values under the line like a forecast strip, while +3 only added a conversion view."
+   },
+   "first-3": {
+    "pick": 3,
+    "reason": "numbered ledger sections",
+    "note": "The one-shot and +1 set table headers at 10px, +2 lifted every label to 11px with the numbered form sections intact, and +3 only added a conversion toggle."
+   },
+   "first-4": {
+    "pick": 2,
+    "reason": "red Sunday bar, pit wall",
+    "note": "+1 moved the stat row onto the black pit wall, kept the single red Sunday bar and lifted the one-shot’s 10px axis labels, while later passes only shuffled the header."
+   },
+   "first-5": {
+    "pick": 3,
+    "reason": "labelled glowing data points",
+    "note": "The one-shot’s thin trend line grew into a full chart at +1, +2 labelled each glowing point with its value, and +3 only added axis numbers to a generic glow dashboard."
+   }
+  },
+  "stronger": {
+   "first-0": {
+    "pick": 1,
+    "reason": "plain chart, readable labels",
+    "note": "+1 framed the page as a carved tablet with the crest but brought in 10px axis labels, and +2 and +3 turned the daily bars into horizontal rules with 9px scales."
+   },
+   "first-1": {
+    "pick": 2,
+    "reason": "Ariadne’s red thread",
+    "note": "+1 ran a red thread down the margin linking each section and kept a clean trend line at full size, while +2 and +3 turned the week into a vertical stepped thread that is harder to read."
+   },
+   "first-2": {
+    "pick": 3,
+    "reason": "forecast grid by day",
+    "note": "+1 laid the week out as forecast columns, +2 gave visits, signups and conversion a row each under the same day columns, and +3 only turned the sources table on its side."
+   },
+   "first-3": {
+    "pick": 1,
+    "reason": "typed ledger with bar chart",
+    "note": "Every version has 10px table headers, and the passes replaced the daily bar chart with rows of inline bars, a form grid that loses the week’s shape at a glance."
+   },
+   "first-4": {
+    "pick": 3,
+    "reason": "timing grid, Sunday flagged",
+    "note": "+1 turned the chart into a timing sheet of rows, +2 restored vertical bars inside a lap-time grid with Sunday flagged in yellow, and +3 changed nothing."
+   },
+   "first-5": {
+    "pick": 2,
+    "reason": "glowing lure stalks",
+    "note": "+1 drew each day as a glowing lure on a stalk with a daily table beneath, while +2 split the week into three small line charts with 10px axes and +3 only lightened the big numbers."
+   }
+  }
+ },
  "showcase": [
   {
    "pair": "5-3",

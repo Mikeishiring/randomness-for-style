@@ -1,0 +1,23 @@
+The previous revision is more coherent than the original, but it overcorrects into a spreadsheet. The pit-wall idea is still stronger in the week tile and lettering than in the presentation of the week's movement.
+
+1. The chronological story has been flattened into seven ordinary table rows. Visits and signups are adjacent, but their rise, Thursday dip and Sunday finish require scanning down two columns. A timing display should make those parallel changes immediately visible.
+
+2. The four-pixel bars are too timid to carry the visual comparison. They function largely as underlines beneath numbers. Their different scales are only explained in a closed disclosure, so full-length daily and source bars can look more directly comparable than they are.
+
+3. Week 01 consumes 22% of the totals band and receives the loudest color. It is context, not the result. That allocation also squeezes the actual totals on narrow screens. Sunday then competes for the same bright accent.
+
+4. Repeating the same ruled table structure for time and acquisition sources makes the page orderly but indiscriminate. These datasets answer different questions: how performance moved, and which sources contributed. Their presentations should reflect that difference.
+
+Revision applied once
+
+The visual idea remains a pit-wall performance board. The daily section now uses a shared Monday-to-Sunday axis with separate, aligned Visits and Signups bar plots and a Conversion rate strip. All exact daily values remain visible. This makes the relationship between traffic and signups readable as a pattern while retaining the numerical precision of the prior table.
+
+The shared day columns provide the structure. Sunday is the single highlighted column, with Highest day stated explicitly. Each metric's zero-based scale is visible beside its plot. No fake racing measurements, track graphics, flags or extra terminology are introduced.
+
+Week 01 moves into the header. The three weekly totals receive the full-width readout, and the fluorescent emphasis is reserved for Sunday's result. Traffic sources remain a ranked classification with wider horizontal quantity bars and visible scales. The Monday-to-Sunday increase remains explicitly scoped to visits.
+
+On narrow screens the daily display becomes compact rows using the same table and figures; the bars become horizontal. This keeps all seven days available without horizontal scrolling or a second copy of the dataset. Table roles and explicit header associations retain the day/metric relationships despite the desktop visual arrangement. The native calculation disclosure remains keyboard operable.
+
+All supplied values are retained: 12,480 visits, 624 signups, the 5.00% weekly conversion rate, seven daily records and three source records. All original rounded conversion rates and the +680 / +47.9% visit comparison are preserved. No outside figures or unsupported comparisons are added.
+
+Validation before saving: daily and source totals reconcile; all ten conversion rates are generated from the supplied counts; the HTML nesting, table cell values, unique IDs and explicit daily header references were checked in memory. The file is self-contained, with no external assets or scripts. Browser rendering and assistive-technology behavior were not tested. This is the single saved revision and was not edited after saving.

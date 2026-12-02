@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Week 01 — Website performance</title>
+<style>
+:root {
+  --desk: #dfe1da;
+  --paper: #fbfaf5;
+  --ink: #263d43;
+  --muted: #596967;
+  --rule: #a7b2aa;
+  --fine-rule: #d2d8ce;
+  --field: #edf0e8;
+  --bar: #506b6e;
+  --track: #e2e7dc;
+  --sans: Arial, Helvetica, sans-serif;
+  --mono: "Courier New", Courier, monospace;
+  --cell-padding: 22px;
+  --number-width: 54px;
+  --bar-gap: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 28px 20px;
+  background: var(--desk);
+  color: var(--ink);
+  font: 14px/1.4 var(--sans);
+}
+.sheet {
+  max-width: 1080px;
+  margin: 0 auto;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 15px var(--cell-padding);
+  border-bottom: 2px solid var(--ink);
+}
+h1 {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.print {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 11px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.print:hover { text-decoration-thickness: 2px; }
+.print:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.summary {
+  display: grid;
+  grid-template-columns: 22% 28% 28% 22%;
+  font-variant-numeric: tabular-nums;
+}
+.period-field, .metric {
+  min-width: 0;
+  padding: 17px var(--cell-padding);
+}
+.period-field { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--rule);
+  text-align: right;
+}
+.field-label, .metric-label {
+  display: block;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.period-value { margin-top: 3px; font: normal 30px/1 var(--mono); letter-spacing: -.04em; }
+.synthetic { margin-top: 6px; color: var(--muted); font-size: 10px; line-height: 1.25; }
+.metric-label { margin-bottom: 10px; }
+.metric-value {
+  display: block;
+  font: normal clamp(28px, 4vw, 42px)/1 var(--mono);
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.metric-value .percent { font-size: .72em; }
+.section-heading {
+  padding: 10px var(--cell-padding);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: var(--field);
+}
+h2 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.record-col { width: 22%; }
+.measure-col { width: 28%; }
+.rate-col { width: 22%; }
+th, td { padding: 10px var(--cell-padding); text-align: right; }
+th:first-child { text-align: left; }
+th + th, td { border-left: 1px solid var(--fine-rule); }
+thead th {
+  padding-top: 11px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: normal;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.measure, .measure-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--number-width);
+  gap: var(--bar-gap);
+  align-items: center;
+}
+.bar-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font: 9px/1.2 var(--mono);
+  letter-spacing: 0;
+}
+.column-name { white-space: nowrap; }
+tbody th, tbody td { border-bottom: 1px solid var(--fine-rule); }
+tbody th { font-size: 13px; font-weight: normal; }
+tbody td { font: 14px/1.3 var(--mono); }
+.meter { display: block; height: 6px; background: var(--track); }
+.meter > span { display: block; height: 100%; background: var(--bar); }
+.value { white-space: nowrap; }
+.peak { background: var(--field); }
+.peak th, .peak td { font-weight: bold; }
+.peak .meter > span { background: var(--ink); }
+tfoot th, tfoot td {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  border-top: 1px solid var(--ink);
+  font: bold 14px/1.3 var(--mono);
+}
+tfoot th { font-family: var(--sans); font-size: 12px; }
+.form-footer {
+  padding: 12px var(--cell-padding);
+  border-top: 2px solid var(--ink);
+  color: var(--muted);
+  font-size: 11px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 760px) {
+  :root { --cell-padding: 15px; --number-width: 47px; --bar-gap: 10px; }
+  body { padding: 18px 12px; }
+  h1 { font-size: 23px; }
+  .metric-value { font-size: 30px; }
+}
+@media (max-width: 580px) {
+  :root { --cell-padding: 10px; }
+  body { padding: 12px 8px; }
+  .form-header { gap: 20px; padding-top: 12px; padding-bottom: 12px; }
+  h1 { font-size: 20px; }
+  .print { font-size: 10px; }
+  .period-field, .metric { padding-top: 16px; padding-bottom: 16px; }
+  .field-label, .metric-label { font-size: 9px; letter-spacing: 0; }
+  .metric-label { white-space: nowrap; }
+  .metric-value { font-size: clamp(20px, 6.1vw, 30px); }
+  .period-value { font-size: 26px; }
+  .synthetic { font-size: 9px; }
+  h2 { font-size: 12px; }
+  thead th { font-size: 9px; letter-spacing: 0; vertical-align: top; }
+  tbody th { font-size: 12px; }
+  tbody td { font-size: 12px; }
+  .measure, .measure-heading { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .measure .value, .column-name { grid-row: 1; }
+  .bar-scale { font-size: 8px; padding-bottom: 2px; }
+  .meter { height: 4px; }
+  tfoot th, tfoot td { font-size: 12px; }
+  .form-footer { font-size: 10px; }
+}
+@media (max-width: 359px) {
+  :root { --cell-padding: 8px; }
+  .metric-label { font-size: 8px; }
+  thead th { font-size: 8px; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  :root { --cell-padding: 17px; --number-width: 47px; --bar-gap: 10px; }
+  body { padding: 0; background: #fff; }
+  .sheet { max-width: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .form-header { padding-top: 18px; padding-bottom: 18px; }
+  h1 { font-size: 23px; }
+  .print { display: none; }
+  .metric-value { font-size: 33px; }
+  .record-section { break-inside: avoid; }
+  th, td { padding-top: 9px; padding-bottom: 9px; }
+}
+</style>
+</head>
+<body>
+<main>
+<article class="sheet" aria-labelledby="page-title">
+  <header class="form-header">
+    <h1 id="page-title">Weekly performance</h1>
+    <button class="print" type="button" id="print-report">Print report</button>
+  </header>
+
+  <div class="summary" aria-label="Weekly totals">
+    <div class="period-field">
+      <span class="field-label">Week</span>
+      <strong class="period-value">01</strong>
+      <span class="synthetic">Synthetic data</span>
+    </div>
+    <div class="metric"><span class="metric-label">Total visits</span><strong class="metric-value">12,480</strong></div>
+    <div class="metric"><span class="metric-label">Total signups</span><strong class="metric-value">624</strong></div>
+    <div class="metric"><span class="metric-label">Conversion</span><strong class="metric-value">5.00<span class="percent">%</span></strong></div>
+  </div>
+
+  <section class="record-section" aria-labelledby="daily-title">
+    <div class="section-heading"><h2 id="daily-title">Daily record</h2></div>
+    <table class="record-table">
+      <caption class="sr-only">Daily visits, signups and conversion for Week 01. Bars start at zero and compare days within each metric column. The full scale is 2,100 visits or 127 signups, as labelled above the bars.</caption>
+      <colgroup><col class="record-col"><col class="measure-col"><col class="measure-col"><col class="rate-col"></colgroup>
+      <thead>
+        <tr><th scope="col">Day</th><th scope="col"><div class="measure-heading"><span class="bar-scale" aria-hidden="true"><span>0</span><span>2,100</span></span><span class="column-name">Visits</span></div></th><th scope="col"><div class="measure-heading"><span class="bar-scale" aria-hidden="true"><span>0</span><span>127</span></span><span class="column-name">Signups</span></div></th><th scope="col">Conversion</th></tr>
+      </thead>
+      <tbody>
+          <tr>
+            <th scope="row">Mon</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:67.619048%"></span></span><span class="value">1,420</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:44.881890%"></span></span><span class="value">57</span></div></td>
+            <td>4.01%</td>
+          </tr>
+          <tr>
+            <th scope="row">Tue</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:76.190476%"></span></span><span class="value">1,600</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:56.692913%"></span></span><span class="value">72</span></div></td>
+            <td>4.50%</td>
+          </tr>
+          <tr>
+            <th scope="row">Wed</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:84.761905%"></span></span><span class="value">1,780</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:70.078740%"></span></span><span class="value">89</span></div></td>
+            <td>5.00%</td>
+          </tr>
+          <tr>
+            <th scope="row">Thu</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:78.095238%"></span></span><span class="value">1,640</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:58.267717%"></span></span><span class="value">74</span></div></td>
+            <td>4.51%</td>
+          </tr>
+          <tr>
+            <th scope="row">Fri</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:91.428571%"></span></span><span class="value">1,920</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:75.590551%"></span></span><span class="value">96</span></div></td>
+            <td>5.00%</td>
+          </tr>
+          <tr>
+            <th scope="row">Sat</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:96.190476%"></span></span><span class="value">2,020</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:85.826772%"></span></span><span class="value">109</span></div></td>
+            <td>5.40%</td>
+          </tr>
+          <tr class="peak">
+            <th scope="row">Sun</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:100.000000%"></span></span><span class="value">2,100</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:100.000000%"></span></span><span class="value">127</span></div></td>
+            <td>6.05%</td>
+          </tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>12,480</td><td>624</td><td>5.00%</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section class="record-section" aria-labelledby="sources-title">
+    <div class="section-heading"><h2 id="sources-title">Traffic sources</h2></div>
+    <table class="record-table">
+      <caption class="sr-only">Traffic sources for Week 01. Bars show each source's share of the weekly total for that metric. The full scale is all 12,480 visits or all 624 signups, as labelled above the bars.</caption>
+      <colgroup><col class="record-col"><col class="measure-col"><col class="measure-col"><col class="rate-col"></colgroup>
+      <thead>
+        <tr><th scope="col">Source</th><th scope="col"><div class="measure-heading"><span class="bar-scale" aria-hidden="true"><span>0</span><span>12,480</span></span><span class="column-name">Visits</span></div></th><th scope="col"><div class="measure-heading"><span class="bar-scale" aria-hidden="true"><span>0</span><span>624</span></span><span class="column-name">Signups</span></div></th><th scope="col">Conversion</th></tr>
+      </thead>
+      <tbody>
+          <tr>
+            <th scope="row">Direct</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:41.987179%"></span></span><span class="value">5,240</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:50.320513%"></span></span><span class="value">314</span></div></td>
+            <td>5.99%</td>
+          </tr>
+          <tr>
+            <th scope="row">Search</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:35.897436%"></span></span><span class="value">4,480</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:35.897436%"></span></span><span class="value">224</span></div></td>
+            <td>5.00%</td>
+          </tr>
+          <tr>
+            <th scope="row">Social</th>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:22.115385%"></span></span><span class="value">2,760</span></div></td>
+            <td><div class="measure"><span class="meter" aria-hidden="true"><span style="width:13.782051%"></span></span><span class="value">86</span></div></td>
+            <td>3.12%</td>
+          </tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>12,480</td><td>624</td><td>5.00%</td></tr></tfoot>
+    </table>
+  </section>
+
+  <footer class="form-footer">Conversion = signups ÷ visits.</footer>
+</article>
+</main>
+<script>
+'use strict';
+document.getElementById('print-report').addEventListener('click', function () {
+  window.print();
+});
+</script>
+</body>
+</html>

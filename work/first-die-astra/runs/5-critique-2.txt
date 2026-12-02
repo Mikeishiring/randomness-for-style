@@ -1,0 +1,23 @@
+Single refinement of 5-2.html
+
+Originality
+
+The second version is more coherent, but it still relies heavily on a jellyfish emblem to explain its identity. Asymmetric card corners and a tinted border are not, by themselves, deep-sea bioluminescence. They are familiar dashboard decoration with a marine interpretation attached. More glow, organisms or atmospheric particles would not solve that problem.
+
+The strongest decision is already inside the chart: seven small light points connected by a fine trace, with faint filaments extending to a common baseline. That is where the ingredient starts doing useful work. The broad shaded area beneath it weakens the idea by making the whole region luminous. Remove that fill and slightly reduce the blurred line underlay. Keep light concentrated at the measured points and selected state, against the dark plotting field. Preserve the precise straight segments and zero-based axis; an organic-looking curve would invent a shape between observations.
+
+Clarity
+
+The plot makes the reader work too hard for seven exact values. A person can read the direction immediately, but must select each day or open a table to learn the counts. Put the active metric's value directly above every point. Keep the labels at the existing readable chart text size, give them a dark text outline so the grid cannot interfere, and tint only the selected value with the metric color. Include the same labels in the static visits plot. This develops the luminous points into useful data marks without adding another panel or explanation.
+
+The current pointer behavior is needlessly unstable. Moving a mouse through the chart changes the pressed day, replaces the selected day's figures and updates an aria-live region. The change persists after the pointer leaves. A chosen day should not be lost because the pointer happened to cross the chart. With every plotted count now visible, passive hover selection adds little. Remove it. Preserve deliberate chart clicks, the native day buttons, keyboard focus selection, arrow navigation and touch access.
+
+The three equal summary columns also spend padding on the outside edge of the final total, where no neighboring content needs separation. Remove that outer padding to give the conversion figure more room on narrow screens. Keep the internal dividers and spacing.
+
+What should stay
+
+The previous refinement corrected the most serious color ambiguity. Cyan consistently identifies visits, violet identifies signups and conversion remains neutral. The source bars now belong to their numeric column. The 314-versus-310 comparison calibrates Direct's narrow signup lead rather than exaggerating it. These are stronger decisions than a new decorative treatment and should remain intact.
+
+Keep the compact header, synthetic-data label, weekly totals, source table, full daily table, responsive chart coordinates, fixed-size native day controls, metric toggle, highest-day finding and static fallback. Keep every supplied figure and derived rate unchanged. Do not introduce more charts, marine terminology, animation, causal claims or invented comparisons.
+
+This is one source-based critique and one bounded refinement. No rendered inspection, external sources, other experiments or subsequent refinement pass were used.

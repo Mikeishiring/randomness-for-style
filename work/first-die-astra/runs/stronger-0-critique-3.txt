@@ -1,0 +1,19 @@
+The previous result has a recognizable Cthulhu silhouette, but its weakest decision is mistaking anatomical symmetry for a useful reading order. Visits grow right to left, signup rates grow left to right, and the day sits between them. The viewer must keep switching direction. The different units are labeled, yet the mirrored arrangement still invites a visual comparison of lengths that mean different things.
+
+The claimed tentacled instrument is also less convincing below the summary. Its limbs are ordinary table rules. The source table immediately abandons the central spine, so the owner has to learn a second arrangement. On a narrow screen, CSS changes the daily column order again while leaving its underlying reading order unchanged. This is too much structural work for a metaphor.
+
+The winged totals are the most specific part of the identity. Retain that one strong element, reduce its height and contrast, and stop extending its bilateral anatomy through the measurements. Further monsters, carvings or nautical ornaments would only accumulate decoration.
+
+One clear idea: a winged R’lyeh observation register.
+
+The revised summary keeps the paired wing surfaces, central tentacled head and large engraved-looking serif totals. Its darker surfaces and shorter silhouette leave the numbers in charge. The sentence-case page title and plain metric labels stay clear. The serif tally typography, green visits, limestone rates and incised table rules form one consistent visual language.
+
+Replace the mirrored daily arrangement with a stable Day / Visits / Signups / Signup rate register. Every bar starts at the left. Exact counts remain in aligned numeric positions, and all seven daily rates stay visible. The same arrangement continues into Source / Visits / Signups / Rate. This connects the two sections through their information rather than through another decorative motif.
+
+Give source rates the same explicit 0–8% scale used for daily rates. Give source visits an explicit 0–6,000 scale; daily visits retain 0–2,400. These are labeled chart bounds, not observations. Direct, Search and Social can now be compared for conversion as readily as volume. Bar lengths use unrounded calculations; percentage labels retain one decimal place.
+
+On narrow screens, the same columns and document order remain intact. Exact numbers sit above compact bars, with the scale endpoints still visible. No table reordering, hidden rate plots, separate daily disclosure or script is needed. Calculation remains a native disclosure.
+
+Every supplied figure, Week 01, the synthetic-data label, weekly totals, rounded signup rates and the Sunday finding are preserved. No additional observations, historical comparison or causal explanation are introduced. This pass replaces the troublesome chart structure while retaining the identity that already works.
+
+The revision is saved once as stronger-0-4.html, with no subsequent editing.

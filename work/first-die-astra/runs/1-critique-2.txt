@@ -1,0 +1,18 @@
+The previous refinement made the Greek identity more coherent, but a temple above a mountain does not make an otherwise conventional dashboard original. Its strongest idea is already in the data display: seven measured columns, restrained fluting, ink and terracotta. Adding more gods, ornaments or mythological labels would dilute that idea and make the owner work harder. The existing architectural treatment deserves to remain the main ingredient.
+
+The weakest content is the commentary. Announcing the tallest bars and largest source mostly narrates what the reader can already see. Meanwhile, the daily conversion story is hidden in the disclosure. Sunday did not merely attract more visits; it had the highest signup rate, 6.05%. Social’s 3.12% rate was below the weekly 5.00%. Those comparisons explain performance more usefully than repeating counts. They support no claim about causes or future results, and none should be added.
+
+The pale, full-length tracks behind the source bars are also poorly chosen. They resemble progress indicators, yet Direct fills its track because it is the largest source, not because it accounts for all visits. The figures are correct, but the visual invites the wrong denominator. Plain bars preserve the relative-volume comparison without implying completion or share.
+
+The narrow layout spends scarce title width on an illustration reduced to 74 pixels. Its sanctuary and thundercloud become miniature decoration while the page title is squeezed. The amphora wordmark and column chart already carry the identity on phones. The metric buttons also have unnecessarily small touch targets.
+
+There is a concrete implementation defect in the previous revision: the JavaScript selects every element with data-metric, which now includes the chart container. It therefore attaches a button-style click handler and aria-pressed state to an image-role element. That does not break the two intended buttons, but it produces redundant chart interactions and inappropriate accessibility state.
+
+One refinement pass:
+- Preserve the Olympus identity, measured column geometry, metric colors, weekly totals, source details, two chart modes and complete daily table.
+- Replace the two repetitive findings with the supported conversion comparisons, keeping the underlying counts available in the chart and table.
+- Remove the pale source tracks; retain the exact bar lengths and labels.
+- Hide only the decorative summit illustration at the narrowest breakpoint and enlarge mobile metric-button targets to 44 pixels.
+- Restrict metric handlers to the two actual buttons and match the selected Signups button to its terracotta bars.
+
+All supplied data, calculated rates and the page’s purpose remain unchanged. This was one critique and revision based on the previous HTML source. No rendered review, external research or subsequent refinement was performed.

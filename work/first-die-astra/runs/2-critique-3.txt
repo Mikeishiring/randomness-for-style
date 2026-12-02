@@ -1,0 +1,15 @@
+Single refinement of 2-3.html
+
+The weather concept has finally reached the information: the seven-day strip, observed highs and lows, station marker and ruled bulletin belong together. It is no longer just a dashboard with a sun pasted on top. That does not make every decorative choice original. The cloud drawing and optimistic headline are still familiar shorthand, and another layer of weather icons or instrument dials would be costume rather than progress. The visual identity is sufficiently developed; further novelty has to earn its space through the report's purpose.
+
+The remaining weakness is analytical. The report treats visits and signups as trends, but conversion as a static weekly number or one selected day's detail. That framing privileges volume. A reader can see that signups increased, yet must inspect individual readouts or the table to establish whether the signup rate also improved. The data already answers that question; the main chart withholds the comparison.
+
+This is not a request for more metrics or a claim about why performance changed. The relevant measure already exists throughout the page. It simply deserves the same comparative treatment as the two counts. Monday's conversion is approximately 4.0% and Sunday's approximately 6.0%, an increase of 2.0 percentage points when calculated from the unrounded daily ratios. The distinction between percentage points and relative percentage growth matters here.
+
+The revision adds Conversion to the existing measure control. It reuses the same single-series plot, daily controls, observed high/low labels and selected-day readout. A dashed reference marks the actual weekly conversion of 5.0%, calculated as 624 signups divided by 12,480 visits, not as an unweighted average of daily rates. This develops the weather bulletin's observation-and-reference structure without inventing a forecast, target or health score.
+
+The conversion view uses a zero-based percentage scale and the existing dark ink, while visits remain amber and signups teal. The comparison beneath the plot explicitly uses percentage points for conversion and relative percent changes for the counts. The method disclosure states that distinction. On narrow screens the measure control can wrap below the heading and spread its buttons across the available width; the comparison can also wrap instead of squeezing its units.
+
+The strong decisions remain intact: the Sunday finding; 12,480 total visits, 624 total signups and 5.0% weekly conversion; the complete source table; Direct's 314-of-624 signup contribution; all daily figures; the existing Visits and Signups views; labeled daily extremes; native day controls; and the visible chart measure. Visits remains the initial view. No new source figures, causal explanations or recommendations are introduced.
+
+This is one source-based critique and one refinement of the immediately previous result. No skills, external sources, other experiments, rendered inspection or delegation were used. Both new files are written once; earlier outputs remain unchanged, and the saved HTML is not edited afterward.

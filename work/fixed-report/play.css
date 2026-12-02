@@ -274,7 +274,13 @@ footer{justify-content:flex-end;align-items:center;margin-top:0;padding-top:12px
 .die-grip{display:block;position:relative;width:var(--size);height:var(--size);transform-style:preserve-3d;transform:translate(0,0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);transition:transform 170ms var(--ease-out)}
 .die-camera{transition:none}
 .die-object:hover .die-camera{transform:rotateX(var(--view-x)) rotateY(var(--view-y)) rotateZ(var(--view-z))}
-.die-object[data-pressed] .die-grip{transform:translateY(2px);transition-duration:65ms}
+.die-object[data-pressed] .die-grip{transform:translateY(calc(2px + var(--charge,0)*5px)) scale(calc(1 + var(--charge,0)*.04),calc(1 - var(--charge,0)*.08));transition-duration:65ms}
+/* Held still, the die winds up: it sinks into the felt, its shadow spreads, and it rattles faster the longer it is
+   held. `rotate` and `translate` compose with the squash. */
+.die-object[data-pressed]:not([data-dragging]) .die-shadow{scale:calc(1.03 + var(--charge,0)*.1)}
+.die-object[data-pressed]:not([data-dragging]) .die-ground{scale:calc(1 - var(--charge,0)*.025) calc(1 - var(--charge,0)*.05)}
+.die-object[data-charging] .die-grip{animation:die-charge-rattle 84ms linear infinite}
+@keyframes die-charge-rattle{0%,100%{rotate:0deg;translate:0 0}25%{rotate:calc(var(--charge,0)*-3.2deg);translate:calc(var(--charge,0)*-1.6px) calc(var(--charge,0)*-.8px)}75%{rotate:calc(var(--charge,0)*3.2deg);translate:calc(var(--charge,0)*1.6px) 0}}
 .die-object[data-dragging] .die-grip{transform:none;transition-duration:65ms}
 .die-object[data-dragging]{cursor:grabbing}
 
@@ -391,6 +397,9 @@ footer{justify-content:flex-end;align-items:center;margin-top:0;padding-top:12px
 @media(prefers-reduced-motion:reduce){
  .die[data-waiting] .die-object .die-grip,.die[data-waiting] .die-object .die-shadow,.die-call{animation:none!important}
  .die-object[data-hover] .die-grip{transform:none}
+ /* The wind-up still works, but shows as the press alone: no rattle and no squash. */
+ .die-object[data-charging] .die-grip{animation:none}
+ .die-object[data-pressed] .die-grip{transform:translateY(2px)}
  .matrix-cell,.matrix-preview iframe,.ba-line,.ba-tag,.ba-knob,.die-ground,.die-shadow{transition:none!important}
  .matrix-cell:hover,.matrix-cell:hover .matrix-preview iframe{translate:none}
 }

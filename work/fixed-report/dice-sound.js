@@ -138,13 +138,20 @@ function playDiceClatter(index,plan,startedAt){
  }).catch(()=>{/* Audio failure must not interrupt a throw. */});
 }
 // Dragging: a click as each new face comes up, a soft lift and a set-down.
-function playDieTick(index,kind='face'){
+function playDieTick(index,kind='face',level=1){
  const version=diceSoundVersions[index];
- if(kind!=='lift')diceBuzz(index,0,kind==='set'?10:5);
+ if(kind!=='lift')diceBuzz(index,0,kind==='set'?10:kind==='rattle'?Math.round(2+3*level):5);
  primeDiceAudio().then(context=>{
   if(!context||!diceSoundEnabled||document.hidden||diceSoundVersions[index]!==version)return;
   const material=DIE_MATERIALS[index],time=context.currentTime;
   if(kind==='set')diceImpact(context,index,time,.75,{tone:1,bright:1,pan:(index?1:-1)*.3});
+  // A die shaken in a closed hand: a dry, muffled knock against the palm, each one a little different.
+  else if(kind==='rattle'){
+   const voice=diceVoice(context,index,(index?1:-1)*.3);
+   noiseBurst(context,voice,time,{type:'bandpass',frequency:material.body*soundBetween(1.1,1.5),q:1.1,peak:.13*level,decay:soundBetween(.012,.02),rate:soundBetween(.9,1.15),offset:Math.random()*.4});
+   noiseBurst(context,voice,time+soundBetween(.018,.03),{type:'highpass',frequency:material.click*soundBetween(.8,1),q:.7,peak:.05*level,decay:.007,offset:Math.random()*.4});
+   finishVoice(voice,index);
+  }
   else{
    const voice=diceVoice(context,index,(index?1:-1)*.3);
    noiseBurst(context,voice,time,{type:'highpass',frequency:material.click*1.2,q:.8,peak:kind==='lift'?.1:.22,decay:.009,offset:Math.random()*.4});

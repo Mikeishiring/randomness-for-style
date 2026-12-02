@@ -1,0 +1,19 @@
+Single refinement of 2-1.html
+
+The first result is competent, but its originality is shallow. Remove the sun-and-cloud illustration and the weather idea largely disappears: three rounded metric cards, another pair of rounded panels, and a rounded insight box are a familiar dashboard template. Warm yellow is doing more identity work than the composition. The illustration has charm; asking it to carry the whole concept is the weak decision.
+
+Clarity is stronger than originality. The Sunday finding is specific and supported. The totals are correct: 12,480 visits, 624 signups and 5.0% conversion. The single-measure chart avoids competing scales, the Monday-to-Sunday comparison states its endpoints, and the source and daily tables preserve useful detail. Those decisions should stay.
+
+There are concrete weaknesses:
+
+- "The daily outlook" sounds like a forecast even though every value is an observation. Weather vocabulary should not blur the distinction.
+- The source bars encode visits in blue, while the daily chart and readout assign blue to signups. Placing those bars beneath source names also weakens the connection to the visits column.
+- The chart uses a fixed 760-unit viewBox. On a narrow phone, its supposedly 14px labels scale to roughly 5px. Giving the SVG a minimum height does not restore text size. This is a source-based diagnosis, not a claim from a rendered test.
+- The narrow metric cards combine large numbers with hidden overflow. The visit total can be clipped at small widths. The source table also lacks firm column sizing for narrow screens.
+- "Across seven days" is repeated beneath two totals even though the report period is already clear. The repetition adds no useful distinction.
+
+The revision develops Weather as an observation bulletin: a ruled masthead, a continuous band of readings, monospaced figures, a lightly gridded plot and a station-style selection marker. These carry the identity through the information itself. The warm paper, amber sunlight, serif headline and cloud drawing remain; there is no invented weather score, forecast or performance target.
+
+The chart is now labeled "Daily observations". Its viewBox follows the actual container dimensions, keeping axis and weekday labels at 11px rather than shrinking an entire desktop drawing. Selection remains available by hover, tap, keyboard focus and arrow keys. The metric type scales on small screens, and the source table receives explicit column widths. Source bars move beneath their visit counts and use the same amber as visits elsewhere. Repeated weekly notes and generic metric icons are removed; the conversion definition remains.
+
+All supplied daily and source figures, weekly totals, conversion rates, chart views, endpoint comparison and the expandable daily table are preserved. This is one source-based critique and one revision. No external sources, skills, other experiments, delegation, rendered inspection or subsequent refinement were used. The saved result is not edited after writing.

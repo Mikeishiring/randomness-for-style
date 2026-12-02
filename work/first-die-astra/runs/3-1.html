@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Week 01 — Website performance</title>
+<style>
+:root{--desk:#e4e3dd;--paper:#faf9f3;--ink:#243a49;--muted:#626b6e;--line:#b8beb9;--soft:#eceee7;--tab:#d7cba9;--mono:"Courier New",Courier,monospace;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #a34a2c;outline-offset:4px}
+.page{max-width:1160px;margin:52px auto 40px;position:relative;padding:0 24px}
+.folder-tab{position:absolute;top:-25px;left:24px;padding:5px 25px 4px;background:var(--tab);border:1px solid #aaa38f;border-bottom:0;font:11px/15px var(--mono);letter-spacing:.13em}
+.sheet{position:relative;background:var(--paper);border:1px solid #a8afa9;box-shadow:4px 5px 0 #d5d7cf;padding:29px 38px 28px}
+.registry{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:13px;border-bottom:3px double var(--ink);font:11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.registry .status{color:var(--muted);letter-spacing:.06em}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:25px 0 24px}
+h1{font:normal clamp(30px,4vw,47px)/1.1 var(--serif);letter-spacing:-.04em;margin:0}
+.period{border:1px solid var(--ink);display:flex;align-items:stretch;white-space:nowrap;transform:rotate(-2deg)}
+.period span{font:11px var(--mono);letter-spacing:.12em;padding:12px 10px;border-right:1px solid var(--ink);display:flex;align-items:center}
+.period strong{font:normal 28px/1 var(--mono);padding:8px 13px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.metric{padding:18px 22px 19px;min-width:0}
+.metric+.metric{border-left:1px solid var(--ink)}
+.metric-label{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.metric-value{font:normal clamp(28px,4vw,43px)/1.2 var(--mono);letter-spacing:-.07em;font-variant-numeric:tabular-nums}
+.metric:last-child{background:var(--soft)}
+.section{margin-top:29px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+h2{font:normal 22px/1.2 var(--serif);margin:0;display:flex;align-items:center;gap:12px}
+.section-number{font:11px var(--mono);border:1px solid var(--line);padding:3px 6px;letter-spacing:.02em}
+.segmented{display:inline-flex;border:1px solid var(--ink);padding:2px;gap:2px}
+.segmented button{border:0;background:transparent;padding:7px 15px;font:12px var(--mono);min-height:32px}
+.segmented button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.segmented button:hover:not([aria-pressed="true"]){background:var(--soft)}
+.daily-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:35px;align-items:start}
+figure{margin:0;min-width:0}
+.chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;height:258px;padding:13px 8px 0;background:repeating-linear-gradient(to top,transparent 0,transparent 59px,#e6e8df 59px,#e6e8df 60px);background-size:100% 240px;background-repeat:no-repeat}
+.bar-column{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%}
+.bar-space{width:100%;height:222px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar-value{font:11px/1 var(--mono);margin-bottom:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{display:block;width:70%;max-width:37px;height:var(--height);background:var(--ink);min-height:2px;flex-shrink:0}
+.bar-column:last-child .bar{background:var(--ink);outline:1px solid var(--ink);outline-offset:3px}
+.day{font:11px var(--mono);padding-top:12px;height:36px;width:100%;text-align:center;border-top:1px solid var(--ink)}
+.chart-note{display:flex;align-items:baseline;gap:10px;margin-top:18px;font-size:13px}
+.chart-note:before{content:"↳";font:20px var(--mono);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{text-align:right;font:10px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:0 9px 10px;color:var(--muted);font-weight:normal;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 9px;border-top:1px solid #d5d9d1;text-align:right;font:12px/1.35 var(--mono)}
+tbody th{text-align:left;padding:8px 9px;border-top:1px solid #d5d9d1;font:12px/1.35 var(--mono);color:var(--ink);text-transform:none;letter-spacing:0}
+.daily-table tbody tr:last-child{background:var(--soft)}
+tfoot td,tfoot th{border-top:1px solid var(--ink);padding:11px 9px 0;color:var(--ink);font: bold 12px/1.35 var(--mono);text-transform:none;letter-spacing:0}
+.source-table{table-layout:fixed}
+.source-table thead th:first-child{width:43%}
+.source-table th,.source-table td{padding-left:12px;padding-right:12px}
+.source-table tbody th,.source-table tbody td{padding-top:15px;padding-bottom:15px}
+.source-cell{display:grid;grid-template-columns:75px 1fr;align-items:center;gap:15px}
+.source-name{font:14px var(--sans)}
+.track{height:9px;background:#e6e8df;display:block;position:relative}
+.fill{display:block;height:100%;background:var(--ink)}
+.source-table tbody td{font-size:14px}
+.source-table tfoot td,.source-table tfoot th{padding-top:13px}
+.footer{margin-top:26px;padding-top:12px;border-top:3px double var(--ink);display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font:11px/1.5 var(--mono)}
+.print{border:0;border-bottom:1px solid var(--muted);background:none;padding:6px 0;font:11px var(--mono);white-space:nowrap}
+.print:hover{color:var(--ink);border-color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1000px){.sheet:before,.sheet:after{content:"";position:absolute;left:10px;width:8px;height:8px;border:1px solid #b6b9b1;border-radius:50%;background:var(--desk)}.sheet:before{top:255px}.sheet:after{top:630px}}
+@media(max-width:760px){.page{margin-top:38px;padding:0 14px}.folder-tab{left:14px}.sheet{padding:22px}.daily-layout{grid-template-columns:1fr;gap:24px}.chart{height:245px}.bar-space{height:209px}.chart-note{margin-top:10px}.metric{padding:15px 13px}.source-table thead th:first-child{width:37%}.source-cell{grid-template-columns:1fr;gap:7px}.source-table tbody td{font-size:12px}}
+@media(max-width:440px){.page{padding:0 8px;margin-bottom:18px}.folder-tab{left:8px}.sheet{padding:18px 14px}.registry{gap:10px;font-size:9px}.registry .status{font-size:9px}.heading{gap:12px;padding:23px 0}h1{font-size:30px;max-width:210px}.period span{font-size:9px;padding:9px 6px}.period strong{font-size:23px;padding:7px}.metric{padding:13px 9px}.metric-label{font-size:9px;letter-spacing:.02em}.metric-value{font-size:29px}h2{font-size:20px;gap:8px}.section-head{gap:8px}.segmented button{padding:6px 9px;font-size:11px}.chart{gap:9px;padding-left:1px;padding-right:1px}.bar-value{font-size:10px}.source-table th,.source-table td{padding-left:6px;padding-right:6px}.source-table thead th:first-child{width:32%}.source-name{font-size:13px}.source-table thead th{font-size:9px}.footer{font-size:10px;gap:12px}}
+@media print{body{background:#fff}.page{max-width:none;margin:0;padding:0}.folder-tab,.print{display:none}.sheet{border:0;box-shadow:none;padding:0}.sheet:before,.sheet:after{display:none}.segmented{border:0}.segmented button{display:none}.segmented button[aria-pressed="true"]{display:block;background:none;color:var(--ink)}.section{break-inside:avoid}.daily-layout{grid-template-columns:1.15fr 1fr}.sheet,.bar,.fill,.metric:last-child,.daily-table tbody tr:last-child{print-color-adjust:exact;-webkit-print-color-adjust:exact}@page{margin:15mm;size:A4}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="folder-tab" aria-hidden="true">WEEKLY RETURNS</div>
+<article class="sheet" aria-labelledby="page-title">
+<header>
+<div class="registry"><span>Website performance record</span><span class="status">Synthetic data</span></div>
+<div class="heading"><h1 id="page-title">Weekly performance</h1><div class="period" aria-label="Week 01"><span>WEEK</span><strong>01</strong></div></div>
+<div class="summary" aria-label="Weekly totals">
+<div class="metric"><span class="metric-label">Total visits</span><strong class="metric-value">12,480</strong></div>
+<div class="metric"><span class="metric-label">Total signups</span><strong class="metric-value">624</strong></div>
+<div class="metric"><span class="metric-label">Conversion</span><strong class="metric-value">5.00<span style="font-size:.65em">%</span></strong></div>
+</div>
+</header>
+<section class="section" aria-labelledby="daily-title">
+<div class="section-head"><h2 id="daily-title"><span class="section-number" aria-hidden="true">01</span>Daily record</h2><div class="segmented" role="group" aria-label="Chart metric"><button type="button" aria-pressed="true" data-metric="visits" aria-controls="daily-chart">Visits</button><button type="button" aria-pressed="false" data-metric="signups" aria-controls="daily-chart">Signups</button></div></div>
+<div class="daily-layout">
+<figure>
+<figcaption class="sr-only" id="chart-caption">Daily visits for Week 01. Exact daily figures appear in the adjacent table.</figcaption>
+<div class="chart" id="daily-chart" role="img" aria-label="Visits: Monday 1,420; Tuesday 1,600; Wednesday 1,780; Thursday 1,640; Friday 1,920; Saturday 2,020; Sunday 2,100.">
+<div class="bar-column" aria-hidden="true"><div class="bar-space"><span class="bar-value">1,420</span><span class="bar" style="--height:121.71px"></span></div><span class="day">Mon</span></div>
+<div class="bar-column" aria-hidden="true"><div class="bar-space"><span class="bar-value">1,600</span><span class="bar" style="--height:137.14px"></span></div><span class="day">Tue</span></div>
+<div class="bar-column" aria-hidden="true"><div class="bar-space"><span class="bar-value">1,780</span><span class="bar" style="--height:152.57px"></span></div><span class="day">Wed</span></div>
+<div class="bar-column" aria-hidden="true"><div class="bar-space"><span class="bar-value">1,640</span><span class="bar" style="--height:140.57px"></span></div><span class="day">Thu</span></div>
+<div class="bar-column" aria-hidden="true"><div class="bar-space"><span class="bar-value">1,920</span><span class="bar" style="--height:164.57px"></span></div><span class="day">Fri</span></div>
+<div class="bar-column" aria-hidden="true"><div class="bar-space"><span class="bar-value">2,020</span><span class="bar" style="--height:173.14px"></span></div><span class="day">Sat</span></div>
+<div class="bar-column" aria-hidden="true"><div class="bar-space"><span class="bar-value">2,100</span><span class="bar" style="--height:180px"></span></div><span class="day">Sun</span></div>
+</div>
+<p class="chart-note">Sunday led in visits and signups.</p>
+</figure>
+<table class="daily-table">
+<caption class="sr-only">Daily visits, signups and conversion, Week 01</caption>
+<thead><tr><th scope="col">Day</th><th scope="col">Visits</th><th scope="col">Signups</th><th scope="col">Conversion</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mon</th><td>1,420</td><td>57</td><td>4.01%</td></tr>
+<tr><th scope="row">Tue</th><td>1,600</td><td>72</td><td>4.50%</td></tr>
+<tr><th scope="row">Wed</th><td>1,780</td><td>89</td><td>5.00%</td></tr>
+<tr><th scope="row">Thu</th><td>1,640</td><td>74</td><td>4.51%</td></tr>
+<tr><th scope="row">Fri</th><td>1,920</td><td>96</td><td>5.00%</td></tr>
+<tr><th scope="row">Sat</th><td>2,020</td><td>109</td><td>5.40%</td></tr>
+<tr><th scope="row">Sun</th><td>2,100</td><td>127</td><td>6.05%</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>12,480</td><td>624</td><td>5.00%</td></tr></tfoot>
+</table>
+</div>
+</section>
+<section class="section" aria-labelledby="sources-title">
+<div class="section-head"><h2 id="sources-title"><span class="section-number" aria-hidden="true">02</span>Traffic sources</h2></div>
+<table class="source-table">
+<caption class="sr-only">Traffic sources for Week 01. Bars show each source's share of total visits.</caption>
+<thead><tr><th scope="col">Source / visit share</th><th scope="col">Visits</th><th scope="col">Signups</th><th scope="col">Conversion</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="source-cell"><span class="source-name">Direct</span><span class="track" aria-hidden="true"><span class="fill" style="width:41.9872%"></span></span></span></th><td>5,240</td><td>314</td><td>5.99%</td></tr>
+<tr><th scope="row"><span class="source-cell"><span class="source-name">Search</span><span class="track" aria-hidden="true"><span class="fill" style="width:35.8974%"></span></span></span></th><td>4,480</td><td>224</td><td>5.00%</td></tr>
+<tr><th scope="row"><span class="source-cell"><span class="source-name">Social</span><span class="track" aria-hidden="true"><span class="fill" style="width:22.1154%"></span></span></span></th><td>2,760</td><td>86</td><td>3.12%</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>12,480</td><td>624</td><td>5.00%</td></tr></tfoot>
+</table>
+</section>
+<footer class="footer"><span>Conversion = signups ÷ visits.</span><button class="print" type="button" id="print-report">Print report ↗</button></footer>
+</article>
+</main>
+<script>
+(function(){
+'use strict';
+const days=[{day:'Mon',visits:1420,signups:57},{day:'Tue',visits:1600,signups:72},{day:'Wed',visits:1780,signups:89},{day:'Thu',visits:1640,signups:74},{day:'Fri',visits:1920,signups:96},{day:'Sat',visits:2020,signups:109},{day:'Sun',visits:2100,signups:127}];
+const chart=document.getElementById('daily-chart');
+const controls=document.querySelectorAll('[data-metric]');
+const format=new Intl.NumberFormat('en-US');
+controls.forEach(function(button){button.addEventListener('click',function(){
+const metric=button.dataset.metric;
+const label=metric==='visits'?'Visits':'Signups';
+const maximum=Math.max.apply(null,days.map(function(day){return day[metric]}));
+controls.forEach(function(control){control.setAttribute('aria-pressed',String(control===button))});
+chart.querySelectorAll('.bar-column').forEach(function(column,index){
+column.querySelector('.bar-value').textContent=format.format(days[index][metric]);
+column.querySelector('.bar').style.setProperty('--height',(days[index][metric]/maximum*180)+'px');
+});
+chart.setAttribute('aria-label',label+': '+days.map(function(day){return day.day+' '+format.format(day[metric])}).join('; ')+'.');
+document.getElementById('chart-caption').textContent='Daily '+metric+' for Week 01. Exact daily figures appear in the adjacent table.';
+})});
+document.getElementById('print-report').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>

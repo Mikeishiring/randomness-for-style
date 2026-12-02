@@ -1,0 +1,17 @@
+Single refinement of 2-2.html
+
+The first refinement made the report more coherent, but a ruled sheet and monospaced numbers are not a distinctive weather identity by themselves. They could just as easily belong to an accounting ledger. The masthead and cloud drawing still do too much of the thematic work. More decoration would make that weakness louder, not solve it. The opportunity is to borrow an actual weather-report convention that helps interpret these figures.
+
+The main clarity problem is the gap between a readable trend and readable observations. The line shows the week's shape, but exact daily counts require hunting for a point or opening a separate table. The chart advertises a selected observation without making day selection particularly obvious. The point targets have keyboard support, but ordinary day buttons would make the interaction easier to discover and use.
+
+A smaller but concrete problem appears in print: the measure selector is hidden, the heading remains "Daily observations", and the readout lists both visits and signups. The plotted measure has no visible unit label. The SVG title helps assistive technology; it does not replace a visible axis label on paper.
+
+The source takeaway also underperforms. Saying that the first row has the most visits and highest conversion largely narrates the table's obvious ranking. "Direct supplied 314 of 624 signups" connects the source result to the weekly total in fewer words. It uses supplied counts and makes no causal claim.
+
+The strong decisions remain: a compact bulletin rather than a stack of cards; a specific Sunday finding; one chart scale at a time; consistent amber for visits and teal for signups; clear Monday-to-Sunday endpoints; and complete daily and source tables. There is no reason to replace the palette, typography, headline or illustration again.
+
+This revision develops Weather through observed daily highs and lows. The chart labels the actual minimum and maximum for the selected measure: 1,420 and 2,100 visits, or 57 and 127 signups. These are weekly observations, not forecasts or invented ratings. A seven-day strip beneath the plot borrows the familiar structure of a weekly weather display while showing actual website counts. Its day buttons align with the plotted observations, update the existing readout, and expose the selected day. They support touch, Tab, arrow keys, Home and End; the existing point hover and click behavior remains. All seven counts for the selected measure are visible without opening another view.
+
+An explicit Visits or Signups label remains inside the chart when printing. The plot is slightly shorter to accommodate the day strip, and the responsive sizing from the previous result is preserved. The source takeaway now expresses Direct's signup contribution. The original totals, all supplied figures, conversion rates, both chart views, endpoint comparison, accessible table detail and reduced-motion behavior remain.
+
+This is one source-based critique and one refinement. No rendering, external sources, skills, other experiments or delegated work were used. The result is saved once and not edited afterward.
