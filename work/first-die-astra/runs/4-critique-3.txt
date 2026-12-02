@@ -1,0 +1,17 @@
+The current result is competent, but its remaining weakness is over-presentation. It still gives a small weekly report two entrances: a full-width brand band saying “Website performance,” followed by a separate “Weekly performance” heading and week plate. The owner has to pass through both before reaching a number. This is presentation scaffolding left over from a landing page, not useful information hierarchy.
+
+The motorsport identity is now recognizable, though hardly original in its individual ingredients. Italic lettering, red accents, a number plate and a checkerboard are familiar shorthand. Their value lies in the combined precision of the display, not in accumulating more racing symbols. The timing-style source table and coordinated metric selector contribute more than the spare flag motif. More ornament would make the report busier without making it more distinctive in a useful way.
+
+Clarity has otherwise improved enough that another major redesign would be churn. The three chart modes expose volume and efficiency; the adjacent comparison follows the selected measure; source bars have an explicit denominator; and the raw counts remain available. Those decisions should stand. There is no reason to invent targets, additional metrics, racing jargon or another summary paragraph.
+
+One smaller piece of redundant furniture remains: the separate “Highest day” legend beneath the chart. The bar values already make the maximum evident, Sunday is highlighted, the adjacent summary explicitly names Sunday as the strongest day, and the chart's accessible description identifies the maximum. Giving the same point its own legend row adds height rather than understanding.
+
+Refinement applied once:
+- Combine branding, the page title and the period into one compact masthead. Use “Website performance” as the single title; the adjacent Week 01 label supplies the time scope.
+- Retain the Pitwall wordmark, angled week-number plate, red accent and dark weekly totals. Remove the spare checkerboard rather than adding another motorsport cue.
+- Remove the redundant chart legend and reduce its occupied space. Keep the Sunday highlight, explicit strongest-day summary and accessible chart description.
+- Adapt the combined header for narrow screens while preserving the existing chart, table and control layouts.
+
+This pass changes only presentation. Every figure, calculation, chart mode, comparison, source share, daily-table disclosure and interaction is preserved. The identity becomes more like a compact pit-wall readout through composition, without forcing a racing metaphor onto the data.
+
+This is one source-based critique and refinement, without a rendered review or a subsequent revision pass.

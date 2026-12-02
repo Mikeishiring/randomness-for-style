@@ -1,0 +1,1015 @@
+{
+ "model": "gpt-6-astra",
+ "reasoningEffort": "xhigh",
+ "date": "2026-12-02",
+ "datasetSha256": "27cefa1fcde0e1cf982d631e3c4e72eb090df1db97d1fbbc2414fe14ab28bfab",
+ "purpose": "A follow-up to the recorded experiment, made so the first die can add one ingredient on its own. Not part of the original 36 pairs or their refinements, and never counted with them.",
+ "setup": "gpt-6-astra at xhigh reasoning through the Codex CLI, the model and setting of the original runs. One fresh context per face for the one-shot. The prompt is the original one-shot prompt byte for byte except the ingredient sentence, which names one ingredient instead of two. Original track: three sequential refinements continue in each face's own one-shot context with the original refinement prompt. Stronger track: a fresh context receives only the filled prompt and the saved one-shot, then three sequential refinements with the stronger refinement prompt, as the stronger track did for the pairs. In both refinement prompts the phrase naming two ingredients is made singular and nothing else changes. Original wrappers unchanged. No reruns, selection or manual edits.",
+ "changedSentences": {
+  "oneShot": {
+   "original": "Combine {A} and {B} into a distinct visual identity.",
+   "followUp": "Turn {A} into a distinct visual identity."
+  },
+  "originalRefinement": {
+   "original": "Develop the same two ingredients",
+   "followUp": "Develop the same ingredient"
+  },
+  "strongerRefinement": {
+   "original": "so both ingredients shape",
+   "followUp": "so the ingredient shapes"
+  }
+ },
+ "refinementPrompts": {
+  "original": "Harshly critique originality and clarity, then refine the design. Develop the same ingredient without making the report harder to understand. Preserve useful detail and strong decisions. Change only what improves it. Keep the purpose and data unchanged. Return the complete revised HTML.",
+  "stronger": "Harshly critique what still feels generic or only superficially themed. Rework the weakest design decisions so the ingredient shapes the layout, typography and presentation of information. Commit to one clear visual idea; replace weak choices instead of accumulating decoration. Simple means easy to understand, with useful detail intact. Keep the purpose, figures and clear metric labels unchanged. Return the complete revised HTML."
+ },
+ "firstWrapper": "Produce one recorded experiment result. Read only the prompt file specified below and follow it exactly. Save the complete first HTML result to the output file specified below. Do not inspect other files, load design skills, use external sources, delegate, or do an iterative critique/refinement pass. The output must be your actual first response to the supplied prompt. Do not change it after saving it. Return only the saved path.",
+ "refinementWrapper": "Continue this same experiment from your previous result. Read the exact refinement prompt specified below and apply it once. Save your critique and complete revised HTML to the specified files. Do not overwrite any earlier output. Do not load skills, inspect other experiments, use external sources or delegate. If you find no justified change, save an identical HTML file and explain that in the critique. Do not edit the result after saving. Return only the saved paths.",
+ "restoreMessage": "Restore this experiment context before it continues. Read only the two files specified below: the exact prompt you were given, and your saved first HTML result for it. Treat that HTML as your previous result. Do not change either file, load skills, inspect other files, use external sources or delegate. Return only: Ready.",
+ "restoreNote": "The original stronger runs restored context the same way, but their exact restore message was not kept; this one is recorded.",
+ "restores": [
+  {
+   "face": 0,
+   "codexThread": "01a237ee-aa35-7140-991b-4e0745ad7be6",
+   "started": "2026-12-02T18:05:17.076Z",
+   "finished": "2026-12-02T18:05:38.927Z",
+   "usage": {
+    "input_tokens": 51940,
+    "cached_input_tokens": 43264,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 186,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "face": 1,
+   "codexThread": "01a237ef-3db0-7031-bd59-f047812f64f0",
+   "started": "2026-12-02T18:05:54.986Z",
+   "finished": "2026-12-02T18:06:18.062Z",
+   "usage": {
+    "input_tokens": 52282,
+    "cached_input_tokens": 43264,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 191,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "face": 2,
+   "codexThread": "01a237ef-f759-70b2-99c9-5416fb4584dd",
+   "started": "2026-12-02T18:06:42.127Z",
+   "finished": "2026-12-02T18:07:03.700Z",
+   "usage": {
+    "input_tokens": 53515,
+    "cached_input_tokens": 36608,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 191,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "face": 3,
+   "codexThread": "01a237f5-fee4-7291-b544-d33f189c21c8",
+   "started": "2026-12-02T18:13:17.347Z",
+   "finished": "2026-12-02T18:13:34.500Z",
+   "usage": {
+    "input_tokens": 51206,
+    "cached_input_tokens": 36608,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 187,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "face": 4,
+   "codexThread": "01a237fb-b33b-7591-829a-ed9882a8538c",
+   "started": "2026-12-02T18:19:31.413Z",
+   "finished": "2026-12-02T18:19:57.226Z",
+   "usage": {
+    "input_tokens": 53148,
+    "cached_input_tokens": 43264,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 191,
+    "reasoning_output_tokens": 0
+   }
+  },
+  {
+   "face": 5,
+   "codexThread": "01a237fc-51e3-7071-97f4-c69a5340f417",
+   "started": "2026-12-02T18:20:11.591Z",
+   "finished": "2026-12-02T18:20:32.255Z",
+   "usage": {
+    "input_tokens": 52606,
+    "cached_input_tokens": 36480,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 186,
+    "reasoning_output_tokens": 0
+   }
+  }
+ ],
+ "interruptions": {
+  "runs": [
+   "4",
+   "5",
+   "original-2-pass-3"
+  ],
+  "note": "Runs stopped before they saved anything, then run again. Motorsport and Deep-sea one-shots were stopped in their first attempt and rerun in fresh contexts. Weather's third original-track pass was stopped mid-turn by a time limit on the runner; the rerun continued in the same context, so that context also holds the stopped attempt."
+ },
+ "limits": "Made a month after the original runs, with the same model name and setting; the service behind it may have changed. One trajectory per face per track.",
+ "artifacts": [
+  {
+   "track": "shared",
+   "face": 0,
+   "ingredient": "Cthulhu",
+   "ingredientPrompt": "Turn Cthulhu into a distinct visual identity.",
+   "stage": 1,
+   "file": "0-1.html",
+   "sha256": "bb2537110817c554922ba4eccbe29643d763eb277a111b1cab3dc5bcd05edef2",
+   "promptSha256": "add1e4eeed1aaa5056fa7a661590c48ddaebe8b2649750a72371a58656a91098",
+   "predecessorSha256": null,
+   "codexThread": "01a237d8-45a6-7423-a3fa-aad73c1d3d75",
+   "started": "2026-12-02T17:40:49.675Z",
+   "finished": "2026-12-02T17:42:49.309Z",
+   "usage": {
+    "input_tokens": 76439,
+    "cached_input_tokens": 66560,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6788,
+    "reasoning_output_tokens": 1034
+   },
+   "model": "gpt-6-astra",
+   "effort": "xhigh"
+  },
+  {
+   "track": "original",
+   "face": 0,
+   "ingredient": "Cthulhu",
+   "stage": 2,
+   "file": "0-2.html",
+   "sha256": "27383a1719aa426bd7eeddd7ee31cf3b120650a4f2245d55a25b11b528857f9c",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "bb2537110817c554922ba4eccbe29643d763eb277a111b1cab3dc5bcd05edef2",
+   "critiqueSha256": "b962b7f0ec5b6222e232576ec19c0a9b7bd7af58d8bc1286f3ed778ddf341fa9",
+   "codexThread": "01a237d8-45a6-7423-a3fa-aad73c1d3d75",
+   "started": "2026-12-02T17:58:02.841Z",
+   "finished": "2026-12-02T18:01:01.967Z",
+   "usage": {
+    "input_tokens": 220154,
+    "cached_input_tokens": 203520,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16324,
+    "reasoning_output_tokens": 2954
+   }
+  },
+  {
+   "track": "original",
+   "face": 0,
+   "ingredient": "Cthulhu",
+   "stage": 3,
+   "file": "0-3.html",
+   "sha256": "2e33e2350adbd46fa01dd90c11c2e24f2b2d57150d53a5427cedb392c10001c4",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "27383a1719aa426bd7eeddd7ee31cf3b120650a4f2245d55a25b11b528857f9c",
+   "critiqueSha256": "8335361e143c443b2567a1df3065dfb2890b21a848ae2637b592534bb662fff6",
+   "codexThread": "01a237d8-45a6-7423-a3fa-aad73c1d3d75",
+   "started": "2026-12-02T18:01:01.969Z",
+   "finished": "2026-12-02T18:03:32.463Z",
+   "usage": {
+    "input_tokens": 380275,
+    "cached_input_tokens": 356224,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 25186,
+    "reasoning_output_tokens": 5542
+   }
+  },
+  {
+   "track": "original",
+   "face": 0,
+   "ingredient": "Cthulhu",
+   "stage": 4,
+   "file": "0-4.html",
+   "sha256": "2e33e2350adbd46fa01dd90c11c2e24f2b2d57150d53a5427cedb392c10001c4",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "2e33e2350adbd46fa01dd90c11c2e24f2b2d57150d53a5427cedb392c10001c4",
+   "critiqueSha256": "d87758920fe20fbee32efaeab0e027ef6613ef9a73cd3f5c67765f1a56b66609",
+   "codexThread": "01a237d8-45a6-7423-a3fa-aad73c1d3d75",
+   "started": "2026-12-02T18:03:32.464Z",
+   "finished": "2026-12-02T18:05:17.073Z",
+   "usage": {
+    "input_tokens": 582454,
+    "cached_input_tokens": 550784,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 28415,
+    "reasoning_output_tokens": 7539
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 0,
+   "ingredient": "Cthulhu",
+   "stage": 2,
+   "file": "stronger-0-2.html",
+   "sha256": "43e55b13bfdfef151e6243b8c8bc9ab776522498441d2bbc6de2e6324357c64d",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "bb2537110817c554922ba4eccbe29643d763eb277a111b1cab3dc5bcd05edef2",
+   "critiqueSha256": "c3b4c2e4af48b680f0cfc41909187cef7fca7e27612e58cfb3735c16d5ace5a3",
+   "codexThread": "01a237ee-aa35-7140-991b-4e0745ad7be6",
+   "started": "2026-12-02T18:05:38.929Z",
+   "finished": "2026-12-02T18:09:54.362Z",
+   "usage": {
+    "input_tokens": 154442,
+    "cached_input_tokens": 144640,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14155,
+    "reasoning_output_tokens": 4675
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 0,
+   "ingredient": "Cthulhu",
+   "stage": 3,
+   "file": "stronger-0-3.html",
+   "sha256": "b7a4f0f214f79608277d2101ea1ba02c00e199552b02de152314bc4d38ac3cf5",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "43e55b13bfdfef151e6243b8c8bc9ab776522498441d2bbc6de2e6324357c64d",
+   "critiqueSha256": "702840e22adac0dc0f73255a2a185e9f5f11ed8bc31de599bf3fe9d83d352880",
+   "codexThread": "01a237ee-aa35-7140-991b-4e0745ad7be6",
+   "started": "2026-12-02T18:09:54.372Z",
+   "finished": "2026-12-02T18:15:39.357Z",
+   "usage": {
+    "input_tokens": 304300,
+    "cached_input_tokens": 293376,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 31569,
+    "reasoning_output_tokens": 11997
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 0,
+   "ingredient": "Cthulhu",
+   "stage": 4,
+   "file": "stronger-0-4.html",
+   "sha256": "2f56fe586a58eae1fd1daca94825eb34394632fb4588a00ed82d2495434959e1",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "b7a4f0f214f79608277d2101ea1ba02c00e199552b02de152314bc4d38ac3cf5",
+   "critiqueSha256": "47f1ce2a276c67d75d4d765b9406e894f329145152f5d8e4f2b8f3a6cc232fbd",
+   "codexThread": "01a237ee-aa35-7140-991b-4e0745ad7be6",
+   "started": "2026-12-02T18:15:39.359Z",
+   "finished": "2026-12-02T18:20:11.588Z",
+   "usage": {
+    "input_tokens": 505794,
+    "cached_input_tokens": 493824,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 46663,
+    "reasoning_output_tokens": 17462
+   }
+  },
+  {
+   "track": "shared",
+   "face": 1,
+   "ingredient": "Greek myths",
+   "ingredientPrompt": "Turn Greek myths into a distinct visual identity.",
+   "stage": 1,
+   "file": "1-1.html",
+   "sha256": "7310dab31d2fd6c90e9920fe2cd337b9b2bef4aa535b306dd8cbe00cec85f084",
+   "promptSha256": "a1053faea4919a6088c4c5d626f7123dba81d71509c57af191d558bb17f5d0e5",
+   "predecessorSha256": null,
+   "codexThread": "01a237d8-459d-73f3-a785-620761faec0a",
+   "started": "2026-12-02T17:40:49.687Z",
+   "finished": "2026-12-02T17:43:05.309Z",
+   "usage": {
+    "input_tokens": 76937,
+    "cached_input_tokens": 67072,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7376,
+    "reasoning_output_tokens": 1080
+   },
+   "model": "gpt-6-astra",
+   "effort": "xhigh"
+  },
+  {
+   "track": "original",
+   "face": 1,
+   "ingredient": "Greek myths",
+   "stage": 2,
+   "file": "1-2.html",
+   "sha256": "fb50cbf89dbeda4ec1ac83c1b42ac2ce28e0aa9bfaf8b1aee1a1b3ed98bdd02e",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "7310dab31d2fd6c90e9920fe2cd337b9b2bef4aa535b306dd8cbe00cec85f084",
+   "critiqueSha256": "005f786dd652a2092527b664f92503d7bd1bfc6e191f38c2988e7892a33dee92",
+   "codexThread": "01a237d8-459d-73f3-a785-620761faec0a",
+   "started": "2026-12-02T17:58:02.875Z",
+   "finished": "2026-12-02T18:00:21.875Z",
+   "usage": {
+    "input_tokens": 175891,
+    "cached_input_tokens": 165120,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12917,
+    "reasoning_output_tokens": 3482
+   }
+  },
+  {
+   "track": "original",
+   "face": 1,
+   "ingredient": "Greek myths",
+   "stage": 3,
+   "file": "1-3.html",
+   "sha256": "e4d3d59637913437faf40a40f589a92d2a3a286a9057ad74e83ae3d790e8e8cc",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "fb50cbf89dbeda4ec1ac83c1b42ac2ce28e0aa9bfaf8b1aee1a1b3ed98bdd02e",
+   "critiqueSha256": "9f0324b9331713b6ef2c85f1b03d187cc9f38a38dd790a3a67388c3f7b5a1e1b",
+   "codexThread": "01a237d8-459d-73f3-a785-620761faec0a",
+   "started": "2026-12-02T18:00:21.876Z",
+   "finished": "2026-12-02T18:02:20.856Z",
+   "usage": {
+    "input_tokens": 342124,
+    "cached_input_tokens": 324096,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16850,
+    "reasoning_output_tokens": 5805
+   }
+  },
+  {
+   "track": "original",
+   "face": 1,
+   "ingredient": "Greek myths",
+   "stage": 4,
+   "file": "1-4.html",
+   "sha256": "e4d3d59637913437faf40a40f589a92d2a3a286a9057ad74e83ae3d790e8e8cc",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "e4d3d59637913437faf40a40f589a92d2a3a286a9057ad74e83ae3d790e8e8cc",
+   "critiqueSha256": "9d7a069a1eceebeaec6871ad8fd67c775c58a1046111744b65d80ad85249bae7",
+   "codexThread": "01a237d8-459d-73f3-a785-620761faec0a",
+   "started": "2026-12-02T18:02:20.860Z",
+   "finished": "2026-12-02T18:03:53.982Z",
+   "usage": {
+    "input_tokens": 500472,
+    "cached_input_tokens": 475264,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 19705,
+    "reasoning_output_tokens": 7683
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 1,
+   "ingredient": "Greek myths",
+   "stage": 2,
+   "file": "stronger-1-2.html",
+   "sha256": "75d06c22f2efc2c810f04cc9dd66f78bf69aec95c60afb15d86d6df6b9e5962a",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "7310dab31d2fd6c90e9920fe2cd337b9b2bef4aa535b306dd8cbe00cec85f084",
+   "critiqueSha256": "8a96f2205f1887bdf4408c73f4547db97b164c684e0c6315e065f7591b7c7ad8",
+   "codexThread": "01a237ef-3db0-7031-bd59-f047812f64f0",
+   "started": "2026-12-02T18:06:18.064Z",
+   "finished": "2026-12-02T18:11:03.811Z",
+   "usage": {
+    "input_tokens": 264250,
+    "cached_input_tokens": 253312,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 13555,
+    "reasoning_output_tokens": 4343
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 1,
+   "ingredient": "Greek myths",
+   "stage": 3,
+   "file": "stronger-1-3.html",
+   "sha256": "bed31dab6c1405f6fae10fbe496127ab5fbc016e6ae8141a5e6681e7303a8286",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "75d06c22f2efc2c810f04cc9dd66f78bf69aec95c60afb15d86d6df6b9e5962a",
+   "critiqueSha256": "7188fa1fef446b98a39fa5323253c82d5b0561affa28c02d37b3f9b8bdfaba36",
+   "codexThread": "01a237ef-3db0-7031-bd59-f047812f64f0",
+   "started": "2026-12-02T18:11:03.844Z",
+   "finished": "2026-12-02T18:16:17.883Z",
+   "usage": {
+    "input_tokens": 471099,
+    "cached_input_tokens": 458496,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 28758,
+    "reasoning_output_tokens": 10609
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 1,
+   "ingredient": "Greek myths",
+   "stage": 4,
+   "file": "stronger-1-4.html",
+   "sha256": "5f918563992d4bf6a807d2c7cb592d5014c055d2e0df9f12a6954bd65774bad5",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "bed31dab6c1405f6fae10fbe496127ab5fbc016e6ae8141a5e6681e7303a8286",
+   "critiqueSha256": "6bc8471cc7352afa7f4a2c010dc85bb4d6d11502608cd56b10bcffee557564a7",
+   "codexThread": "01a237ef-3db0-7031-bd59-f047812f64f0",
+   "started": "2026-12-02T18:16:17.885Z",
+   "finished": "2026-12-02T18:22:25.238Z",
+   "usage": {
+    "input_tokens": 737423,
+    "cached_input_tokens": 722944,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 42768,
+    "reasoning_output_tokens": 18273
+   }
+  },
+  {
+   "track": "shared",
+   "face": 2,
+   "ingredient": "Weather",
+   "ingredientPrompt": "Turn Weather into a distinct visual identity.",
+   "stage": 1,
+   "file": "2-1.html",
+   "sha256": "50af1b08358c7e292b4234a0ad874586fd86bf0620aa702006545696a726007b",
+   "promptSha256": "1e7552d930f48d493b5657ae76812babc524b07e735e0cdaca023fb3d687c9cb",
+   "predecessorSha256": null,
+   "codexThread": "01a237d5-df24-7853-a132-ce5eedf67926",
+   "started": "2026-12-02T17:38:11.776Z",
+   "finished": "2026-12-02T17:40:41.736Z",
+   "usage": {
+    "input_tokens": 78538,
+    "cached_input_tokens": 68608,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8896,
+    "reasoning_output_tokens": 1552
+   },
+   "model": "gpt-6-astra",
+   "effort": "xhigh"
+  },
+  {
+   "track": "original",
+   "face": 2,
+   "ingredient": "Weather",
+   "stage": 2,
+   "file": "2-2.html",
+   "sha256": "efd66a0620fcd95fc7715f49fe9b9cac3a5cbd2e977878a9e310e2b9e18ec7ba",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "50af1b08358c7e292b4234a0ad874586fd86bf0620aa702006545696a726007b",
+   "critiqueSha256": "355d721bbac6996bf865d63c82b4b87ddebaa3ba1d434df5d406ee1399960e21",
+   "codexThread": "01a237d5-df24-7853-a132-ce5eedf67926",
+   "started": "2026-12-02T17:47:44.520Z",
+   "finished": "2026-12-02T17:51:04.783Z",
+   "usage": {
+    "input_tokens": 235761,
+    "cached_input_tokens": 217600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 19623,
+    "reasoning_output_tokens": 5143
+   }
+  },
+  {
+   "track": "original",
+   "face": 2,
+   "ingredient": "Weather",
+   "stage": 3,
+   "file": "2-3.html",
+   "sha256": "e7d4d52d76cb2d4b27e8a84e3d704d50b2f8d56d553a5fc3b6f7cc85fe61b82d",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "efd66a0620fcd95fc7715f49fe9b9cac3a5cbd2e977878a9e310e2b9e18ec7ba",
+   "critiqueSha256": "acb9ec21c7568f9a28b64386f2bd841aa45e11ac37382842b5152979b6b46607",
+   "codexThread": "01a237d5-df24-7853-a132-ce5eedf67926",
+   "started": "2026-12-02T17:51:04.789Z",
+   "finished": "2026-12-02T17:54:38.573Z",
+   "usage": {
+    "input_tokens": 413241,
+    "cached_input_tokens": 386560,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 29107,
+    "reasoning_output_tokens": 10232
+   }
+  },
+  {
+   "track": "original",
+   "face": 2,
+   "ingredient": "Weather",
+   "stage": 4,
+   "file": "2-4.html",
+   "sha256": "b7020f68ce5e9b12c14dfc7949486ad399f0b78d98eb3f59b80528989c21921e",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "e7d4d52d76cb2d4b27e8a84e3d704d50b2f8d56d553a5fc3b6f7cc85fe61b82d",
+   "critiqueSha256": "5b8264d19222df3b3e2e4a9b22b824f4481304fa5bb8e0021b66aae334634a72",
+   "codexThread": "01a237d5-df24-7853-a132-ce5eedf67926",
+   "started": "2026-12-02T17:58:02.884Z",
+   "finished": "2026-12-02T17:59:27.525Z",
+   "usage": {
+    "input_tokens": 648422,
+    "cached_input_tokens": 616448,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 33613,
+    "reasoning_output_tokens": 10253
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 2,
+   "ingredient": "Weather",
+   "stage": 2,
+   "file": "stronger-2-2.html",
+   "sha256": "9da7dbc5120e354e0c42844c789297ff6497c983cf6c3b1b90840b15f7ad546d",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "50af1b08358c7e292b4234a0ad874586fd86bf0620aa702006545696a726007b",
+   "critiqueSha256": "707d9b6dbb6cfddd409afa388dcd9c2cf8ad4a5d90dbbc19a9e4763ca13b08c7",
+   "codexThread": "01a237ef-f759-70b2-99c9-5416fb4584dd",
+   "started": "2026-12-02T18:07:03.701Z",
+   "finished": "2026-12-02T18:11:02.869Z",
+   "usage": {
+    "input_tokens": 159207,
+    "cached_input_tokens": 141184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12535,
+    "reasoning_output_tokens": 4660
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 2,
+   "ingredient": "Weather",
+   "stage": 3,
+   "file": "stronger-2-3.html",
+   "sha256": "26b5cddc072f5afbea564fb660a2df352a9c824bc648d92219c08c5cce37784a",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "9da7dbc5120e354e0c42844c789297ff6497c983cf6c3b1b90840b15f7ad546d",
+   "critiqueSha256": "7f4c04261eb5c306751aece2cf5cfd231b6941fab5411a1faa0c75d30420ca15",
+   "codexThread": "01a237ef-f759-70b2-99c9-5416fb4584dd",
+   "started": "2026-12-02T18:11:02.887Z",
+   "finished": "2026-12-02T18:15:10.556Z",
+   "usage": {
+    "input_tokens": 303945,
+    "cached_input_tokens": 284928,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 25549,
+    "reasoning_output_tokens": 9564
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 2,
+   "ingredient": "Weather",
+   "stage": 4,
+   "file": "stronger-2-4.html",
+   "sha256": "fd430dc06f9f019fa983592259e7b09e35075a18aca657447f28bef861921a4c",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "26b5cddc072f5afbea564fb660a2df352a9c824bc648d92219c08c5cce37784a",
+   "critiqueSha256": "76547eed01cea630766275a0296b7e873cd3c51d4f1513078d78b76beb16a0d5",
+   "codexThread": "01a237ef-f759-70b2-99c9-5416fb4584dd",
+   "started": "2026-12-02T18:15:10.560Z",
+   "finished": "2026-12-02T18:19:31.408Z",
+   "usage": {
+    "input_tokens": 552997,
+    "cached_input_tokens": 532864,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 37400,
+    "reasoning_output_tokens": 16363
+   }
+  },
+  {
+   "track": "shared",
+   "face": 3,
+   "ingredient": "Bureaucracy",
+   "ingredientPrompt": "Turn Bureaucracy into a distinct visual identity.",
+   "stage": 1,
+   "file": "3-1.html",
+   "sha256": "a50fbf095feac02aacc52e03226af622a0d35392a9f2efe1fb742adf1b5e49f9",
+   "promptSha256": "3e4a650a89b89614e4a8735f055b1e1d1648798d214e3bd8b07a4037965af346",
+   "predecessorSha256": null,
+   "codexThread": "01a237d8-45a3-79f0-ad26-0b64fe7e208e",
+   "started": "2026-12-02T17:40:49.697Z",
+   "finished": "2026-12-02T17:42:37.524Z",
+   "usage": {
+    "input_tokens": 75638,
+    "cached_input_tokens": 65664,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6050,
+    "reasoning_output_tokens": 1034
+   },
+   "model": "gpt-6-astra",
+   "effort": "xhigh"
+  },
+  {
+   "track": "original",
+   "face": 3,
+   "ingredient": "Bureaucracy",
+   "stage": 2,
+   "file": "3-2.html",
+   "sha256": "35f68a8f3cb0a2ce26346c7bd9c9ec46a4ec48f7ad382eba7d178f7a70d8ee9e",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "a50fbf095feac02aacc52e03226af622a0d35392a9f2efe1fb742adf1b5e49f9",
+   "critiqueSha256": "fa396728f527ef45bb94c3f388cfbbe0e35831ef0f6ffd19b3ca447e226ddaba",
+   "codexThread": "01a237d8-45a3-79f0-ad26-0b64fe7e208e",
+   "started": "2026-12-02T17:58:02.895Z",
+   "finished": "2026-12-02T18:00:57.388Z",
+   "usage": {
+    "input_tokens": 213863,
+    "cached_input_tokens": 197888,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14539,
+    "reasoning_output_tokens": 3525
+   }
+  },
+  {
+   "track": "original",
+   "face": 3,
+   "ingredient": "Bureaucracy",
+   "stage": 3,
+   "file": "3-3.html",
+   "sha256": "b39a4bcfbeefdbc62b271015116da8bd5ee11b6e24ac2ebe6914ca33cf0a5409",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "35f68a8f3cb0a2ce26346c7bd9c9ec46a4ec48f7ad382eba7d178f7a70d8ee9e",
+   "critiqueSha256": "e44c25736ee6d3041250ec1cb0ccd55233463ff76bf572ff400fa497415d4698",
+   "codexThread": "01a237d8-45a3-79f0-ad26-0b64fe7e208e",
+   "started": "2026-12-02T18:00:57.406Z",
+   "finished": "2026-12-02T18:03:24.046Z",
+   "usage": {
+    "input_tokens": 361102,
+    "cached_input_tokens": 339200,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 20738,
+    "reasoning_output_tokens": 6731
+   }
+  },
+  {
+   "track": "original",
+   "face": 3,
+   "ingredient": "Bureaucracy",
+   "stage": 4,
+   "file": "3-4.html",
+   "sha256": "66b2c42001c4ad07cfce66d1a89cd38f96cb580e9377e097289baef758906c71",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "b39a4bcfbeefdbc62b271015116da8bd5ee11b6e24ac2ebe6914ca33cf0a5409",
+   "critiqueSha256": "75b21484c03b6e0f612b0c206b24aadcecdf1deba6ca296eade1ba2923987ec4",
+   "codexThread": "01a237d8-45a3-79f0-ad26-0b64fe7e208e",
+   "started": "2026-12-02T18:03:24.046Z",
+   "finished": "2026-12-02T18:05:54.983Z",
+   "usage": {
+    "input_tokens": 610958,
+    "cached_input_tokens": 582144,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 27399,
+    "reasoning_output_tokens": 9250
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 3,
+   "ingredient": "Bureaucracy",
+   "stage": 2,
+   "file": "stronger-3-2.html",
+   "sha256": "6d2962da1cd636c983f53a40e8a025b51255f8209dca02592162156c029c68eb",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "a50fbf095feac02aacc52e03226af622a0d35392a9f2efe1fb742adf1b5e49f9",
+   "critiqueSha256": "bf7b9220954bd3d502951e83a93c5ba53b9a6431c339acaef164b329ddc1fcea",
+   "codexThread": "01a237f5-fee4-7291-b544-d33f189c21c8",
+   "started": "2026-12-02T18:13:34.501Z",
+   "finished": "2026-12-02T18:16:12.055Z",
+   "usage": {
+    "input_tokens": 146728,
+    "cached_input_tokens": 131072,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9550,
+    "reasoning_output_tokens": 2948
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 3,
+   "ingredient": "Bureaucracy",
+   "stage": 3,
+   "file": "stronger-3-3.html",
+   "sha256": "888782605d9a2bd0cd5e9b64f6f0a56994635b217d50d511b01d09bb0825356c",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "6d2962da1cd636c983f53a40e8a025b51255f8209dca02592162156c029c68eb",
+   "critiqueSha256": "004b772682215c0547d4271207ed328efedd97643adafdf57913d1bbd16dc347",
+   "codexThread": "01a237f5-fee4-7291-b544-d33f189c21c8",
+   "started": "2026-12-02T18:16:12.059Z",
+   "finished": "2026-12-02T18:19:45.868Z",
+   "usage": {
+    "input_tokens": 272532,
+    "cached_input_tokens": 255744,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 19464,
+    "reasoning_output_tokens": 8234
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 3,
+   "ingredient": "Bureaucracy",
+   "stage": 4,
+   "file": "stronger-3-4.html",
+   "sha256": "1126c2602f9536714c1222bb6244ecd8fbb654c5dd0f1f9cff0b8349ff665db4",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "888782605d9a2bd0cd5e9b64f6f0a56994635b217d50d511b01d09bb0825356c",
+   "critiqueSha256": "c0b35bed2554b350f47cd56cc4db123c751544da2c6b0d63d92383f183949c02",
+   "codexThread": "01a237f5-fee4-7291-b544-d33f189c21c8",
+   "started": "2026-12-02T18:19:45.870Z",
+   "finished": "2026-12-02T18:25:03.443Z",
+   "usage": {
+    "input_tokens": 661442,
+    "cached_input_tokens": 642688,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 31347,
+    "reasoning_output_tokens": 13407
+   }
+  },
+  {
+   "track": "shared",
+   "face": 4,
+   "ingredient": "Motorsport",
+   "ingredientPrompt": "Turn Motorsport into a distinct visual identity.",
+   "stage": 1,
+   "file": "4-1.html",
+   "sha256": "9214a3149d428490c552c28d0fa68956c767bca806c5dc0709b79c398983d050",
+   "promptSha256": "d907e70943005357451a8c5630664fce788d0b304d0263e85951b53b741975b0",
+   "predecessorSha256": null,
+   "codexThread": "01a237dd-7992-7413-99aa-97aa3e9cd099",
+   "started": "2026-12-02T17:46:30.008Z",
+   "finished": "2026-12-02T17:48:53.598Z",
+   "usage": {
+    "input_tokens": 77850,
+    "cached_input_tokens": 68096,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8516,
+    "reasoning_output_tokens": 1552
+   },
+   "model": "gpt-6-astra",
+   "effort": "xhigh"
+  },
+  {
+   "track": "original",
+   "face": 4,
+   "ingredient": "Motorsport",
+   "stage": 2,
+   "file": "4-2.html",
+   "sha256": "65aa5c72608c9e3f0ddc41c839e1df5415816dfa5c54762645f4c39464bf31fb",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "9214a3149d428490c552c28d0fa68956c767bca806c5dc0709b79c398983d050",
+   "critiqueSha256": "6fbea4492ebfb3f38a4c994f496dce3116b561b445c38929586a6b81085c8bf8",
+   "codexThread": "01a237dd-7992-7413-99aa-97aa3e9cd099",
+   "started": "2026-12-02T17:59:27.540Z",
+   "finished": "2026-12-02T18:01:58.227Z",
+   "usage": {
+    "input_tokens": 227986,
+    "cached_input_tokens": 210560,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16351,
+    "reasoning_output_tokens": 3588
+   }
+  },
+  {
+   "track": "original",
+   "face": 4,
+   "ingredient": "Motorsport",
+   "stage": 3,
+   "file": "4-3.html",
+   "sha256": "ee5a5f0f059d3386d786c8cb4d46f9e66444cb1359e45dc44ea8b2be0e9e2b97",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "65aa5c72608c9e3f0ddc41c839e1df5415816dfa5c54762645f4c39464bf31fb",
+   "critiqueSha256": "98ee84720c8bbb829eb5df9cbf44afdc362b69f84415d1388b2ebf2fe0245799",
+   "codexThread": "01a237dd-7992-7413-99aa-97aa3e9cd099",
+   "started": "2026-12-02T18:01:58.229Z",
+   "finished": "2026-12-02T18:04:21.823Z",
+   "usage": {
+    "input_tokens": 389407,
+    "cached_input_tokens": 364160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 22909,
+    "reasoning_output_tokens": 6455
+   }
+  },
+  {
+   "track": "original",
+   "face": 4,
+   "ingredient": "Motorsport",
+   "stage": 4,
+   "file": "4-4.html",
+   "sha256": "0ac1182fd6806b1524ca01709a4b3a5029fb3c34027dbe05e84caaa3ef792d11",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "ee5a5f0f059d3386d786c8cb4d46f9e66444cb1359e45dc44ea8b2be0e9e2b97",
+   "critiqueSha256": "2c9abb8f04845641c0c3c8e3a650d1868d56b0fc025f4aeb8566da9637310c10",
+   "codexThread": "01a237dd-7992-7413-99aa-97aa3e9cd099",
+   "started": "2026-12-02T18:04:21.824Z",
+   "finished": "2026-12-02T18:06:42.125Z",
+   "usage": {
+    "input_tokens": 592884,
+    "cached_input_tokens": 559104,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 28337,
+    "reasoning_output_tokens": 9490
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 4,
+   "ingredient": "Motorsport",
+   "stage": 2,
+   "file": "stronger-4-2.html",
+   "sha256": "c446feb56f7bd99d71547c360943f48767c33c97644ee5ea910f677da1802499",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "9214a3149d428490c552c28d0fa68956c767bca806c5dc0709b79c398983d050",
+   "critiqueSha256": "19e58240f47eba887d83971c218540c0eea871102cd594ec4630ca1fdd0c9313",
+   "codexThread": "01a237fb-b33b-7591-829a-ed9882a8538c",
+   "started": "2026-12-02T18:19:57.227Z",
+   "finished": "2026-12-02T18:24:20.492Z",
+   "usage": {
+    "input_tokens": 157656,
+    "cached_input_tokens": 146816,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12826,
+    "reasoning_output_tokens": 5854
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 4,
+   "ingredient": "Motorsport",
+   "stage": 3,
+   "file": "stronger-4-3.html",
+   "sha256": "58b724eed7935abb4f24e9b95e6e9a1cd233e7aa258a306ab8cca9339329bc9a",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "c446feb56f7bd99d71547c360943f48767c33c97644ee5ea910f677da1802499",
+   "critiqueSha256": "30840d39edaa4a22f677e2f4b44f7efba669577b8e908e8d488e01ceeec9a8c7",
+   "codexThread": "01a237fb-b33b-7591-829a-ed9882a8538c",
+   "started": "2026-12-02T18:24:20.493Z",
+   "finished": "2026-12-02T18:28:12.307Z",
+   "usage": {
+    "input_tokens": 302143,
+    "cached_input_tokens": 290304,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 25973,
+    "reasoning_output_tokens": 10525
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 4,
+   "ingredient": "Motorsport",
+   "stage": 4,
+   "file": "stronger-4-4.html",
+   "sha256": "58b724eed7935abb4f24e9b95e6e9a1cd233e7aa258a306ab8cca9339329bc9a",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "58b724eed7935abb4f24e9b95e6e9a1cd233e7aa258a306ab8cca9339329bc9a",
+   "critiqueSha256": "b812ab575db1fe6552ade93831c83546bdecc125a37c0b7a56fd9887b7522d99",
+   "codexThread": "01a237fb-b33b-7591-829a-ed9882a8538c",
+   "started": "2026-12-02T18:28:12.309Z",
+   "finished": "2026-12-02T18:29:47.970Z",
+   "usage": {
+    "input_tokens": 477708,
+    "cached_input_tokens": 464896,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 29331,
+    "reasoning_output_tokens": 12518
+   }
+  },
+  {
+   "track": "shared",
+   "face": 5,
+   "ingredient": "Deep-sea bioluminescence",
+   "ingredientPrompt": "Turn Deep-sea bioluminescence into a distinct visual identity.",
+   "stage": 1,
+   "file": "5-1.html",
+   "sha256": "d1d6b4c94e29e3745ff67bb41b0ea8ca0a6d9d5df31e69668de161dd857e9f2a",
+   "promptSha256": "50980dc2ff139377768e324e25375d7fca121af2e1618c2ef689ee9697c94b7b",
+   "predecessorSha256": null,
+   "codexThread": "01a237dd-7985-7f70-9451-7f27090af52a",
+   "started": "2026-12-02T17:46:30.039Z",
+   "finished": "2026-12-02T17:49:00.364Z",
+   "usage": {
+    "input_tokens": 77810,
+    "cached_input_tokens": 67840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8115,
+    "reasoning_output_tokens": 1034
+   },
+   "model": "gpt-6-astra",
+   "effort": "xhigh"
+  },
+  {
+   "track": "original",
+   "face": 5,
+   "ingredient": "Deep-sea bioluminescence",
+   "stage": 2,
+   "file": "5-2.html",
+   "sha256": "5e86e8142488cb30ecbc2bc14ab8a30e751b438978365a8f225dfae3ab2b51e2",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "d1d6b4c94e29e3745ff67bb41b0ea8ca0a6d9d5df31e69668de161dd857e9f2a",
+   "critiqueSha256": "11180b8358ed95f16627b01a2acd3c6022df362eca80c11d49ed63987864f315",
+   "codexThread": "01a237dd-7985-7f70-9451-7f27090af52a",
+   "started": "2026-12-02T18:03:53.991Z",
+   "finished": "2026-12-02T18:07:58.143Z",
+   "usage": {
+    "input_tokens": 234389,
+    "cached_input_tokens": 216320,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 22436,
+    "reasoning_output_tokens": 5312
+   }
+  },
+  {
+   "track": "original",
+   "face": 5,
+   "ingredient": "Deep-sea bioluminescence",
+   "stage": 3,
+   "file": "5-3.html",
+   "sha256": "84d48f8fc737fa941c72207661d44cf9ed97eeeaf2a0661c02131ce63a9d75f9",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "5e86e8142488cb30ecbc2bc14ab8a30e751b438978365a8f225dfae3ab2b51e2",
+   "critiqueSha256": "ffc38c0714725f46ee2d2d1f89d461e229f779814a8e596bd85dcf005008ba72",
+   "codexThread": "01a237dd-7985-7f70-9451-7f27090af52a",
+   "started": "2026-12-02T18:07:58.144Z",
+   "finished": "2026-12-02T18:10:42.286Z",
+   "usage": {
+    "input_tokens": 419814,
+    "cached_input_tokens": 391680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 28740,
+    "reasoning_output_tokens": 8846
+   }
+  },
+  {
+   "track": "original",
+   "face": 5,
+   "ingredient": "Deep-sea bioluminescence",
+   "stage": 4,
+   "file": "5-4.html",
+   "sha256": "a6fa889b7050fa57e0f8f96f5a604be540f5a7c0c707f979c133b1a6f82688f9",
+   "promptSha256": "0a22d506fbefe5f185089156e61259fbebfbbaedc881669a0a6375227856c699",
+   "predecessorSha256": "84d48f8fc737fa941c72207661d44cf9ed97eeeaf2a0661c02131ce63a9d75f9",
+   "critiqueSha256": "dfe857f085e887f1b7f6f148d23a5a5f7ee0bf8a64e00cc9a89837df013bbe84",
+   "codexThread": "01a237dd-7985-7f70-9451-7f27090af52a",
+   "started": "2026-12-02T18:10:42.303Z",
+   "finished": "2026-12-02T18:13:17.340Z",
+   "usage": {
+    "input_tokens": 652250,
+    "cached_input_tokens": 614016,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 34314,
+    "reasoning_output_tokens": 12485
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 5,
+   "ingredient": "Deep-sea bioluminescence",
+   "stage": 2,
+   "file": "stronger-5-2.html",
+   "sha256": "2bd09f1e0fea8af4059b3ae3699ed4e495dd3f1a47c52e089c29ee9fe9c7deea",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "d1d6b4c94e29e3745ff67bb41b0ea8ca0a6d9d5df31e69668de161dd857e9f2a",
+   "critiqueSha256": "3c10be5845f400582d101bb836a4963473022241c17e55a519ded4fc69a52316",
+   "codexThread": "01a237fc-51e3-7071-97f4-c69a5340f417",
+   "started": "2026-12-02T18:20:32.256Z",
+   "finished": "2026-12-02T18:25:40.500Z",
+   "usage": {
+    "input_tokens": 271133,
+    "cached_input_tokens": 247808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 13549,
+    "reasoning_output_tokens": 6332
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 5,
+   "ingredient": "Deep-sea bioluminescence",
+   "stage": 3,
+   "file": "stronger-5-3.html",
+   "sha256": "7964e2e477b9c45933d8e23a4cd6d1da4304627214bd598a50b98c6cca01085f",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "2bd09f1e0fea8af4059b3ae3699ed4e495dd3f1a47c52e089c29ee9fe9c7deea",
+   "critiqueSha256": "55f2047fae5aad27bcc5b06f0b83efb9dea140a3a54963626111620058982033",
+   "codexThread": "01a237fc-51e3-7071-97f4-c69a5340f417",
+   "started": "2026-12-02T18:25:40.502Z",
+   "finished": "2026-12-02T18:30:39.890Z",
+   "usage": {
+    "input_tokens": 559262,
+    "cached_input_tokens": 534528,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 26965,
+    "reasoning_output_tokens": 13206
+   }
+  },
+  {
+   "track": "stronger",
+   "face": 5,
+   "ingredient": "Deep-sea bioluminescence",
+   "stage": 4,
+   "file": "stronger-5-4.html",
+   "sha256": "1a12ce74b459e8405ae5d5609f1afed70006d38920099e5fe721ce480918db41",
+   "promptSha256": "a3fad4b6052a5c594bf87471b1f1bd853f86925005000bc2e73c5b928a60c311",
+   "predecessorSha256": "7964e2e477b9c45933d8e23a4cd6d1da4304627214bd598a50b98c6cca01085f",
+   "critiqueSha256": "02d37f9d369fe01612b9eb70d46dbe64f155a6295c541949ea65e8a85d418dbe",
+   "codexThread": "01a237fc-51e3-7071-97f4-c69a5340f417",
+   "started": "2026-12-02T18:30:39.892Z",
+   "finished": "2026-12-02T18:34:23.073Z",
+   "usage": {
+    "input_tokens": 1070464,
+    "cached_input_tokens": 1036160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 35745,
+    "reasoning_output_tokens": 17739
+   }
+  }
+ ]
+}

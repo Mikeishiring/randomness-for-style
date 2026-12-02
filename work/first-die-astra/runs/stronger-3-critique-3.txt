@@ -1,0 +1,19 @@
+The previous result has reached a credible form structure. Its remaining weakness is the statistical language inside that structure: the same-looking fields do not consistently mean the same thing.
+
+1. The aligned register promises continuity, but its bars switch denominators. A full daily visits bar means 2,100; a full source visits bar means 12,480. Sunday therefore looks much larger than Direct, although Direct has considerably more visits. The endpoints disclose the switch, but the layout invites the comparison before the reader notices it.
+2. Daily visits and signups are also normalized to separate daily maxima. Their adjacent bar lengths cannot reliably express each day's contribution to the week. The source bars already use weekly totals. The document has two visual grammars for the same metrics.
+3. Tiny type is doing too much thematic work. Eight-pixel scale labels and uppercase headings on narrow screens resemble administrative fine print at the expense of reading. A statistical return should organize information, not make the reader decipher it.
+4. The compact title, ruled fields and monospaced entries now carry the identity. More stamps, filing numbers, ornamental rules or office language would dilute that idea. The justified changes are to the form's consistency and legibility.
+
+Revision: one denominator per metric throughout the return.
+
+Every visits bar now represents its count out of 12,480; every signups bar represents its count out of 624. The zero and total are visible above each column in both tables. Daily and source bars can therefore be compared without changing scale, and adjacent visits and signups bars both express shares of the corresponding weekly total. The footer states that shared convention once.
+
+Daily bars occupy less of their tracks because each day is part of the whole week. That reduces the visual size of daily differences; the exact counts, conversion rates and restrained Sunday highlight remain available for reading those differences.
+
+Printed labels and scale endpoints are larger. Narrow layouts use sentence-case labels and give conversion a little more width, while all four field boundaries remain aligned across the summary and both tables. These changes replace miniature typography with a readable form hierarchy.
+
+All original counts, totals, two-decimal conversion figures and metric labels are retained. The synthetic-data notice, print action and conversion definition remain. Checks before saving confirmed unchanged counts and conversion cells, the two complete tables, and consistent weekly denominators for every bar. No rendered-browser check was performed.
+
+This is one refinement pass of the immediately previous HTML. The result was saved once and was not edited afterward.
+

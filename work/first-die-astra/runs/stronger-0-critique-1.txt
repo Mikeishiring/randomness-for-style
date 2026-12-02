@@ -1,0 +1,19 @@
+The first result is a conventional dark analytics dashboard wearing a Cthulhu badge. Its restrained copy and complete figures work. Its identity does not yet shape the design.
+
+1. The three equal metric cells and the chart/table split could belong to almost any analytics product. Nothing in their organization suggests the weight, architecture or strangeness of R’lyeh.
+2. Georgia supplies a mildly literary tone, but the small wordmark carries almost all the character. The rest of the typography returns to an ordinary dashboard hierarchy.
+3. The faint curl inside the rate cell and the footer waves are interchangeable aquatic decoration. Neither makes Cthulhu more specific. Repeating the brand and period in the footer spends space without adding information.
+4. The chart’s unlabelled rules look quantitative without defining a scale. Its maximum is placed at an arbitrary 86.72% in either mode. Exact labels rescue the figures, but the chart should communicate its own measurement system.
+5. The traffic-source bars occupy a narrow sliver beneath the names, physically separated from the visits they encode. They are too subordinate to make comparison particularly useful.
+
+One visual idea: a single observation tablet from Cthulhu’s sunken temple.
+
+Replace the card grid with a continuous, chamfered basalt surface. A winged, tentacled relief becomes the tablet’s central keystone; incised rules and angular edges carry the same architectural language. Remove the unrelated curl and wave ornaments. Use monumental serif numerals and inscription-like headings, with plain type for labels and tabular data.
+
+On wide screens, weekly totals form a vertical pier beside the daily chart. The seven bars become faceted upright columns, retaining straight baselines and proportional heights. Give Visits and Signups explicit, zero-based scales, including visible tick values. The scales change with the selected measure; their labels make that change explicit. Keep every exact daily count visible above its column.
+
+Move traffic sources into a full-width register below the chart. Put each visits bar beside its numerical value under the Visits heading, on a shared scale. Keep signups and rates aligned in their own columns. The largest source and highest rate are directly readable; the redundant explanatory sentence is unnecessary.
+
+At narrow widths, the totals become one compact row and the chart follows underneath. Preserve the synthetic-data label, Week 01, all supplied figures, the Sunday finding, the daily detail table, and the signup-rate calculation. Preserve keyboard controls, visible focus, screen-reader chart descriptions and a working static Visits view without JavaScript. No previous-period comparison, causal explanation or additional dataset is introduced.
+
+This is one refinement pass. The revised HTML is saved once, with no subsequent editing.

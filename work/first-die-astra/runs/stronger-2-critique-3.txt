@@ -1,0 +1,20 @@
+The previous result finally has a defensible weather-led structure: related observations share a seven-day grid, with two distinct measurement tracks and a rate row. Replacing that concept again would be churn. Its remaining weakness is inconsistency inside the concept, not a shortage of weather symbols.
+
+The weakest decisions:
+
+1. The source section falls straight back into an ordinary analytics table. The daily board asks the reader to compare observation columns within metric rows; the source table then reverses that reading order. Its horizontal volume bars belong to a different presentation system. The ingredient stops governing the layout at the section boundary.
+2. The weekly rail places the change before the weekly count in document and visual order. A label, an endpoint comparison and then a total is an awkward hierarchy for an instrument reading. The most useful number should immediately follow its metric label.
+3. The exact daily counts float at different heights over their marks. That is conventional chart annotation, but it undermines the forecast-board advantage of scanning a clean row of readings. The smallest mobile counts are still only 12px. The tall desktop plots consume room without contributing more observations.
+4. Conversion is called a Week total on mobile, and sits beneath the same heading on desktop. It is a weekly rate. The label is a small but avoidable loss of precision.
+
+One refinement applied: finish the observation-board system rather than add another theme.
+
+The source comparison now follows the same grammar as the daily board: one observation per column, with Visits, Signups and Conversion running down the rows. Direct, Search and Social act as three comparison columns, not invented geographic locations. Visit columns share a zero baseline and a common height scale, with exact counts aligned above them. Signup counts and conversion rates stay directly underneath. Direct receives the same restrained full-column emphasis as Sunday; both are actual leaders in the supplied figures. The source table remains a semantic table with row and column headers.
+
+The weekly rail now reads label, total, change. Mobile retains a compact label-and-total arrangement with the endpoint change beneath the label. The conversion scope is corrected to Week rate on mobile and the shared desktop scope to Weekly. No headline or explanatory block is added.
+
+Both daily charts keep their independent zero-based scales and the same data. Exact count labels now share a fixed row above each plot, aligned with the day columns. This makes the numbers easier to scan before reading the shape. Mobile count type increases to 14px; the desktop plotting areas become shorter. The day grid supplies the association between each count and its mark. The two visible tracks, conversion readings, accessible daily table, JavaScript-disabled fallback and consolidated calculation disclosure remain intact.
+
+No supplied figure changes. Weekly totals remain 12,480 visits, 624 signups and 5.0% conversion. Every daily and source count, every displayed conversion rate, and the 47.9% and 122.8% Monday-to-Sunday comparisons are retained. The HTML stays self-contained, with no external assets, invented weather measurements or animation.
+
+Verification before saving: the embedded JavaScript passed a syntax check; daily and source totals, conversion rates and endpoint changes were recalculated; supplied counts were checked against the candidate HTML. Replacement checks ensured the intended sections were found once. The result was not browser-rendered, so responsive appearance is not claimed as visually verified. The complete candidate was saved once and was not edited afterward.

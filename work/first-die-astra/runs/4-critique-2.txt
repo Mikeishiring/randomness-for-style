@@ -1,0 +1,17 @@
+The current design has a coherent motorsport identity, but it is still more convincing as a costume than as an instrument. The number plate, dark totals and ranked source table now belong together. Adding another checkerboard, diagonal or racing slogan would only make that coherence louder. The useful next step is to make the timing-board idea work harder: select a measure and have the display consistently report that measure.
+
+The main clarity failure is the incomplete metric selector. Conversion receives equal prominence in the weekly totals, yet the chart offers only visits and signups. Its daily pattern is buried in the disclosure. The owner can inspect volume at a glance but must go hunting for efficiency. This is an information hierarchy problem, not a reason to add explanatory copy.
+
+The Monday-to-Sunday comparison is also disconnected from the chart. Selecting Signups changes the bars while the adjacent, prominent +47.9% remains a visits comparison. The Visits label prevents an outright factual error, but a reader must keep two different measurement contexts in mind. The interface should do that coordination itself.
+
+The source bars have an unstated denominator. Direct fills its entire track because every bar is scaled against the largest source. Those relative lengths are mathematically legitimate, but the tracks can easily be read as shares of all traffic. Direct actually contributes 5,240 of 12,480 visits, or 42.0%. The full track communicates a different visual story unless the scale is explained. A labeled share-of-total scale is more useful here than another explanatory footnote.
+
+Preserve the improvements already earned: the dominant weekly totals, quieter Sunday summary, restrained red leader accents, ordinary language, complete raw figures, zero-based bars, semantic tables, accessible disclosure and early full-width chart layout. There is no justification for replacing that structure or inventing race terminology for website metrics.
+
+Refinement applied once:
+- Add Conversion to the existing segmented control. It uses the supplied signup and visit counts, exact rate labels rounded to two decimals, and an explicitly labeled zero-to-eight-percent axis.
+- Make the Monday-to-Sunday comparison follow the selected measure: visits +47.9% (+680), signups +122.8% (+70), or conversion +2.03 percentage points. Keep percentage-point change distinct from relative percentage growth, and derive changes before rounding.
+- Give source bars a shared denominator of 12,480 visits. Retain every count and conversion rate, and label the visit shares: Direct 42.0%, Search 35.9%, Social 22.1%.
+- Let chart controls wrap when necessary and let the source counts and shares wrap within their existing table cells. Keep the existing visual identity and responsive structure.
+
+All underlying data and the report's purpose are unchanged. This is a single source-based critique and refinement; no rendered review or second refinement pass was performed.

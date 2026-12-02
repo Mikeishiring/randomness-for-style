@@ -1,0 +1,18 @@
+Single-pass critique of runs/0-2.html
+
+Originality
+The winged, tentacled engraving finally makes Cthulhu recognizable. That is a strong decision to preserve. But the page still treats identity as a ceremonial header laid above a conventional dashboard: the crest occupies its own broad band, and the actual report title gets another. Making the logo larger has improved recognition without fully resolving the composition. The cut corners are secondary styling, not a reason to add more occult decoration. More tentacles in the charts would make this worse.
+
+Clarity
+The numbers and reporting structure are sound. The totals reconcile, the daily bars start at zero, the scale changes with the selected measure, and the traffic-source bars now sit beside the counts they represent. The source labels, complete daily table, rounding explanation and synthetic-data notice should remain. No data correction is justified.
+
+The remaining weaknesses are specific. First, the separated masthead and title delay the useful information and separate the period from the data-status notice. Second, the narrowest chart breakpoint solves crowding by reducing exact-value labels to 10px and axis labels to 9px. That is a legibility concession, not a successful responsive composition. Seven vertical columns are being preserved at the expense of the figures people came to read. Third, print styling hides the measure control while retaining the generic heading “Daily activity”; after switching to Signups, the printed chart would not visibly identify its measure.
+
+Refinement applied once
+1. Combine the existing engraving, brand and report title into one compact letterhead. Group Week 01 and Synthetic data at the opposite edge. On narrow screens the metadata uses a shared row. Keep the existing Cthulhu artwork, dark sea palette, mineral-green bars, serif totals and restrained framing; develop the composition rather than adding decorative motifs.
+2. Recompose the daily chart as seven horizontal rows at narrow widths. Each row has its day, a proportional bar and an exact count in a dedicated column. Keep 12px value labels, a zero baseline, calibrated references, the same measure control and the same underlying data. Wider layouts retain the vertical chart.
+3. Align the bars and reference lines within the same plotting extent, and show the selected measure beside the chart heading in print. The printed label updates when the control changes.
+4. Preserve every supplied observation, all weekly totals and rates, the Sunday and Direct findings, the source table and the expandable daily figures. Keep the report self-contained and retain keyboard focus and reduced-motion behavior.
+
+Scope and evidence
+This critique is based on the previous HTML source, including its explicit narrow-screen font sizes and print rules. It is not a claim of rendered browser testing. No external information, skills, other experiments or delegated work were used. This is one refinement, with no review or alteration after saving. The earlier outputs remain unchanged.

@@ -1,0 +1,25 @@
+The previous result has a useful structure, but its visual identity still leans toward a neon finance display. Calling a glowing spline a living strand is not enough. The broad continuous glow, eased curves, and terminal-like headline numerals soften a conventional chart without making its treatment more specific.
+
+The remaining weak decisions:
+- Most of the light follows the connecting line. That reads as illuminated tubing. The measured daily observations should be the points of light; the material between them should recede.
+- Every segment uses a cubic curve with horizontal tangents at both recorded days. This invents a repeated slowing-and-accelerating shape between samples. It is an aesthetic interpolation, not another supplied observation. Its regular waviness makes the theme feel applied.
+- Sunday receives larger, whiter markers in every band. Sunday is indeed the maximum for all three metrics, but size and brightness add a second visual emphasis without a stated quantitative meaning. Position and the exact labels already establish the peaks.
+- The large monospaced totals make the page feel like a generic instrument panel. Monospacing earns its place in the small comparative readings; the dominant totals do not need that same mechanical texture.
+- The broad background gradients and three overlapping curve strokes spend visual attention on the container and connecting tissue. They weaken the contrast between a dark field and distinct luminous observations.
+
+One clear idea: discrete light organs within a nearly invisible body. This pass strengthens that idea by subtraction. It keeps the established arrangement of a weekly reading beside seven daily observations; another layout overhaul would discard a useful comparison simply to manufacture novelty.
+
+Changes applied once:
+- Removed the broad aura path and the background gradients. Reduced the remaining connecting stroke and faint surrounding stroke so the measured nodes carry the light.
+- Replaced the eased cubic connections with straight segments through the exact existing daily coordinates. The connections remain visual guides between daily samples; no intermediate measurements are introduced.
+- Gave every daily node the same size, color treatment, and glow. Removed the special Sunday marker and day-label treatment. Sunday remains visibly highest because its values are highest.
+- Replaced the large terminal-style totals with light proportional numerals, retaining tabular numeric spacing and the existing hierarchy. Kept monospaced daily readings and source counts for precise comparison.
+- Applied the same restrained line and luminous endpoint to the source comparisons. Their lengths, values, and common scale remain unchanged.
+
+The layout, clear metric labels, three simultaneously visible daily series, exact labels attached to points, responsive arrangement, semantic daily lists, and source table are retained. The result remains a performance page; it does not acquire marine vocabulary, a decorative animal, particles, or explanatory theme copy.
+
+All supplied daily and source counts are unchanged. The page retains Week 01, Synthetic data, 12,480 visits, 624 signups, 5.00% overall conversion, every two-decimal daily and source conversion rate, and the conversion definition. The Direct finding is unchanged.
+
+Validation before saving: compared all 21 daily display values and all three total blocks with the previous saved HTML; confirmed the source table body is unchanged; recalculated the daily rates and both sets of totals; checked every plotted node against its new line coordinate; and checked that the removed aura, cubic connections, and special Sunday classes are absent. The complete HTML still has no external assets, scripts, or requests. This was a source-level refinement; no rendered browser review was performed.
+
+The complete revised HTML and this critique were saved once to the new requested paths. Earlier outputs were left untouched, and the saved result was not subsequently edited.

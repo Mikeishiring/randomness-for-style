@@ -1,0 +1,20 @@
+ONE-PASS CRITIQUE AND REFINEMENT
+
+Originality
+The administrative identity is coherent, but it has reached the point where more styling would mostly be repetition. Ruled compartments, blue ink, monospaced entries and section numbers are recognizable rather than novel. Their value is that they make the page behave like a legible record. Another decorative border, stamp or invented office label would not improve the report. Preserve the established form language and make its alignments more disciplined.
+
+Clarity
+The conversion comparison is useful, but its implementation undermines the report's orderly structure. Selecting Conversion adds a 54-pixel left margin to the chart. The seven days move sideways and their columns become narrower, even though the comparison still covers the same week. At a 320-pixel viewport, the available chart width falls to approximately 222 pixels: roughly 32 pixels per day. A five-character percentage at the specified font size, plus its padding, needs approximately 34 pixels. The reference label is consuming space that the actual values need. This is a layout defect identifiable from the source, not a rendered-test claim.
+
+The responsive source-table header also switches too late. Its compact conversion label and wrapping source heading begin at 440 pixels. Immediately above that breakpoint, the fixed table columns are still too narrow for the full, nonwrapping headings with their padding. Increasing header type in the previous pass made this gap more consequential.
+
+The totals, full ledgers, directly labelled bars, explicit source shares and weighted weekly conversion reference remain strong. No additional feature is needed. The justified changes concern presentation and consistency.
+
+Refinement applied
+Keep the daily chart at the same width in every metric view. Move the weekly conversion label from its left gutter into the existing caption area, using a dashed swatch that matches the reference line. The line remains at the correct 5.00% height; its position and the bar heights still use unrounded ratios. Conversion displays the reference key, while the count views retain the Sunday observation. Reserve the existing caption's two-line height so the shorter key does not unnecessarily move subsequent content.
+
+Use one visible figure caption instead of a separate hidden caption repeating the chart description. Preserve the accessible list of values, explicitly include the zero baseline in that description, and retain the reference explanation in conversion mode.
+
+Allow the source heading to wrap and use the accessible compact conversion heading through 560 pixels. Preserve the actual data, full column meaning, report hierarchy, form styling, all three metric controls and print action.
+
+This is one source-based critique and revision. No skills, other experiments, external sources, delegation or rendered refinement cycle were used. Both new files are saved once without subsequent editing.

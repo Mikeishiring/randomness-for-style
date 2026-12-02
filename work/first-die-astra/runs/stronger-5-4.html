@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030c12">
+<title>Week 01 — Website performance</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --water:#030c12;
+    --ink:#e7f2ef;
+    --muted:#9bb0b7;
+    --rule:#21323b;
+    --visits:#9cf5d4;
+    --signups:#c8b7ff;
+    --conversion:#d8e9ef;
+    --label-width:210px;
+    --column-gap:34px;
+    --mono:Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--water);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:1260px;margin:0 auto;padding:36px 44px 25px}
+  .page-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:29px}
+  h1{margin:0;font-size:28px;line-height:1.2;font-weight:450;letter-spacing:-.04em}
+  .scope{display:flex;align-items:center;gap:20px;font-size:12px;white-space:nowrap;color:var(--muted)}
+  .scope strong{font-weight:500;color:var(--ink)}
+  .readings{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 0 12px}
+  .reading-head,.metric-band,.sources{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr);gap:var(--column-gap)}
+  .reading-head{align-items:baseline;margin-bottom:7px}
+  h2{margin:0;font-size:14px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
+  .reading-head h2:first-child{color:var(--muted);font-size:12px;font-weight:400}
+  .metric-band{margin:0;align-items:center}
+  .aggregate{padding-bottom:10px}
+  .aggregate h3{margin:0 0 12px;font-size:14px;font-weight:400;color:var(--muted)}
+  .aggregate-number{color:var(--signal);font:300 60px/1.03 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .percent{font-size:.52em;letter-spacing:0;margin-left:4px}
+  .daily-plot{height:170px;position:relative;min-width:0}
+  .trace-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .trace-art path{fill:none;vector-effect:non-scaling-stroke}
+  .gridline{stroke:#48606a;stroke-width:.7;stroke-opacity:.18;stroke-dasharray:2 6}
+  .baseline{stroke:#48606a;stroke-width:.7;stroke-opacity:.36}
+  .membrane{stroke:var(--signal);stroke-width:12;stroke-opacity:.025;stroke-linecap:round;stroke-linejoin:round}
+  .trace{stroke:var(--signal);stroke-width:1;stroke-opacity:.28;stroke-linecap:round;stroke-linejoin:round}
+  .axis{position:absolute;inset:0;pointer-events:none;color:#809aa5;font:10px/1 var(--mono)}
+  .axis span{position:absolute;left:0;transform:translateY(-50%)}
+  .daily-points{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;padding:0;margin:0}
+  .daily-points li{position:relative;min-width:0}
+  .day{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);color:var(--muted);font:11px/1.2 var(--mono)}
+  .reading{position:absolute;top:var(--level);left:50%;transform:translate(-50%,calc(-100% - 13px));color:var(--signal);font:14px/1 var(--mono);letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .light-node{position:absolute;top:var(--level);left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 7px 2px color-mix(in srgb,var(--signal) 32%,transparent),0 0 23px 6px color-mix(in srgb,var(--signal) 9%,transparent)}
+  .sources{padding-top:27px;align-items:start}
+  .source-intro{padding-top:2px}
+  .source-intro h2{font-size:16px}
+  .finding{margin:15px 0 0;max-width:22ch;color:var(--muted);font-size:12px;line-height:1.65}
+  .finding strong{font-weight:500;color:var(--ink)}
+  .source-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
+  .source-table col:nth-child(1){width:21%}
+  .source-table col:nth-child(2){width:41%}
+  .source-table col:nth-child(3){width:18%}
+  .source-table col:nth-child(4){width:20%}
+  .source-table thead th{padding:0 0 12px;font-size:11px;color:var(--muted);font-weight:400}
+  .source-table th{text-align:left;font-weight:400}
+  .source-table th:not(:first-child),.source-table td{text-align:right}
+  .source-table tbody th,.source-table tbody td{padding:17px 0;border-top:1px solid var(--rule)}
+  .source-table td{font-family:var(--mono)}
+  .source-table td:nth-child(2){color:var(--visits)}
+  .source-table td:nth-child(3){color:var(--signups)}
+  .source-table td:nth-child(4){color:var(--conversion)}
+  .visit-reading{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:23px}
+  .source-track{display:block;position:relative;height:1px;background:#23363d;text-align:left}
+  .source-light{display:block;position:relative;height:1px;background:#9cf5d440}
+  .source-light:after{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;transform:translate(50%,-50%);border-radius:50%;background:var(--visits);box-shadow:0 0 7px 2px #9cf5d452,0 0 23px 6px #9cf5d417}
+  footer{margin-top:19px;color:var(--muted);font-size:11px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(min-width:1450px){
+    .page{padding-top:46px}
+    .daily-plot{height:184px}
+    .page-head{padding-bottom:34px}
+  }
+  @media(max-width:1000px){
+    :root{--label-width:155px;--column-gap:24px}
+    .page{padding:30px}
+    .aggregate-number{font-size:48px}
+    .aggregate h3{font-size:13px}
+    .reading{font-size:13px}
+    .visit-reading{grid-template-columns:minmax(0,1fr) 54px;gap:15px}
+  }
+  @media(max-width:760px){
+    :root{--label-width:135px;--column-gap:16px}
+    .page{padding:26px 22px}
+    .aggregate-number{font-size:42px}
+    h1{font-size:26px}
+    .scope{gap:12px;font-size:11px}
+    .daily-plot{height:180px}
+    .reading{font-size:12px}
+    .source-table{font-size:12px}
+    .source-table thead th{font-size:10px}
+    .visit-reading{grid-template-columns:minmax(0,1fr) 43px;gap:12px}
+  }
+  @media(max-width:640px){
+    .page{padding:24px 18px}
+    .page-head{align-items:flex-start;gap:20px;padding-bottom:24px}
+    h1{font-size:26px;max-width:210px}
+    .scope{display:block;text-align:right;font-size:11px}
+    .scope strong{display:block;margin-bottom:5px}
+    .readings{padding-top:20px;padding-bottom:16px}
+    .reading-head{display:flex;justify-content:space-between;gap:16px;margin-bottom:23px}
+    .reading-head h2{font-size:12px}
+    .metric-band{display:block;margin-bottom:27px}
+    .metric-band:last-child{margin-bottom:0}
+    .aggregate{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-bottom:0}
+    .aggregate h3{margin:0;font-size:14px}
+    .aggregate-number{font-size:38px;letter-spacing:-.045em}
+    .daily-plot{height:190px;margin-top:3px}
+    .reading{font-size:13px;letter-spacing:-.055em}
+    .day{font-size:11px}
+    .axis{font-size:10px}
+    .sources{display:block;padding-top:24px}
+    .source-intro{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+    .source-intro h2{font-size:15px;white-space:nowrap}
+    .finding{margin:0;max-width:22ch;font-size:11px;line-height:1.5;text-align:right}
+    .source-table{margin-top:23px;font-size:13px}
+    .source-table col:nth-child(1){width:20%}
+    .source-table col:nth-child(2){width:39%}
+    .source-table col:nth-child(3){width:18%}
+    .source-table col:nth-child(4){width:23%}
+    .visit-reading{grid-template-columns:minmax(0,1fr) 44px;gap:12px}
+    .source-table tbody th,.source-table tbody td{padding:16px 0}
+  }
+  @media(max-width:370px){
+    .page{padding-left:14px;padding-right:14px}
+    h1{font-size:24px}
+    .page-head{gap:12px}
+    .reading{font-size:12px}
+    .source-intro{display:block}
+    .finding{margin-top:7px;max-width:none;text-align:left}
+    .visit-reading{gap:8px}
+    .source-table{font-size:12px}
+  }
+  @media print{
+    :root{color-scheme:light;--water:#fff;--ink:#152b33;--muted:#465e68;--rule:#c5d0d4;--visits:#17674e;--signups:#624199;--conversion:#304f5b;--label-width:155px;--column-gap:24px}
+    .page{padding:0;max-width:none}
+    .readings{background:none}
+    .metric-band{break-inside:avoid}
+    .aggregate-number{font-size:42px}
+    .trace{stroke-opacity:1}
+    .membrane{display:none}
+    .light-node{background:var(--signal);box-shadow:none}
+    .axis{color:var(--muted)}
+    .daily-plot{height:150px}
+    .sources{break-inside:avoid}
+    .source-track{background:#c5d0d4}
+    .source-light{background:var(--visits)}
+    .source-light:after{box-shadow:none}
+  }
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <h1>Website performance</h1>
+    <div class="scope"><strong>Week 01</strong><span>Synthetic data</span></div>
+  </header>
+
+  <section class="readings" aria-label="Weekly totals and daily activity">
+    <div class="reading-head"><h2>Weekly totals</h2><h2>Daily activity</h2></div>
+
+    <figure class="metric-band visits" aria-labelledby="visits-label" style="--signal:var(--visits)">
+      <figcaption class="aggregate">
+        <h3 id="visits-label">Visits</h3>
+        <div class="aggregate-number">12,480<span class="sr-only"> for the week</span></div>
+      </figcaption>
+      <div class="daily-plot">
+        <div class="axis" aria-hidden="true"><span style="top:20%">2,400</span><span style="top:55%">1,200</span><span style="top:90%">0</span></div>
+        <svg class="trace-art" viewBox="0 0 700 200" preserveAspectRatio="none" aria-hidden="true">
+          <path class="gridline" d="M 40 40 H 670 M 40 110 H 670"/>
+          <path class="baseline" d="M 40 180 H 670"/>
+          <path class="membrane" d="M 50 97.16667 L 150 86.66667 L 250 76.16667 L 350 84.33333 L 450 68 L 550 62.16667 L 650 57.5"/>
+          <path class="trace" d="M 50 97.16667 L 150 86.66667 L 250 76.16667 L 350 84.33333 L 450 68 L 550 62.16667 L 650 57.5"/>
+        </svg>
+        <ol class="daily-points" aria-label="Daily visits">
+          <li style="--level:48.58333%">
+            <span class="day"><span aria-hidden="true">Mon</span><span class="sr-only">Monday: </span></span>
+            <span class="reading">1,420<span class="sr-only"> visits</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:43.33333%">
+            <span class="day"><span aria-hidden="true">Tue</span><span class="sr-only">Tuesday: </span></span>
+            <span class="reading">1,600<span class="sr-only"> visits</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:38.08333%">
+            <span class="day"><span aria-hidden="true">Wed</span><span class="sr-only">Wednesday: </span></span>
+            <span class="reading">1,780<span class="sr-only"> visits</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:42.16667%">
+            <span class="day"><span aria-hidden="true">Thu</span><span class="sr-only">Thursday: </span></span>
+            <span class="reading">1,640<span class="sr-only"> visits</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:34%">
+            <span class="day"><span aria-hidden="true">Fri</span><span class="sr-only">Friday: </span></span>
+            <span class="reading">1,920<span class="sr-only"> visits</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:31.08333%">
+            <span class="day"><span aria-hidden="true">Sat</span><span class="sr-only">Saturday: </span></span>
+            <span class="reading">2,020<span class="sr-only"> visits</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:28.75%">
+            <span class="day"><span aria-hidden="true">Sun</span><span class="sr-only">Sunday: </span></span>
+            <span class="reading">2,100<span class="sr-only"> visits</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+        </ol>
+      </div>
+    </figure>
+
+    <figure class="metric-band signups" aria-labelledby="signups-label" style="--signal:var(--signups)">
+      <figcaption class="aggregate">
+        <h3 id="signups-label">Signups</h3>
+        <div class="aggregate-number">624<span class="sr-only"> for the week</span></div>
+      </figcaption>
+      <div class="daily-plot">
+        <div class="axis" aria-hidden="true"><span style="top:20%">140</span><span style="top:55%">70</span><span style="top:90%">0</span></div>
+        <svg class="trace-art" viewBox="0 0 700 200" preserveAspectRatio="none" aria-hidden="true">
+          <path class="gridline" d="M 40 40 H 670 M 40 110 H 670"/>
+          <path class="baseline" d="M 40 180 H 670"/>
+          <path class="membrane" d="M 50 123 L 150 108 L 250 91 L 350 106 L 450 84 L 550 71 L 650 53"/>
+          <path class="trace" d="M 50 123 L 150 108 L 250 91 L 350 106 L 450 84 L 550 71 L 650 53"/>
+        </svg>
+        <ol class="daily-points" aria-label="Daily signups">
+          <li style="--level:61.5%">
+            <span class="day"><span aria-hidden="true">Mon</span><span class="sr-only">Monday: </span></span>
+            <span class="reading">57<span class="sr-only"> signups</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:54%">
+            <span class="day"><span aria-hidden="true">Tue</span><span class="sr-only">Tuesday: </span></span>
+            <span class="reading">72<span class="sr-only"> signups</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:45.5%">
+            <span class="day"><span aria-hidden="true">Wed</span><span class="sr-only">Wednesday: </span></span>
+            <span class="reading">89<span class="sr-only"> signups</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:53%">
+            <span class="day"><span aria-hidden="true">Thu</span><span class="sr-only">Thursday: </span></span>
+            <span class="reading">74<span class="sr-only"> signups</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:42%">
+            <span class="day"><span aria-hidden="true">Fri</span><span class="sr-only">Friday: </span></span>
+            <span class="reading">96<span class="sr-only"> signups</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:35.5%">
+            <span class="day"><span aria-hidden="true">Sat</span><span class="sr-only">Saturday: </span></span>
+            <span class="reading">109<span class="sr-only"> signups</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:26.5%">
+            <span class="day"><span aria-hidden="true">Sun</span><span class="sr-only">Sunday: </span></span>
+            <span class="reading">127<span class="sr-only"> signups</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+        </ol>
+      </div>
+    </figure>
+
+    <figure class="metric-band conversion" aria-labelledby="conversion-label" style="--signal:var(--conversion)">
+      <figcaption class="aggregate">
+        <h3 id="conversion-label">Conversion</h3>
+        <div class="aggregate-number">5.00<span class="percent">%</span><span class="sr-only"> overall conversion</span></div>
+      </figcaption>
+      <div class="daily-plot">
+        <div class="axis" aria-hidden="true"><span style="top:20%">7%</span><span style="top:55%">3.5%</span><span style="top:90%">0%</span></div>
+        <svg class="trace-art" viewBox="0 0 700 200" preserveAspectRatio="none" aria-hidden="true">
+          <path class="gridline" d="M 40 40 H 670 M 40 110 H 670"/>
+          <path class="baseline" d="M 40 180 H 670"/>
+          <path class="membrane" d="M 50 99.71831 L 150 90 L 250 80 L 350 89.7561 L 450 80 L 550 72.07921 L 650 59.04762"/>
+          <path class="trace" d="M 50 99.71831 L 150 90 L 250 80 L 350 89.7561 L 450 80 L 550 72.07921 L 650 59.04762"/>
+        </svg>
+        <ol class="daily-points" aria-label="Daily conversion">
+          <li style="--level:49.85915%">
+            <span class="day"><span aria-hidden="true">Mon</span><span class="sr-only">Monday: </span></span>
+            <span class="reading">4.01%<span class="sr-only"> conversion</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:45%">
+            <span class="day"><span aria-hidden="true">Tue</span><span class="sr-only">Tuesday: </span></span>
+            <span class="reading">4.50%<span class="sr-only"> conversion</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:40%">
+            <span class="day"><span aria-hidden="true">Wed</span><span class="sr-only">Wednesday: </span></span>
+            <span class="reading">5.00%<span class="sr-only"> conversion</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:44.87805%">
+            <span class="day"><span aria-hidden="true">Thu</span><span class="sr-only">Thursday: </span></span>
+            <span class="reading">4.51%<span class="sr-only"> conversion</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:40%">
+            <span class="day"><span aria-hidden="true">Fri</span><span class="sr-only">Friday: </span></span>
+            <span class="reading">5.00%<span class="sr-only"> conversion</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:36.0396%">
+            <span class="day"><span aria-hidden="true">Sat</span><span class="sr-only">Saturday: </span></span>
+            <span class="reading">5.40%<span class="sr-only"> conversion</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+          <li style="--level:29.52381%">
+            <span class="day"><span aria-hidden="true">Sun</span><span class="sr-only">Sunday: </span></span>
+            <span class="reading">6.05%<span class="sr-only"> conversion</span></span>
+            <span class="light-node" aria-hidden="true"></span>
+          </li>
+        </ol>
+      </div>
+    </figure>
+  </section>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <div class="source-intro">
+      <h2 id="sources-title">Traffic sources</h2>
+      <p class="finding"><strong>Direct</strong> led in visits and conversion.</p>
+    </div>
+    <table class="source-table">
+      <caption class="sr-only">Traffic source performance for Week 01. Visits are compared on a shared scale.</caption>
+      <colgroup><col><col><col><col></colgroup>
+      <thead><tr><th scope="col">Source</th><th scope="col">Visits</th><th scope="col">Signups</th><th scope="col">Conversion</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Direct</th><td><div class="visit-reading"><span class="source-track" aria-hidden="true"><span class="source-light" style="width:100%"></span></span><span>5,240</span></div></td><td>314</td><td>5.99%</td></tr>
+        <tr><th scope="row">Search</th><td><div class="visit-reading"><span class="source-track" aria-hidden="true"><span class="source-light" style="width:85.49618%"></span></span><span>4,480</span></div></td><td>224</td><td>5.00%</td></tr>
+        <tr><th scope="row">Social</th><td><div class="visit-reading"><span class="source-track" aria-hidden="true"><span class="source-light" style="width:52.67176%"></span></span><span>2,760</span></div></td><td>86</td><td>3.12%</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <footer>Conversion = signups ÷ visits.</footer>
+</main>
+</body>
+</html>

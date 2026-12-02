@@ -1,0 +1,24 @@
+The previous result is a conventional dark SaaS dashboard with an aquatic accessory. Remove the jellyfish mark and change two colors, and almost none of its design would suggest deep-sea bioluminescence. The ingredient does not govern the composition.
+
+The weakest decisions:
+- The two rounded cards, separate brand bar, three KPI blocks, and familiar area chart are an interchangeable dashboard template. They parcel the information into containers instead of establishing a distinctive visual structure.
+- The theme stops at a navy background, mint highlights, a small jellyfish, and a few glows. Those are surface treatments. The layout and the way quantities appear remain generic.
+- The typography provides ordinary heading hierarchy but no deliberate relationship between darkness, luminous signals, and precise readings.
+- Lavender means signups in one place and Social in another. Mint means visits, Direct, and a conversion highlight. Those overlapping meanings weaken the information.
+- The Sunday callout repeats the selected Sunday reading. Direct's 314 signups appear twice, followed by a comparatively large claim about exceeding the other sources combined. That advantage is only four signups. Meanwhile, the useful daily figures are hidden in a disclosure.
+
+One visual idea: the data itself is bioluminescent. A continuous dark field carries seven luminous filaments, each rising from a shared zero baseline to its measured daily value. Their points of light supply the chart's form; the aligned numerical readings supply its precision. This replaces the card composition and decorative emblem rather than adding an ocean illustration.
+
+Applied once:
+- Composed the title, week, synthetic-data label, and totals together. Removed the separate brand masthead.
+- Replaced the boxed area chart with a full-width field of luminous stems. A common zero-based scale remains explicit, and the Visits/Signups control changes both the plotted heights and axis.
+- Aligned all seven days and all three daily metrics directly beneath their stems. Every supplied daily figure and calculated conversion remains visible without hover, clicking a point, or opening a disclosure.
+- Used restrained sans-serif headings and tabular monospaced readings. Bright numbers and small light-emitting endpoints establish the hierarchy against a nearly black ground.
+- Continued the same filament treatment through the source comparisons. Mint consistently identifies visits, lavender identifies signups, and neutral text identifies conversion.
+- Kept a single short source finding and a peak marker. Removed duplicate KPI prose and repeated period labels.
+- Preserved Week 01, the synthetic-data disclosure, all supplied counts, totals of 12,480 visits and 624 signups, 5.00% overall conversion, and the conversion definition. No outside figures or benchmark claims were added.
+- Kept semantic data tables, labeled keyboard-operable metric buttons, a chart description and update announcement, a static initial chart, responsive layouts, and reduced-motion behavior.
+
+The chart uses height and line length for quantity; glow is an identity treatment, not a second numeric scale. All rate calculations use signups divided by visits, rounded to two decimal places. The daily and source totals reconcile.
+
+Validation before saving: the embedded JavaScript compiled, the supplied daily and source sums reconciled, and the listed daily/source conversion rates were checked. No rendered browser review was performed. The revised HTML and this critique were saved once; the earlier output was left untouched.

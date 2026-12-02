@@ -103,6 +103,16 @@
 !/work/prompt-study/viewer.css
 !/work/prompt-study/viewer.js
 !/work/prompt-study/runs/
+!/work/first-die-astra/
+/work/first-die-astra/*
+!/work/first-die-astra/prompts.mjs
+!/work/first-die-astra/wrapper.mjs
+!/work/first-die-astra/run.mjs
+!/work/first-die-astra/record.mjs
+!/work/first-die-astra/catalog.mjs
+!/work/first-die-astra/check.mjs
+!/work/first-die-astra/protocol.json
+!/work/first-die-astra/runs/
 
 # Credentials and local service state are never source files.
 **/.env

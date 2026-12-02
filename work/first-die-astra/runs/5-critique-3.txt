@@ -1,0 +1,23 @@
+Single refinement of 5-3.html
+
+Originality
+
+The design is still recognizably a dark analytics dashboard. A jellyfish emblem, asymmetric corners and illuminated borders do not make its structure original. Calling those edges a membrane would be an explanation of the styling, not an achievement visible in the report. That limitation should be acknowledged rather than concealed beneath more decoration.
+
+The chart is the part that earns the ingredient: small luminous points, a precise connecting trace and faint vertical filaments against darkness. Its light now belongs to observations and selection. Preserve that. Adding an ocean illustration, animated particles, stronger ambient glow or marine vocabulary would compete with a report containing only seven days and three sources. There is no justified wholesale visual redesign here.
+
+Clarity
+
+The separate highest-day sentence has become dead weight. In the initial view, Sunday and 2,100 already appear in the selected-day readout and beside the highest plotted point. The sentence repeats them in another full-width row. Its glowing bullet is also an extra light mark that represents neither a measurement nor an interaction state. Delete the sentence and its styling and render logic. The highest day remains evident from the labeled chart; every figure remains in the daily table and chart description. Keep a modest gap before Daily figures instead of a redundant explanatory band.
+
+The metric toggle has a 38-pixel minimum height while the day controls use 44 pixels. Give both the same 44-pixel minimum height. This is a practical refinement of the existing controls, not a reason to add labels, instructions or another navigation pattern.
+
+The fallback still has a weakness: without JavaScript, the static 640-unit chart scales down as a whole, including its type. The exact table exists but starts closed. Make Daily figures open in the saved HTML and collapse it only after the chart and its controls have initialized successfully. That preserves the compact interactive view while exposing readable, complete daily data when scripting is unavailable. It does not pretend the static plot has the responsive typography supplied by JavaScript.
+
+Preserved decisions
+
+Keep the visible values on every plotted point, stable day selection, direct chart clicks, native day buttons, keyboard navigation, zero-based axes and straight line geometry. Keep cyan for visits, violet for signups and neutral conversion text. Keep the compact header, weekly totals, source bars, all source counts and rates, the calibrated 314-versus-310 comparison and the concise conversion definition.
+
+All supplied data, derived rates and the purpose remain unchanged. The refinement develops the same ingredient through restraint: retain the luminous data marks and remove an unnecessary illuminated annotation. No additional content or ornamental system is warranted.
+
+This is one source-based critique and one refinement. No rendered inspection, external sources, other experiments or subsequent refinement pass were used.

@@ -1,0 +1,20 @@
+The previous revision removed the weather clip art, but a ruled accounting sheet is not automatically a weather identity. The heavy Impact masthead and dark totals strip do most of the expressive work; the actual reading experience remains a generic metric dashboard. Its stronger structural idea — seven aligned days — stops short of being useful enough.
+
+The weakest decisions:
+
+1. The chart toggle hides the relationship the owner most needs to see. Visits rise 47.9% from Monday to Sunday, while signups rise 122.8%. Switching between two pictures makes that divergence harder to inspect. A weather observation board earns its format by keeping related measurements aligned and visible together.
+2. Weekly totals sit in a separate banner, far from their daily series. Each metric has to be mentally reconnected to its plot and its data row. The visual hierarchy favors the total cards even though their borders have been removed.
+3. The narrow-screen solution squeezes eight table columns into the viewport. Counts fall to 11.5px and conversion rates to 10.5px. Preserving every cell is not the same as preserving a comfortable reading experience.
+4. Exact readings, the plot and the table row duplicate the same visual task, while the display font tries to supply a personality that the chart structure should carry. More weather vocabulary or illustration would only cover this weakness.
+
+One refinement applied: a weekly weather observation chart, organized as a meteogram.
+
+The daily board now contains two permanently visible, vertically aligned measurement tracks: a visits curve and signup columns. They share the seven-day timeline and have separate, explicitly numbered zero-based scales. Exact counts sit at their actual points or bars. Conversion stays a simple row of seven rates; a third graph would add little. Sunday remains a continuous emphasized column because it leads both counts.
+
+Weekly totals move into the left rail beside their respective daily readings. Monday-to-Sunday changes sit with the matching metric, so the two different increases are visible together. The former totals banner, chart toggle, repeated visible count rows and Impact title are replaced rather than retained alongside the new design. The smaller masthead, measured typography, warm visits field and cool signup track support the observation-board structure. No fictional weather ratings, temperatures, predictions or extra observations are introduced.
+
+On narrow screens each total becomes the heading of its own track, with an explicit Week total label. The charts use the full width and repeat their day labels locally. Daily counts are directly labeled; conversion rates remain visible at a larger size than before. The accessible daily table retains all exact readings and weekly totals, and becomes the visible fallback when JavaScript is disabled. The source table, properly scaled visit bars and concise Direct finding already serve the task and are retained.
+
+All supplied daily and source counts are unchanged. Weekly totals remain 12,480 visits and 624 signups, with 5.0% conversion. Daily and source conversion rates retain the same one-decimal rounding. The 47.9% and 122.8% endpoint changes were already present in the previous result; both are now visible simultaneously. The complete HTML is self-contained and has no external assets or animation.
+
+Verification before saving: the embedded JavaScript passed a syntax check; daily and source counts reconciled to the weekly totals; endpoint changes and rounded conversion rates were checked; all supplied counts were checked against the HTML. The page was not browser-rendered in this pass, so layout behavior is not claimed as visually verified. This is one revision, and the saved HTML was not subsequently edited.

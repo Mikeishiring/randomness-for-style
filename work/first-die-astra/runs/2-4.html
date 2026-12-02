@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Site Weather — Week 01</title>
+<style>
+:root{--paper:#f5f4ed;--surface:#fffef9;--ink:#223c42;--muted:#586d70;--line:#cdd7cf;--sun:#f6cb60;--visits:#a66513;--signups:#277a85}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}button,summary{font:inherit}button{cursor:pointer}button:focus-visible,summary:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--signups);outline-offset:4px}svg{display:block}main,.masthead{width:min(1240px,calc(100% - 88px));margin:auto}.masthead{display:flex;align-items:center;justify-content:space-between;padding:24px 0 20px;border-bottom:2px solid var(--ink);gap:20px}.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,"Times New Roman",serif;font-size:25px;letter-spacing:-.7px}.brand svg{width:35px;height:35px}.edition{display:flex;align-items:center;gap:16px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}.edition span+span{border-left:1px solid #bec9c5;padding-left:16px;color:var(--muted)}.intro{position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:32px 0;overflow:hidden}.intro h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,4.4vw,62px);font-weight:400;line-height:1.08;letter-spacing:-2.7px;margin:0 0 12px}.intro h1 em{font-weight:400}.intro p{margin:0;color:var(--muted);font-size:15px}.weather-art{width:205px;height:130px;flex-shrink:0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-top-color:var(--ink);border-bottom-color:var(--ink);background:var(--surface);margin-bottom:24px}.metric{padding:20px 26px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric:first-child{background:var(--sun)}.metric-label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:550;gap:8px}.measure-mark{width:9px;height:9px;border-radius:50%;border:2px solid var(--visits);flex-shrink:0}.measure-mark.blue{border-color:var(--signups)}.metric-value{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:43px;line-height:1.2;font-weight:400;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin-top:12px}.metric-value small{font-size:.64em;letter-spacing:-1px}.metric-note{font-size:12px;color:var(--muted);margin:7px 0 0}.dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);align-items:stretch;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--ink)}.panel{min-width:0;padding:24px}.panel-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;min-height:44px}.panel h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;line-height:1.25;font-weight:400;letter-spacing:-.6px;margin:0}.segmented{display:flex;margin-left:auto;border:1px solid var(--line);border-radius:4px;padding:2px;gap:2px;flex-shrink:0}.segmented button{border:0;border-radius:2px;min-height:36px;padding:5px 12px;color:var(--muted);background:transparent;font-size:12px;line-height:1.5}.segmented button[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:600}.chart-readout{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:56px;margin:8px 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.chart-readout strong{color:var(--ink);font-weight:650;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.readout-item{display:flex;align-items:center;gap:5px;white-space:nowrap}.dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--visits)}.dot.blue{background:var(--signups)}.chart-wrap{position:relative;min-width:0}.chart{width:100%;height:250px;overflow:visible}.chart text{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;fill:var(--muted)}.chart .tick-line,.chart .baseline{stroke:var(--line);stroke-width:1}.chart .day-grid{stroke:#e6ebe4;stroke-width:1}.chart .data-point{cursor:pointer;outline:none}.chart .data-point .hit{fill:transparent;stroke:none}.chart .data-point .ring,.chart .data-point .crosshair{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:0}.chart .data-point:focus-visible .ring,.chart .data-point.is-selected .ring,.chart .data-point:focus-visible .crosshair,.chart .data-point.is-selected .crosshair{opacity:1}.chart .day-selected{fill:var(--ink);font-weight:700}.chart-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:15px;margin-top:7px;font-size:12px;color:var(--muted)}.chart-note strong{color:var(--ink);font-size:15px;font-weight:600}.chart-note span:last-child{text-align:right}.sources{display:flex;flex-direction:column;border-left:1px solid var(--line)}.source-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:26px 0 20px}.source-table thead th{font-size:11px;font-weight:500;color:var(--muted);padding:0 0 12px;vertical-align:bottom}.source-table th{text-align:left}.source-table td{text-align:right}.source-table thead th:not(:first-child){text-align:right;padding-left:8px}.source-table tbody th{padding:22px 0;font-weight:550;font-size:14px}.source-table tbody td{padding:22px 0 22px 8px;vertical-align:middle;font-size:14px;white-space:nowrap}.source-table tbody tr{border-top:1px solid var(--line)}.source-bar{height:4px;width:100%;background:#ede8db;margin-top:8px;overflow:hidden}.source-bar span{height:100%;display:block;background:var(--visits)}.source-table td:last-child{font-weight:600}.source-takeaway{border-top:1px solid var(--line);padding-top:16px;margin-top:auto;font-size:13px;line-height:1.6}.source-takeaway p{margin:0}.daily-table{margin:22px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.daily-table summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;padding:17px 2px;cursor:pointer;font-size:14px;font-weight:550}.daily-table summary::-webkit-details-marker{display:none}.daily-table summary svg{width:18px;height:18px}.daily-table[open] summary svg{transform:rotate(180deg)}.table-scroll{overflow:auto;padding-bottom:14px}.daily-table table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;min-width:380px}.daily-table th,.daily-table td{padding:11px 16px;text-align:right;border-top:1px solid var(--line)}.daily-table th:first-child,.daily-table td:first-child{text-align:left}.daily-table thead th{font-size:12px;color:var(--muted);font-weight:500}.daily-table tbody th{font-weight:500}.daily-table tbody tr:last-child{background:#eeeee3}.daily-table tfoot th,.daily-table tfoot td{font-weight:650}.method{font-size:12px;color:var(--muted);margin:4px 16px 18px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chart .axis-title{font-family:inherit;font-weight:600;fill:var(--ink)}.chart .extreme-label{font-size:11px;font-weight:600;fill:var(--ink)}.day-controls{position:relative;height:58px;margin-top:3px}.day-control{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:5px 0;border:1px solid transparent;border-bottom:2px solid transparent;background:transparent;color:var(--muted);font-size:12px;line-height:16px;white-space:nowrap;border-radius:2px}.day-control strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;font-weight:500;line-height:16px;letter-spacing:-.2px;color:var(--ink);font-variant-numeric:tabular-nums}.day-control:hover{background:#f0f1e9}.day-control[aria-pressed="true"]{background:var(--chart-wash,#faf0d8);border-bottom-color:var(--chart-color,#a66513);color:var(--ink);font-weight:650}.day-control:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:1}.day-control[aria-pressed="true"] strong{font-weight:650}
+@media(max-width:1000px){main,.masthead{width:calc(100% - 48px)}.dashboard{grid-template-columns:1fr}.sources{border-left:0;border-top:1px solid var(--line)}.source-takeaway{margin-top:0}.weather-art{width:180px}.intro h1{font-size:48px}.metric-value{font-size:38px}.source-table{margin-top:20px}.source-table tbody th,.source-table tbody td{padding-top:18px;padding-bottom:18px}}
+@media(max-width:600px){main,.masthead{width:calc(100% - 32px)}.masthead{padding:18px 0}.brand{font-size:21px;gap:8px}.brand svg{width:28px;height:28px}.edition{font-family:inherit;font-size:11px;gap:8px}.edition span+span{padding-left:8px}.intro{padding:27px 0;gap:0;align-items:flex-start}.intro h1{font-size:39px;letter-spacing:-1.8px;max-width:250px}.intro p{font-size:13px;max-width:260px}.weather-art{width:78px;height:78px;margin-top:2px;margin-left:-8px}.metrics{margin-bottom:18px}.metric{padding:15px 10px}.metric-label{font-size:11px;gap:4px}.measure-mark{width:7px;height:7px}.metric-value{font-size:clamp(20px,5.6vw,32px);letter-spacing:-1px;margin-top:10px}.metric-note{font-size:11px;line-height:1.4;margin-top:6px}.panel{padding:18px 14px}.panel h2{font-size:22px}.panel-heading{gap:8px}.segmented button{padding:5px 9px;min-height:40px}.chart-readout{display:grid;grid-template-columns:auto 1fr 1fr;gap:3px 12px;font-size:12px;min-height:60px;margin:8px 0}.chart-readout>strong{grid-row:1 / 3;align-self:start;padding-top:1px}.chart-readout>span:last-child{grid-column:2 / 4}.chart{height:210px}.day-control strong{font-size:10.5px}.chart-note{font-size:12px;padding-top:13px}.chart-note strong{font-size:14px}.source-table tbody th,.source-table tbody td{font-size:13px}.source-table thead th{font-size:11px}.daily-table{margin-top:18px}.source-takeaway{font-size:13px}}
+@media(max-width:360px){.brand{font-size:19px}.brand svg{width:25px;height:25px}.edition{gap:6px;font-size:10px}.edition span+span{padding-left:6px}.panel-heading{flex-wrap:wrap}.segmented{margin-left:auto}.chart-readout{gap:3px 9px}.source-table tbody th,.source-table tbody td{font-size:12px}.source-table thead th{font-size:10px}.measure-mark{display:none}}
+@media(prefers-reduced-motion:no-preference){.segmented button{transition:background .15s ease,color .15s ease}.daily-table summary svg{transition:transform .15s ease}}
+.chart .reference-line{stroke:var(--ink);stroke-width:1;stroke-dasharray:4 4;opacity:.5}.chart .reference-label{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}.chart-note>span:last-child{margin-left:auto}
+@media(max-width:600px){.trend .panel-heading{row-gap:12px}.trend .segmented{flex:1 1 240px}.trend .segmented button{flex:1}.chart-note{column-gap:12px;row-gap:4px}}
+@media print{body{background:white}main,.masthead{width:100%}.metric,.panel{break-inside:avoid}.dashboard{grid-template-columns:1fr}.sources{border-left:0;border-top:1px solid var(--line)}.weather-art{width:160px}.daily-table{display:block}.daily-table>div{display:block}.segmented{display:none}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="#f6cb60" stroke="#223c42" stroke-width="1.5"/><g stroke="#223c42" stroke-width="1.5" stroke-linecap="round"><path d="M20 2v5M20 33v5M2 20h5M33 20h5M7.3 7.3l3.5 3.5M29.2 29.2l3.5 3.5M7.3 32.7l3.5-3.5M29.2 10.8l3.5-3.5"/></g></svg>
+    <span>Site weather</span>
+  </div>
+  <div class="edition"><span>Week 01</span><span>Synthetic data</span></div>
+</header>
+<main>
+  <section class="intro" aria-labelledby="page-title">
+    <div><h1 id="page-title">A bright <em>finish.</em></h1><p>Sunday led with 2,100 visits and 127 signups.</p></div>
+    <svg class="weather-art" viewBox="0 0 260 150" fill="none" aria-hidden="true">
+      <g stroke="#cfd9d4" stroke-width="1"><path d="M4 126C33 126 36 96 63 96s40 35 75 35 52-32 99-32h22"/><path d="M0 139c38 0 39-30 65-30s41 35 75 35 52-32 98-32h21"/><path d="M18 10c34 0 34 31 68 31s37-30 72-30 41 30 88 30"/></g>
+      <circle cx="157" cy="62" r="37" fill="#f6cb60"/>
+      <g stroke="#b08a38" stroke-width="1.5" stroke-linecap="round"><path d="M157 12V5M157 119v-7M107 62h-7M214 62h-7M122 27l-5-5M197 102l-5-5M122 97l-5 5M197 22l-5 5"/></g>
+      <path d="M67 111c-14 0-23-9-23-20 0-12 9-21 21-22 4-17 18-28 35-28 22 0 38 16 39 36 14-2 26 6 26 17 0 10-9 17-22 17H67Z" fill="#f5f4ed" stroke="#8ca4a5" stroke-width="1.5"/>
+      <path d="M62 121h54M127 121h24" stroke="#8ca4a5" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </section>
+  <section class="metrics" aria-label="Week 01 totals">
+    <article class="metric">
+      <div class="metric-label"><span>Visits</span><span class="measure-mark" aria-hidden="true"></span></div>
+      <div class="metric-value">12,480</div>
+    </article>
+    <article class="metric">
+      <div class="metric-label"><span>Signups</span><span class="measure-mark blue" aria-hidden="true"></span></div>
+      <div class="metric-value">624</div>
+    </article>
+    <article class="metric">
+      <div class="metric-label">Conversion</div>
+      <div class="metric-value">5.0<small>%</small></div><p class="metric-note">Signups ÷ visits</p>
+    </article>
+  </section>
+  <div class="dashboard">
+    <section class="panel trend" aria-labelledby="daily-title">
+      <div class="panel-heading"><h2 id="daily-title">Daily observations</h2><div class="segmented" role="group" aria-label="Chart measure"><button type="button" data-metric="visits" aria-pressed="true">Visits</button><button type="button" data-metric="signups" aria-pressed="false">Signups</button><button type="button" data-metric="conversion" aria-pressed="false">Conversion</button></div></div>
+      <div class="chart-readout" id="chart-readout" aria-live="polite" aria-atomic="true"><strong>Sun</strong><span class="readout-item"><i class="dot" aria-hidden="true"></i>2,100 visits</span><span class="readout-item"><i class="dot blue" aria-hidden="true"></i>127 signups</span><span>6.0% conversion</span></div>
+      <div class="chart-wrap"><svg id="daily-chart" class="chart" viewBox="0 0 760 310" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">Daily visits, Week 01</title><desc id="chart-desc">Visits rise from 1,420 on Monday to 2,100 on Sunday, with a dip on Thursday. Select a day to see visits, signups and conversion. Exact values are also in Daily figures.</desc><g id="chart-grid"></g><path id="chart-area" fill="#f6cb60" fill-opacity=".19"></path><path id="chart-line" fill="none" stroke="#a66513" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><g id="chart-points"></g><g id="chart-annotations"></g></svg><div id="day-controls" class="day-controls" role="group" aria-label="Choose a day; counts show visits"></div></div>
+      <div class="chart-note"><span id="trend-label">Monday → Sunday</span><span><strong id="trend-value">+47.9%</strong> <span id="trend-unit">visits</span></span></div>
+    </section>
+    <section class="panel sources" aria-labelledby="source-title">
+      <div class="panel-heading"><h2 id="source-title">Visit sources</h2></div>
+      <table class="source-table">
+        <caption class="sr-only">Week 01 performance by traffic source. Bars compare visits, scaled to Direct's 5,240 visits.</caption>
+        <colgroup><col style="width:26%"><col style="width:24%"><col style="width:22%"><col style="width:28%"></colgroup>
+        <thead><tr><th scope="col">Source</th><th scope="col">Visits</th><th scope="col">Signups</th><th scope="col">Conversion</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Direct</th><td>5,240<div class="source-bar" aria-hidden="true"><span style="width:100%"></span></div></td><td>314</td><td>6.0%</td></tr>
+          <tr><th scope="row">Search</th><td>4,480<div class="source-bar" aria-hidden="true"><span style="width:85.496%"></span></div></td><td>224</td><td>5.0%</td></tr>
+          <tr><th scope="row">Social</th><td>2,760<div class="source-bar" aria-hidden="true"><span style="width:52.672%"></span></div></td><td>86</td><td>3.1%</td></tr>
+        </tbody>
+      </table>
+      <div class="source-takeaway"><p>Direct supplied 314 of 624 signups.</p></div>
+    </section>
+  </div>
+  <details class="daily-table">
+    <summary>Daily figures<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Daily performance table">
+      <table><caption class="sr-only">All supplied daily figures and calculated conversion rates for Week 01</caption><thead><tr><th scope="col">Day</th><th scope="col">Visits</th><th scope="col">Signups</th><th scope="col">Conversion</th></tr></thead><tbody>
+      <tr><th scope="row">Monday</th><td>1,420</td><td>57</td><td>4.0%</td></tr>
+      <tr><th scope="row">Tuesday</th><td>1,600</td><td>72</td><td>4.5%</td></tr>
+      <tr><th scope="row">Wednesday</th><td>1,780</td><td>89</td><td>5.0%</td></tr>
+      <tr><th scope="row">Thursday</th><td>1,640</td><td>74</td><td>4.5%</td></tr>
+      <tr><th scope="row">Friday</th><td>1,920</td><td>96</td><td>5.0%</td></tr>
+      <tr><th scope="row">Saturday</th><td>2,020</td><td>109</td><td>5.4%</td></tr>
+      <tr><th scope="row">Sunday</th><td>2,100</td><td>127</td><td>6.0%</td></tr>
+      </tbody><tfoot><tr><th scope="row">Week 01</th><td>12,480</td><td>624</td><td>5.0%</td></tr></tfoot></table>
+    </div>
+    <p class="method">Conversion is signups divided by visits. Weekly conversion uses weekly totals. Percentages are rounded to one decimal. Monday-to-Sunday changes are relative for counts and in percentage points for conversion.</p>
+  </details>
+  <noscript><p>Enable JavaScript for the interactive chart. All figures are available in the tables.</p></noscript>
+</main>
+<script>
+(() => {
+  'use strict';
+  const days = [
+    {day:'Mon',name:'Monday',visits:1420,signups:57},
+    {day:'Tue',name:'Tuesday',visits:1600,signups:72},
+    {day:'Wed',name:'Wednesday',visits:1780,signups:89},
+    {day:'Thu',name:'Thursday',visits:1640,signups:74},
+    {day:'Fri',name:'Friday',visits:1920,signups:96},
+    {day:'Sat',name:'Saturday',visits:2020,signups:109},
+    {day:'Sun',name:'Sunday',visits:2100,signups:127}
+  ];
+  const ns = 'http://www.w3.org/2000/svg';
+  const format = value => value.toLocaleString('en-US');
+  const chart = document.getElementById('daily-chart');
+  const chartWrap = chart.parentElement;
+  const points = document.getElementById('chart-points');
+  const controls = document.getElementById('day-controls');
+  const totals = days.reduce((sum,day) => ({visits:sum.visits+day.visits,signups:sum.signups+day.signups}),{visits:0,signups:0});
+  const weeklyConversion = totals.signups/totals.visits*100;
+  let metric = 'visits';
+  let selected = 6;
+  let renderedWidth = 0;
+  const config = {
+    visits:{label:'Visits',max:2100,ticks:[0,700,1400,2100],color:'#a66513',fill:'#f6cb60',wash:'#faf0d8'},
+    signups:{label:'Signups',max:150,ticks:[0,50,100,150],color:'#277a85',fill:'#7bb8bf',wash:'#e9f2f2'},
+    conversion:{label:'Conversion',max:8,ticks:[0,2,4,6,8],color:'#223c42',fill:'#a9b9ba',wash:'#eaf0ed'}
+  };
+  const valueFor = day => metric === 'conversion' ? day.signups/day.visits*100 : day[metric];
+  const formatValue = value => metric === 'conversion' ? value.toFixed(1)+'%' : format(value);
+  const make = (name, attrs, text) => {
+    const element = document.createElementNS(ns,name);
+    Object.entries(attrs).forEach(([key,value]) => element.setAttribute(key,value));
+    if(text !== undefined) element.textContent = text;
+    return element;
+  };
+  function select(index) {
+    selected = index;
+    const day = days[index];
+    const readout = document.getElementById('chart-readout');
+    readout.replaceChildren();
+    const label = document.createElement('strong');
+    label.textContent = day.day;
+    readout.append(label);
+    ['visits','signups'].forEach(key => {
+      const item = document.createElement('span');
+      item.className = 'readout-item';
+      const dot = document.createElement('i');
+      dot.className = key === 'visits' ? 'dot' : 'dot blue';
+      dot.setAttribute('aria-hidden','true');
+      item.append(dot,document.createTextNode(format(day[key])+' '+key));
+      readout.append(item);
+    });
+    const rate = document.createElement('span');
+    rate.textContent = (day.signups/day.visits*100).toFixed(1)+'% conversion';
+    readout.append(rate);
+    Array.from(points.children).forEach((point,i) => point.classList.toggle('is-selected',i === selected));
+    Array.from(controls.children).forEach((button,i) => button.setAttribute('aria-pressed',String(i === selected)));
+  }
+  function render() {
+    const settings = config[metric];
+    const grid = document.getElementById('chart-grid');
+    const annotations = document.getElementById('chart-annotations');
+    const focusIndex = Array.from(controls.children).indexOf(document.activeElement);
+    const width = Math.max(240,chartWrap.getBoundingClientRect().width);
+    const height = chart.getBoundingClientRect().height;
+    const left = 43;
+    const right = width-20;
+    const top = 32;
+    const bottom = height-12;
+    const step = (right-left)/(days.length-1);
+    const x = index => left+index*step;
+    const y = value => bottom-value/settings.max*(bottom-top);
+    renderedWidth = width;
+    chart.setAttribute('viewBox','0 0 '+width+' '+height);
+    chartWrap.style.setProperty('--chart-color',settings.color);
+    chartWrap.style.setProperty('--chart-wash',settings.wash);
+    controls.setAttribute('aria-label','Choose a day; values show '+metric);
+    grid.replaceChildren(); points.replaceChildren(); annotations.replaceChildren(); controls.replaceChildren();
+    days.forEach((day,index) => {
+      grid.append(make('line',{x1:x(index),x2:x(index),y1:top,y2:bottom,class:'day-grid'}));
+    });
+    settings.ticks.forEach(tick => {
+      grid.append(make('line',{x1:left,x2:right,y1:y(tick),y2:y(tick),class:tick === 0 ? 'baseline' : 'tick-line'}));
+      grid.append(make('text',{x:left-9,y:y(tick)+4,'text-anchor':'end'},formatValue(tick)));
+    });
+    annotations.append(make('text',{x:left,y:12,class:'axis-title'},settings.label));
+    if(metric === 'conversion') {
+      grid.append(make('line',{x1:left,x2:right,y1:y(weeklyConversion),y2:y(weeklyConversion),class:'reference-line'}));
+      annotations.append(make('text',{x:left+6,y:y(weeklyConversion)-8,class:'reference-label'},'Week '+formatValue(weeklyConversion)));
+    }
+    const line = days.map((day,index) => (index ? 'L' : 'M')+x(index)+' '+y(valueFor(day))).join(' ');
+    const lineElement = document.getElementById('chart-line');
+    lineElement.setAttribute('d',line);
+    lineElement.setAttribute('stroke',settings.color);
+    const area = document.getElementById('chart-area');
+    area.setAttribute('d',line+' L'+right+' '+bottom+' L'+left+' '+bottom+' Z');
+    area.setAttribute('fill',settings.fill);
+    area.setAttribute('fill-opacity','.13');
+    days.forEach((day,index) => {
+      const px = x(index);
+      const py = y(valueFor(day));
+      const hitWidth = Math.min(48,step);
+      const group = make('g',{class:'data-point','aria-hidden':'true'});
+      group.append(make('rect',{x:px-hitWidth/2,y:py-24,width:hitWidth,height:48,class:'hit'}));
+      group.append(make('circle',{cx:px,cy:py,r:9,class:'ring'}));
+      group.append(make('path',{d:'M'+px+' '+(py-15)+'v4 M'+px+' '+(py+11)+'v4 M'+(px-15)+' '+py+'h4 M'+(px+11)+' '+py+'h4',class:'crosshair'}));
+      group.append(make('circle',{cx:px,cy:py,r:3.8,fill:'#fffef9',stroke:settings.color,'stroke-width':2.2}));
+      group.addEventListener('mouseenter',() => select(index));
+      group.addEventListener('click',() => select(index));
+      points.append(group);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'day-control';
+      button.style.left = px+'px';
+      button.style.width = Math.min(60,step)+'px';
+      button.setAttribute('aria-label',day.name+': '+formatValue(valueFor(day))+' '+metric);
+      button.setAttribute('aria-pressed',String(index === selected));
+      const dayName = document.createElement('span');
+      dayName.textContent = day.day;
+      const count = document.createElement('strong');
+      count.textContent = formatValue(valueFor(day));
+      button.append(dayName,count);
+      button.addEventListener('focus',() => select(index));
+      button.addEventListener('click',() => select(index));
+      button.addEventListener('keydown',event => {
+        let next;
+        if(event.key === 'ArrowRight') next = (index+1)%days.length;
+        else if(event.key === 'ArrowLeft') next = (index-1+days.length)%days.length;
+        else if(event.key === 'Home') next = 0;
+        else if(event.key === 'End') next = days.length-1;
+        else return;
+        event.preventDefault();
+        controls.children[next].focus();
+      });
+      controls.append(button);
+    });
+    const lowIndex = days.reduce((best,day,index) => valueFor(day) < valueFor(days[best]) ? index : best,0);
+    const highIndex = days.reduce((best,day,index) => valueFor(day) > valueFor(days[best]) ? index : best,0);
+    const low = days[lowIndex];
+    const high = days[highIndex];
+    annotations.append(make('text',{x:x(lowIndex)+12,y:y(valueFor(low))+23,'text-anchor':'start',class:'extreme-label'},'Low '+formatValue(valueFor(low))));
+    annotations.append(make('text',{x:x(highIndex)-12,y:y(valueFor(high))-14,'text-anchor':'end',class:'extreme-label'},'High '+formatValue(valueFor(high))));
+    document.getElementById('chart-title').textContent = 'Daily '+metric+', Week 01';
+    const referenceDescription = metric === 'conversion' ? ' The dashed line marks weekly conversion of '+formatValue(weeklyConversion)+', calculated from weekly totals.' : '';
+    document.getElementById('chart-desc').textContent = 'Daily '+metric+': low '+formatValue(valueFor(low))+' on '+low.name+'; high '+formatValue(valueFor(high))+' on '+high.name+'. All three measures dip on Thursday.'+referenceDescription+' Choose a day below for visits, signups and conversion. Exact values are also in Daily figures.';
+    const start = valueFor(days[0]);
+    const end = valueFor(days[days.length-1]);
+    const change = metric === 'conversion' ? end-start : (end/start-1)*100;
+    document.getElementById('trend-value').textContent = (change >= 0 ? '+' : '')+change.toFixed(1)+(metric === 'conversion' ? '' : '%');
+    document.getElementById('trend-unit').textContent = metric === 'conversion' ? 'percentage points' : metric;
+    select(selected);
+    if(focusIndex >= 0) controls.children[focusIndex].focus({preventScroll:true});
+  }
+  document.querySelectorAll('[data-metric]').forEach(button => button.addEventListener('click',() => {
+    metric = button.dataset.metric;
+    document.querySelectorAll('[data-metric]').forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+    render();
+  }));
+  render();
+  if('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      const width = Math.max(240,chartWrap.getBoundingClientRect().width);
+      const height = chart.getBoundingClientRect().height;
+      if(Math.abs(width-renderedWidth)>.5 || Math.abs(height-chart.viewBox.baseVal.height)>.5) render();
+    }).observe(chart);
+  } else {
+    window.addEventListener('resize',render);
+  }
+})();
+</script>
+</body>
+</html>

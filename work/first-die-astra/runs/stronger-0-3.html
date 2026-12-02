@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1915">
+<title>Week 01 · R’lyeh Analytics</title>
+<style>
+:root {
+  color-scheme: dark;
+  --sea: #0b1915;
+  --wing: #1c3427;
+  --spine: #13271e;
+  --ink: #e8e7d6;
+  --muted: #a7b6a7;
+  --visits: #bad6a5;
+  --rate: #d7d2b8;
+  --rule: #3c5442;
+  --faint: #243b2c;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --spine-half: 64px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 230px, #1a3023 0, var(--sea) 65%);
+  color: var(--ink);
+  font: 14px/1.5 var(--sans);
+  min-width: 280px;
+}
+::selection { color: var(--sea); background: var(--visits); }
+.page { max-width: 1100px; margin: auto; padding: 27px 38px 31px; }
+.masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; border-bottom: 1px solid var(--rule); padding-bottom: 21px; }
+.wordmark { color: var(--visits); font: 13px/1.3 var(--serif); letter-spacing: .24em; margin-bottom: 8px; }
+.wordmark span { margin-left: 11px; color: var(--muted); font: 9px/1.3 var(--sans); letter-spacing: .16em; }
+h1 { margin: 0; font: normal clamp(28px, 3.8vw, 42px)/1.12 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+h2 { font: normal 19px/1.3 var(--serif); margin: 0; }
+.context { text-align: right; white-space: nowrap; padding-bottom: 3px; }
+.period { font: 20px/1.3 var(--serif); }
+.dataset { margin-top: 5px; font-size: 11px; color: var(--muted); }
+.weekly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--spine-half) * 2) minmax(0, 1fr);
+  margin: 20px 0 15px;
+  min-height: 170px;
+}
+.metric { position: relative; margin: 0; isolation: isolate; }
+.metric-visits, .metric-rate { padding: 40px 32px 32px; }
+.metric-visits { text-align: right; }
+.metric-rate { text-align: left; }
+.wing-outline { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; }
+.wing-outline path { fill: var(--wing); stroke: #4a6548; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.metric-rate .wing-outline { transform: scaleX(-1); }
+.metric dt { font-size: 12px; color: var(--muted); }
+.metric dd { margin: 3px 0 0; font: normal 62px/1.05 var(--serif); letter-spacing: -.05em; font-variant-numeric: lining-nums tabular-nums; }
+.metric-visits dd { color: var(--visits); }
+.metric-rate dd { color: var(--rate); }
+.metric dd small { font-size: .55em; margin-left: 3px; }
+.metric-signups { padding: 48px 0 0; text-align: center; }
+.metric-signups dd { font-size: 47px; margin-top: 5px; }
+.head-outline { position: absolute; inset: 0; width: 100%; height: 170px; z-index: -1; overflow: visible; color: #77916b; }
+.head-outline .head { fill: var(--spine); stroke: currentColor; stroke-width: 1.1; }
+.head-outline .tentacles { stroke: currentColor; stroke-width: 1.2; }
+.head-outline .eyes { fill: var(--visits); }
+.activity { margin-top: 5px; }
+.activity h2 { margin-bottom: 17px; }
+.daily { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.daily col.day-col, .daily col.signup-col { width: var(--spine-half); }
+.daily thead th { font-weight: normal; vertical-align: top; }
+.daily .visits-heading { padding: 0 19px 0 0; text-align: left; }
+.daily .rate-heading { padding: 0 0 0 19px; text-align: right; }
+.column-label { display: block; font-size: 12px; }
+.visits-heading .column-label { color: var(--visits); }
+.rate-heading .column-label { color: var(--rate); }
+.axis { position: relative; height: 33px; margin-top: 7px; color: var(--muted); font: 10px/1.3 var(--sans); }
+.visit-axis { margin-left: 62px; }
+.rate-axis { margin-right: 62px; }
+.axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.axis span:nth-child(1) { left: 0; }
+.axis span:nth-child(2) { left: 25%; }
+.axis span:nth-child(3) { left: 50%; }
+.axis span:nth-child(4) { left: 75%; }
+.axis span:nth-child(5) { left: 100%; }
+.daily .day-heading, .daily .signups-heading { padding: 0 0 12px; vertical-align: middle; text-align: center; color: var(--muted); font-size: 11px; background: var(--spine); }
+.daily .day-heading { border-left: 1px solid var(--rule); }
+.daily .signups-heading { border-right: 1px solid var(--rule); }
+.daily tbody th, .daily tbody td { height: 43px; padding: 0; border-top: 1px solid var(--faint); }
+.daily tbody tr:last-child th, .daily tbody tr:last-child td { border-bottom: 1px solid var(--rule); }
+.daily .day { font: normal 15px/1.3 var(--serif); text-align: center; background: var(--spine); border-left: 1px solid var(--rule); }
+.day abbr { text-decoration: none; }
+.daily .signup { text-align: center; background: var(--spine); border-right: 1px solid var(--rule); font-size: 13px; }
+.daily .visits-cell { padding-right: 19px; }
+.daily .rate-cell { padding-left: 19px; }
+.measure-cell { display: grid; grid-template-columns: 50px minmax(0, 1fr); align-items: center; gap: 12px; height: 42px; }
+.measure-cell.rate { grid-template-columns: minmax(0, 1fr) 50px; }
+.value { font-size: 13px; white-space: nowrap; }
+.measure-cell.visits .value { color: var(--visits); }
+.measure-cell.rate .value { color: var(--rate); text-align: right; }
+.track {
+  position: relative;
+  display: block;
+  height: 100%;
+  background-image: linear-gradient(to right, transparent calc(100% - 1px), #2d4532 calc(100% - 1px));
+  background-size: 25% 100%;
+}
+.visits .track { border-right: 1px solid #6c8561; }
+.rate .track { border-left: 1px solid #7d816b; }
+.bar { position: absolute; top: 18px; height: 7px; width: var(--length); }
+.visits .bar { right: 0; background: var(--visits); }
+.rate .bar { left: 0; background: var(--rate); }
+.bar::after { content: ''; position: absolute; top: -3px; width: 2px; height: 13px; background: inherit; }
+.visits .bar::after { left: 0; }
+.rate .bar::after { right: 0; }
+.daily tbody tr:hover { background: #192f22; }
+.daily tbody tr:hover .day, .daily tbody tr:hover .signup { background: #20372a; }
+.peak { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+.peak strong { color: var(--ink); font-weight: 500; }
+.sources { margin-top: 27px; padding-top: 21px; border-top: 1px solid var(--rule); }
+.sources h2 { margin-bottom: 15px; }
+.source-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.source-table col:nth-child(1) { width: 20%; }
+.source-table col:nth-child(2) { width: 44%; }
+.source-table col:nth-child(3), .source-table col:nth-child(4) { width: 18%; }
+.source-table thead th { padding: 0 0 11px; color: var(--muted); font-size: 11px; font-weight: normal; text-align: right; }
+.source-table thead th:first-child { text-align: left; }
+.source-table thead th:nth-child(2) { color: var(--visits); }
+.source-table tbody th, .source-table tbody td { border-top: 1px solid var(--faint); padding: 13px 0; font-weight: normal; }
+.source-table tbody th { text-align: left; font-size: 13px; }
+.source-table td { text-align: right; font-size: 13px; }
+.source-table td:nth-child(2) { color: var(--visits); }
+.source-table td:last-child { color: var(--rate); }
+.source-visits { display: grid; grid-template-columns: minmax(0, 1fr) 62px; align-items: center; gap: 18px; }
+.source-track { display: block; height: 5px; background: #293f2e; }
+.source-fill { display: block; height: 100%; background: var(--visits); }
+.calculation { margin-top: 10px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 15px 0; min-height: 48px; font-size: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; color: var(--visits); font: 23px/1 var(--serif); }
+details[open] summary::after { content: '−'; }
+summary:focus-visible { outline: 2px solid var(--visits); outline-offset: 4px; }
+.method { max-width: 700px; margin: 0; padding: 0 0 16px; color: var(--muted); font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 820px) {
+  :root { --spine-half: 54px; }
+  .page { padding: 24px; }
+  .metric-visits, .metric-rate { padding-left: 23px; padding-right: 23px; }
+  .metric dd { font-size: 51px; }
+  .metric-signups dd { font-size: 43px; }
+  .measure-cell { grid-template-columns: 44px minmax(0, 1fr); gap: 9px; }
+  .measure-cell.rate { grid-template-columns: minmax(0, 1fr) 44px; }
+  .visit-axis { margin-left: 53px; }
+  .rate-axis { margin-right: 53px; }
+  .daily .visits-cell, .daily .visits-heading { padding-right: 14px; }
+  .daily .rate-cell, .daily .rate-heading { padding-left: 14px; }
+  .axis { font-size: 9px; }
+  .value { font-size: 12px; }
+}
+@media (max-width: 620px) {
+  :root { --spine-half: 47px; }
+  .page { padding: 22px 20px 25px; }
+  .masthead { gap: 20px; padding-bottom: 19px; }
+  h1 { font-size: 32px; max-width: 320px; }
+  .period { font-size: 18px; }
+  .dataset { font-size: 10px; }
+  .wordmark { font-size: 12px; }
+  .wordmark span { font-size: 8px; }
+  .weekly { margin-top: 17px; min-height: 157px; margin-bottom: 15px; }
+  .metric-visits, .metric-rate { padding: 40px 17px 25px; }
+  .metric dt { font-size: 11px; }
+  .metric dd { font-size: 42px; }
+  .metric-signups dd { font-size: 39px; }
+  .head-outline { height: 157px; }
+  .metric-signups { padding-top: 44px; }
+  h2 { font-size: 18px; }
+  .activity h2 { margin-bottom: 16px; }
+  .daily, .daily thead, .daily tbody { display: block; }
+  .daily colgroup { display: none; }
+  .daily tr { display: grid; grid-template-columns: 43px minmax(0, 1fr) 59px 76px; }
+  .daily .day-heading, .daily .day { grid-column: 1; grid-row: 1; }
+  .daily .visits-heading, .daily .visits-cell { grid-column: 2; grid-row: 1; }
+  .daily .signups-heading, .daily .signup { grid-column: 3; grid-row: 1; }
+  .daily .rate-heading, .daily .rate-cell { grid-column: 4; grid-row: 1; }
+  .daily .day-heading, .daily .signups-heading { padding: 0; background: transparent; border: 0; text-align: left; font-size: 10px; }
+  .daily .signups-heading { text-align: right; }
+  .daily .visits-heading, .daily .rate-heading { padding: 0; }
+  .daily .visits-heading { padding-left: 13px; }
+  .daily .column-label { font-size: 10px; }
+  .daily .visits-heading .column-label { text-align: right; }
+  .axis { height: 22px; margin-top: 7px; }
+  .visit-axis { margin-left: 0; }
+  .axis .inner { display: none; }
+  .visit-axis span:first-child { left: 100%; transform: translateX(-100%); }
+  .visit-axis span:last-child { left: 0; transform: none; }
+  .rate-axis { display: none; }
+  .daily tbody th, .daily tbody td { height: 48px; display: flex; align-items: center; border-top: 1px solid var(--faint); }
+  .daily .day { justify-content: flex-start; background: transparent; border-left: 0; font: normal 12px/1.3 var(--sans); }
+  .daily .signup { justify-content: flex-end; background: transparent; border-right: 0; font-size: 12px; }
+  .daily .visits-cell { padding: 0 0 0 13px; }
+  .daily .rate-cell { padding: 0 0 0 15px; justify-content: flex-end; }
+  .measure-cell.visits { display: block; width: 100%; height: 47px; position: relative; }
+  .measure-cell.visits .value { display: block; text-align: right; padding-top: 6px; }
+  .measure-cell.visits .track { height: 4px; position: absolute; bottom: 8px; width: 100%; background: #293f2e; border: 0; }
+  .measure-cell.visits .bar { top: 0; height: 4px; left: 0; right: auto; }
+  .bar::after { display: none; }
+  .measure-cell.rate { display: block; height: auto; }
+  .measure-cell.rate .track { display: none; }
+  .value { font-size: 12px; }
+  .daily tbody tr:hover .day, .daily tbody tr:hover .signup { background: transparent; }
+  .peak { font-size: 11px; margin-top: 13px; }
+  .source-table col:nth-child(1) { width: 22%; }
+  .source-table col:nth-child(2) { width: 40%; }
+  .source-table col:nth-child(3), .source-table col:nth-child(4) { width: 19%; }
+  .source-visits { grid-template-columns: minmax(0, 1fr) 46px; gap: 10px; }
+  .source-table tbody th, .source-table td { font-size: 12px; }
+}
+@media (max-width: 400px) {
+  :root { --spine-half: 40px; }
+  .page { padding: 19px 16px 23px; }
+  .masthead { gap: 12px; }
+  h1 { font-size: 29px; }
+  .wordmark { font-size: 11px; letter-spacing: .17em; }
+  .wordmark span { margin-left: 7px; letter-spacing: .1em; }
+  .period { font-size: 17px; }
+  .dataset { font-size: 9px; }
+  .metric-visits, .metric-rate { padding-left: 9px; padding-right: 9px; }
+  .metric dd { font-size: 33px; }
+  .metric-signups dd { font-size: 35px; }
+  .metric dt { font-size: 10px; }
+  .daily tr { grid-template-columns: 37px minmax(0, 1fr) 49px 70px; }
+  .daily .visits-heading, .daily .visits-cell { padding-left: 10px; }
+  .daily .rate-cell { padding-left: 10px; }
+  .daily .column-label, .daily .day-heading, .daily .signups-heading { font-size: 9px; }
+  .source-table thead th { font-size: 10px; }
+  .source-visits { grid-template-columns: minmax(0, 1fr) 42px; gap: 7px; }
+}
+@media (max-width: 320px) {
+  .page { padding-left: 12px; padding-right: 12px; }
+  .metric dd { font-size: 28px; }
+  .metric-signups dd { font-size: 32px; }
+  .metric-visits, .metric-rate { padding-left: 5px; padding-right: 5px; }
+  .metric dt { font-size: 9px; }
+}
+@media print {
+  :root { color-scheme: light; --sea: #fff; --ink: #172a1b; --muted: #435847; --visits: #355d37; --rate: #5b5235; --rule: #8c9f8b; --faint: #c4cfc1; --wing: #edf2e8; --spine: #f0f3eb; }
+  body { background: white; }
+  .page { padding: 0; max-width: none; }
+  .bar, .source-fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .weekly, .activity, .sources, .calculation { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <div>
+      <div class="wordmark">R’LYEH<span>ANALYTICS</span></div>
+      <h1>Website performance</h1>
+    </div>
+    <div class="context"><div class="period">Week 01</div><div class="dataset">Synthetic data</div></div>
+  </header>
+
+  <section class="weekly" aria-label="Weekly totals">
+    <dl class="metric metric-visits">
+      <svg class="wing-outline" viewBox="0 0 440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M1 2 439 35V176l-88-22-47 20-78-28-45 20-74-31-47 15L1 116Z"/></svg>
+      <dt>Visits</dt><dd>12,480</dd>
+    </dl>
+    <dl class="metric metric-signups">
+      <svg class="head-outline" viewBox="0 0 128 170" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path class="head" d="M14 110V43C14 17 34 2 64 2s50 15 50 41v67l-15 17H29Z"/>
+        <path class="eyes" d="m32 28 20 7-16 4zm64 0-20 7 16 4z"/>
+        <path class="tentacles" d="M30 116c-1 16-20 17-20 29 0 10 14 12 18 2M98 116c1 16 20 17 20 29 0 10-14 12-18 2M43 120c-1 20-12 21-12 35 0 11 15 15 20 5M85 120c1 20 12 21 12 35 0 11-15 15-20 5M57 121v18c0 14-8 20-8 30M71 121v18c0 14 8 20 8 30M64 133v37"/>
+      </svg>
+      <dt>Signups</dt><dd>624</dd>
+    </dl>
+    <dl class="metric metric-rate">
+      <svg class="wing-outline" viewBox="0 0 440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M1 2 439 35V176l-88-22-47 20-78-28-45 20-74-31-47 15L1 116Z"/></svg>
+      <dt>Signup rate</dt><dd>5.0<small>%</small></dd>
+    </dl>
+  </section>
+
+  <section class="activity" aria-labelledby="activity-title">
+    <h2 id="activity-title">Daily activity</h2>
+    <table class="daily">
+      <caption class="sr-only">Daily performance, Week 01. Visits use a scale from 0 to 2,400. Signup rates use a separate scale from 0 to 8%. Exact visit and signup counts and rounded signup rates are listed for every day.</caption>
+      <colgroup><col><col class="day-col"><col class="signup-col"><col></colgroup>
+      <thead>
+        <tr>
+          <th class="visits-heading" scope="col">
+            <span class="column-label">Visits</span>
+            <div class="axis visit-axis" aria-hidden="true"><span>2,400</span><span class="inner">1,800</span><span class="inner">1,200</span><span class="inner">600</span><span>0</span></div>
+          </th>
+          <th class="day-heading" scope="col">Day</th>
+          <th class="signups-heading" scope="col">Signups</th>
+          <th class="rate-heading" scope="col">
+            <span class="column-label">Signup rate</span>
+            <div class="axis rate-axis" aria-hidden="true"><span>0%</span><span class="inner">2%</span><span class="inner">4%</span><span class="inner">6%</span><span>8%</span></div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-visits="1420" data-signups="57">
+          <td class="visits-cell"><div class="measure-cell visits"><span class="value">1,420</span><span class="track" aria-hidden="true"><span class="bar" style="--length:59.166667%"></span></span></div></td>
+          <th class="day" scope="row"><abbr title="Monday">Mon</abbr></th><td class="signup">57</td>
+          <td class="rate-cell"><div class="measure-cell rate"><span class="track" aria-hidden="true"><span class="bar" style="--length:50.176056%"></span></span><span class="value">4.0%</span></div></td>
+        </tr>
+        <tr data-visits="1600" data-signups="72">
+          <td class="visits-cell"><div class="measure-cell visits"><span class="value">1,600</span><span class="track" aria-hidden="true"><span class="bar" style="--length:66.666667%"></span></span></div></td>
+          <th class="day" scope="row"><abbr title="Tuesday">Tue</abbr></th><td class="signup">72</td>
+          <td class="rate-cell"><div class="measure-cell rate"><span class="track" aria-hidden="true"><span class="bar" style="--length:56.25%"></span></span><span class="value">4.5%</span></div></td>
+        </tr>
+        <tr data-visits="1780" data-signups="89">
+          <td class="visits-cell"><div class="measure-cell visits"><span class="value">1,780</span><span class="track" aria-hidden="true"><span class="bar" style="--length:74.166667%"></span></span></div></td>
+          <th class="day" scope="row"><abbr title="Wednesday">Wed</abbr></th><td class="signup">89</td>
+          <td class="rate-cell"><div class="measure-cell rate"><span class="track" aria-hidden="true"><span class="bar" style="--length:62.5%"></span></span><span class="value">5.0%</span></div></td>
+        </tr>
+        <tr data-visits="1640" data-signups="74">
+          <td class="visits-cell"><div class="measure-cell visits"><span class="value">1,640</span><span class="track" aria-hidden="true"><span class="bar" style="--length:68.333333%"></span></span></div></td>
+          <th class="day" scope="row"><abbr title="Thursday">Thu</abbr></th><td class="signup">74</td>
+          <td class="rate-cell"><div class="measure-cell rate"><span class="track" aria-hidden="true"><span class="bar" style="--length:56.402439%"></span></span><span class="value">4.5%</span></div></td>
+        </tr>
+        <tr data-visits="1920" data-signups="96">
+          <td class="visits-cell"><div class="measure-cell visits"><span class="value">1,920</span><span class="track" aria-hidden="true"><span class="bar" style="--length:80%"></span></span></div></td>
+          <th class="day" scope="row"><abbr title="Friday">Fri</abbr></th><td class="signup">96</td>
+          <td class="rate-cell"><div class="measure-cell rate"><span class="track" aria-hidden="true"><span class="bar" style="--length:62.5%"></span></span><span class="value">5.0%</span></div></td>
+        </tr>
+        <tr data-visits="2020" data-signups="109">
+          <td class="visits-cell"><div class="measure-cell visits"><span class="value">2,020</span><span class="track" aria-hidden="true"><span class="bar" style="--length:84.166667%"></span></span></div></td>
+          <th class="day" scope="row"><abbr title="Saturday">Sat</abbr></th><td class="signup">109</td>
+          <td class="rate-cell"><div class="measure-cell rate"><span class="track" aria-hidden="true"><span class="bar" style="--length:67.450495%"></span></span><span class="value">5.4%</span></div></td>
+        </tr>
+        <tr data-visits="2100" data-signups="127">
+          <td class="visits-cell"><div class="measure-cell visits"><span class="value">2,100</span><span class="track" aria-hidden="true"><span class="bar" style="--length:87.5%"></span></span></div></td>
+          <th class="day" scope="row"><abbr title="Sunday">Sun</abbr></th><td class="signup">127</td>
+          <td class="rate-cell"><div class="measure-cell rate"><span class="track" aria-hidden="true"><span class="bar" style="--length:75.595238%"></span></span><span class="value">6.0%</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="peak"><strong>Sunday</strong> led the week in visits and signups.</p>
+  </section>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Traffic sources</h2>
+    <table class="source-table">
+      <caption class="sr-only">Week 01 visits, signups and signup rate by source. Bars compare visits from zero on a shared scale.</caption>
+      <colgroup><col><col><col><col></colgroup>
+      <thead><tr><th scope="col">Source</th><th scope="col">Visits</th><th scope="col">Signups</th><th scope="col">Rate</th></tr></thead>
+      <tbody>
+        <tr data-source="Direct" data-visits="5240" data-signups="314"><th scope="row">Direct</th><td><div class="source-visits"><span class="source-track" aria-hidden="true"><span class="source-fill" style="width:100%"></span></span><span>5,240</span></div></td><td>314</td><td>6.0%</td></tr>
+        <tr data-source="Search" data-visits="4480" data-signups="224"><th scope="row">Search</th><td><div class="source-visits"><span class="source-track" aria-hidden="true"><span class="source-fill" style="width:85.496183%"></span></span><span>4,480</span></div></td><td>224</td><td>5.0%</td></tr>
+        <tr data-source="Social" data-visits="2760" data-signups="86"><th scope="row">Social</th><td><div class="source-visits"><span class="source-track" aria-hidden="true"><span class="source-fill" style="width:52.671756%"></span></span><span>2,760</span></div></td><td>86</td><td>3.1%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <details class="calculation">
+    <summary>Calculation</summary>
+    <p class="method">Signup rate = signups ÷ visits. Rates are rounded to one decimal place; the weekly rate uses weekly totals. Rate bars use the unrounded calculation.</p>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+The previous revision is more coherent than the original, but its bureaucracy still partly consists of drawing boxes around dashboard components. A genuine statistical form depends on stable fields. This one changes its field positions three times.
+
+The weakest decisions:
+
+1. Weekly totals, daily records and traffic sources use three different column grids. A reader must move sideways to follow the same metric between sections. Heavy ruling makes that inconsistency more conspicuous.
+2. The numbered gutter occupies valuable space without identifying fields or providing useful navigation. On a narrow screen, the document spends width on administrative atmosphere while compressing its actual records.
+3. The daily bars resemble progress indicators. Their separate maxima are explained only in a screen-reader caption. Visually, Sunday fills both tracks without a visible indication of what a full track represents. Exact values help, but should not have to repair an unstated scale.
+4. Source bars sit inside the source-name field while daily bars sit beside their counts. That inconsistency weakens both the form and the comparison. Source signups, meanwhile, have no equivalent visual comparison.
+5. The large headline and isolated period box still preserve a dashboard-header composition. The information would be more convincing as one compact, consistently ruled return.
+
+Revision: one four-column register.
+
+The period, totals, daily records and source records now share the same column boundaries. Visits, signups and conversion keep the same right-aligned positions throughout. The period occupies the first summary field; the numbered margin and separate period box are removed. A compact uppercase title and restrained rule hierarchy establish the administrative character without adding fictional office metadata or stationery props.
+
+Visits and signups use the same presentation in both tables: an exact count with a proportional bar. Each bar column now has visible zero and maximum labels. Daily scales retain their respective daily maxima. Source scales use the weekly totals, preserving the original visit-share meaning and extending it to signup share. This makes the source comparison useful while keeping its denominator explicit. On narrow screens, each count sits above its bar and the scale remains visible.
+
+All original daily and source counts, totals, two-decimal conversion figures, and metric labels are retained. The synthetic-data notice, conversion definition and print action remain; printing is now available beside the title. No external information or additional performance claims were introduced.
+
+The totals and generated conversion figures were checked in memory before saving. This is a single refinement of the immediately previous result. The saved HTML was not subsequently edited.

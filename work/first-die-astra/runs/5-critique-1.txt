@@ -1,0 +1,25 @@
+Single refinement of 5-1.html
+
+Originality
+
+The first page is a competent dark analytics template wearing a jellyfish pin. Remove the small logo and the cyan glow and almost nothing identifies deep-sea bioluminescence. Rounded cards, a tinted area chart and oversized totals are familiar dashboard furniture. The ingredient supplies a palette, but scarcely a visual language.
+
+Adding more sea creatures or floating particles would make that weakness louder without improving the report. The justified development is in the information itself: fine luminous connections, sharply defined light points, faint downward filaments and restrained membrane-like edges. These can make the daily series feel bioluminescent while preserving its exact geometry. The light should distinguish data and selection, not become another layer to decipher.
+
+Clarity
+
+The color system contradicts itself. Cyan means Visits in the totals and chart, then Direct in the source bars, then a conversion rate. Violet means Signups and later Social. The reader cannot safely carry a color meaning from one section to another. Reserve cyan for visits, violet for signups and pale neutral text for conversion. Put source bars in the Visits column so their measure is explicit; give all three the same color and scale.
+
+The separate brand masthead spends a full horizontal band on an invented product name. Combine the useful identity mark, report title, week and synthetic-data status into one header. Preserve the three immediately readable totals.
+
+The source takeaway inflates a narrow lead through presentation: a large repeated 314 followed by “more signups than Search and Social combined.” That is true, but the comparison is 314 against 310. Show the comparator and remove the oversized duplicate number. Preserve the finding that Direct led visits and conversion.
+
+The fixed 700-unit SVG makes its 12-unit labels and 42-unit hit areas shrink with the whole chart on phones. Its daily table also styles row headings like small column headings. Recalculate the chart's coordinate width for its actual container, use native day buttons with a fixed text size and 44-pixel height, and give table row headings the same alignment and spacing as their data. Preserve keyboard navigation, touch selection, the selected day's complete figures and the expandable table.
+
+The original chart has no plotted content until JavaScript runs. Include the default visits plot in the HTML and reveal interactive controls only after initialization. The report should still show the weekly trend and complete tables without scripting.
+
+Preserved decisions
+
+Keep the purpose, supplied data, totals, two metric views, zero-based axes, straight line segments, exact source counts, conversion rates, responsive stacking and concise method note. Do not invent a previous period, causal explanation or target. Keep the highest-day finding. Avoid animation and ornamental particles.
+
+This is one source-based critique and one refinement. No external sources, other experiments, rendered inspection or subsequent refinement pass were used.
