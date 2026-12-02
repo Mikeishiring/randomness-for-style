@@ -105,7 +105,7 @@ const storyBeats=[
 ];
 function storyFor(value){
  const steps=shownSteps();
- if(value>1&&steps[value-1].html===steps[value-2].html)return ['No change this pass.','The same prompt ran again; the model kept the last result.'];
+ if(value>1&&sameReport(steps[value-1],steps[value-2]))return ['No change this pass.','The same prompt ran again; the model kept the last result.'];
  if(firstDieRun())return value===1?['Now add randomness.','Same prompt, plus one ingredient.']:[storyBeats[value][0],storyBeats[value][1].replace('both ingredients','the ingredient')];
  return storyBeats[value];
 }
@@ -303,7 +303,7 @@ function promptLineState(){
  // On the plain page the sentence is already there, with its two gaps: each die fills one.
  if(introMode)return {pending:true};
  const pushes=passes?stage-1:0;
- return {a:INGREDIENTS_A[a],b:secondWaits?null:INGREDIENTS_B[b],held:secondWaits&&!firstDieItem()?INGREDIENTS_B[b]:null,changed:lastEvent?.kind==='swap'||lastEvent?.kind==='choose'?lastEvent.index:null,pushes,same:pushes>0&&shownSteps()[stage-1].html===shownSteps()[stage-2].html,ask:pushes>0?pushAsk():'',fresh:lastEvent?.kind==='pair'?0:lastEvent?.kind==='second'?1:null};
+ return {a:INGREDIENTS_A[a],b:secondWaits?null:INGREDIENTS_B[b],held:secondWaits&&!firstDieItem()?INGREDIENTS_B[b]:null,changed:lastEvent?.kind==='swap'||lastEvent?.kind==='choose'?lastEvent.index:null,pushes,same:pushes>0&&sameReport(shownSteps()[stage-1],shownSteps()[stage-2]),ask:pushes>0?pushAsk():'',fresh:lastEvent?.kind==='pair'?0:lastEvent?.kind==='second'?1:null};
 }
 let promptLineKey='';
 function renderPromptLine(){
@@ -509,10 +509,14 @@ function holdReportHeight(container,previous,frame){
  container.style.minHeight=height;clearTimeout(heldHeights.get(container));heldHeights.set(container,setTimeout(()=>releaseReportHeight(container),1500));
 }
 function releaseReportHeight(container){if(!heldHeights.has(container))return;clearTimeout(heldHeights.get(container));heldHeights.delete(container);container.style.minHeight='';}
+// A pair's report may not have arrived yet (report-store.js); the frame fills in once it has, and the
+// page it replaces stays until then, as it does while any new report loads.
+function withReport(item,use){if(typeof item.html==='string'||typeof reportWaiters==='undefined')use(item.html);else reportWaiters.push(()=>use(item.html));}
+function sameReport(x,y){return typeof x?.html==='string'&&x.html===y?.html;}
 function addReport(container,item,label){
  const section=document.createElement('section');section.className='frame-section';
  if(label){const title=document.createElement('h3');title.textContent=label;section.append(title);}
- const frame=document.createElement('iframe');frame.title=label||selected.label;frame.className='report-frame';frame.setAttribute('sandbox','allow-scripts');frame.addEventListener('load',()=>frame.dataset.loaded='true');frame.srcdoc=item.html+REPORT_SCROLL_BRIDGE;
+ const frame=document.createElement('iframe');frame.title=label||selected.label;frame.className='report-frame';frame.setAttribute('sandbox','allow-scripts');frame.addEventListener('load',()=>frame.dataset.loaded='true');withReport(item,html=>{frame.srcdoc=html+REPORT_SCROLL_BRIDGE;});
  section.append(frame);container.append(section);reportFrameWidths?.observe(frame);
  return section;
 }
@@ -690,6 +694,9 @@ function renderRail(){
  updateActionText($('#next-label'),label,animate);updateActionText($('#next-cue'),cue,animate);
  showStory();syncRailMarker(animate);paintedStep=value;
 }
+function renderCritique(current=introMode?plainItem():selected.steps[stage-1]){$('#current-critique').textContent=current.critique||'';$('#critique').hidden=!current.critique;}
+// A pass's critique travels with its report; once they arrive, the one on screen is filled in.
+if(typeof reportWaiters!=='undefined')reportWaiters.push(()=>renderCritique());
 function renderResult(){
  quietBeforeAfterHint();stopBeforeAfterTween();releaseBeforeSection();
  const container=$('#report-view');container.classList.toggle('comparing',comparing);
@@ -722,7 +729,7 @@ function renderResult(){
  showPrompt($('#current-prompt'),current.prompt,!introMode&&stage===1?lone?current.ingredient:`Combine ${INGREDIENTS_A[a]} and ${INGREDIENTS_B[b]} into a distinct visual identity.`:'');
  $('#prompt-title').textContent=introMode?'Prompt, no ingredients':stage===1?'One-shot prompt':'Refinement prompt';
  $('#copy-prompt').textContent=stage===1?'Copy with data':'Copy prompt';
- $('#current-critique').textContent=current.critique||'';$('#critique').hidden=!current.critique;
+ renderCritique(current);
  $('#copy-status').textContent='';$('#share-status').textContent='';
  $('#refinement-prompt').textContent=currentExperiment().refinementPrompt;
 }
@@ -780,7 +787,7 @@ function syncMatrix(){
  matrixCells.forEach((cell,id)=>{
   cell.hidden=Number(id.split('-')[0])!==a;if(cell.hidden)return;
   const run=currentExperiment().runs.find(run=>run.id===id),item=run.steps[(passes?stage:shownStage(run))-1],frame=cell.querySelector('iframe');
-  if(frame.dataset.file!==item.file){frame.srcdoc=item.html;frame.dataset.file=item.file;}
+  if(frame.dataset.file!==item.file){frame.dataset.file=item.file;withReport(item,html=>{if(frame.dataset.file===item.file)frame.srcdoc=html;});}
  });
 }
 function render(sync=true){
@@ -893,7 +900,7 @@ function renderKeep(){
   for(const version of keepVersions()){
    const button=document.createElement('button'),thumb=document.createElement('span'),frame=document.createElement('iframe'),name=document.createElement('span');
    button.type='button';button.className='keep-version';button.dataset.stage=String(version.stage);
-   thumb.className='keep-thumb';frame.title=version.label;frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.loading='lazy';frame.srcdoc=version.item.html;
+   thumb.className='keep-thumb';frame.title=version.label;frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.loading='lazy';withReport(version.item,html=>{frame.srcdoc=html;});
    name.className='keep-name';name.textContent=version.label;
    thumb.append(frame);button.append(thumb,name);list.append(button);thumbnailObserver.observe?.(thumb);
    button.addEventListener('click',()=>chooseKept(version.stage));
@@ -1017,4 +1024,4 @@ function changePlainAttempt(delta){const next=plainStage+delta;if(currentBaselin
 $('#plain-attempt-prev').addEventListener('click',()=>changePlainAttempt(-1));
 $('#plain-attempt-next').addEventListener('click',()=>changePlainAttempt(1));
 $('#plain-copy').addEventListener('click',()=>copyText(currentBaseline().steps[plainStage-1].fullPrompt,$('#plain-prompt'),$('#plain-copy-status')));
-initDice3D();if(typeof initDiceSound==='function')initDiceSound();buildMatrix();render();selectView(view);warmReports();
+initDice3D();if(typeof initDiceSound==='function')initDiceSound();buildMatrix();render();selectView(view);delete document.documentElement.dataset.boot;warmReports();
