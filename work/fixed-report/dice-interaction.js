@@ -1,6 +1,6 @@
 const dieInteractions=new Map();
 const diceFinePointer=matchMedia('(hover: hover) and (pointer: fine)');
-const dieTick=(index,kind,level)=>{if(typeof playDieTick==='function')playDieTick(index,kind,level);};
+const dieTick=(index,kind,level,face)=>{if(typeof playDieTick==='function')playDieTick(index,kind,level,face);};
 function resetDieInteraction(index){dieInteractions.get(index)?.();}
 function bindDieInteraction(button,index){
  let pointer=null,dragging=false,suppressPointerClick=false,charge=0,chargeFrame=0,releasedCharge=0;
@@ -16,6 +16,7 @@ function bindDieInteraction(button,index){
   charge=chargeAt(now);style('--charge',charge.toFixed(3));
   if(charge>0){
    if(!button.dataset.charging)button.dataset.charging='true';
+   if(charge>=1&&!pointer.charged){pointer.charged=true;dieTick(index,'charged',1);}
    // The rattle quickens as the hold grows, like a die shaken in a closed hand.
    if(now>=pointer.nextRattle){dieTick(index,'rattle',.35+.65*charge);pointer.nextRattle=now+150-80*charge;}
   }
@@ -48,10 +49,10 @@ function bindDieInteraction(button,index){
   if(typeof primeDiceAudio==='function')primeDiceAudio();
   // A press does not take hold of the die: one still in the air keeps moving until the click re-throws it
   // from where it is, or a drag picks it up.
-  suppressPointerClick=false;releasedCharge=0;pointer={id:event.pointerId,x:event.clientX,y:event.clientY,from:null,down:now,nextRattle:0,samples:[{x:event.clientX,y:event.clientY,t:now}]};
+  suppressPointerClick=false;releasedCharge=0;pointer={id:event.pointerId,x:event.clientX,y:event.clientY,from:null,down:now,nextRattle:0,charged:false,samples:[{x:event.clientX,y:event.clientY,t:now}]};
   button.setPointerCapture(event.pointerId);button.dataset.pressed='true';
   // A die still in the air is re-thrown by the click, not wound up.
-  if(!dieStates[index].running&&typeof requestAnimationFrame==='function')chargeFrame=requestAnimationFrame(windUp);
+  if(!dieStates[index].running){dieTick(index,'press');if(typeof requestAnimationFrame==='function')chargeFrame=requestAnimationFrame(windUp);}
  });
  button.addEventListener('pointermove',event=>{
   if(pointer){
@@ -63,7 +64,7 @@ function bindDieInteraction(button,index){
    if(dragging){
     event.preventDefault();const face=moveDieGrab(index,pointer.from,dx,dy);
     // Each new face that comes up clicks into place under the finger.
-    if(face!==pointer.face){pointer.face=face;dieTick(index,'face');}
+    if(face!==pointer.face){pointer.face=face;dieTick(index,'face',1,face);}
    }
    return;
   }
@@ -77,7 +78,7 @@ function bindDieInteraction(button,index){
    if(Math.abs(vx)>1.4&&now>batted.until&&grip?.animate){
     batted.until=now+520;const kick=Math.sign(vx)*Math.min(16,6+Math.abs(vx)*3);
     grip.animate([{rotate:'0deg'},{rotate:kick+'deg',offset:.22},{rotate:(-kick*.45)+'deg',offset:.5},{rotate:(kick*.18)+'deg',offset:.74},{rotate:'0deg'}],{duration:520,easing:'cubic-bezier(.3,.7,.4,1)'});
-    dieTick(index,'lift');
+    dieTick(index,'bat',Math.min(1,Math.abs(vx)/3.2));
    }}
   // Measured around the cube itself, so the lean is strongest right beside it.
   const cube=button.querySelector('.cube')?.getBoundingClientRect?.()||button.getBoundingClientRect(),reach=(cube.width||1)*1.1;
@@ -106,7 +107,8 @@ function bindDieInteraction(button,index){
     // Let go without turning a new face up, nothing was chosen, so it is still a roll: a click that slipped
     // and a swipe too gentle to be a flick are both thrown at the page, like a click.
     if(typeof dieShowsFace==='function'&&dieShowsFace(index,face))roll(index);
-    else{dieTick(index,'set');if(typeof dropDie==='function')dropDie(index,face,release);else chooseDieFace(index,face);}
+    else if(typeof dropDie==='function')dropDie(index,face,release);
+    else{dieTick(index,'set');chooseDieFace(index,face);}
    }
   }else if(!inside)suppressPointerClick=true;
  });

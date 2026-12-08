@@ -261,7 +261,7 @@ function dieTravel(plan,{from=[0,0],velocity=null,reach=null,strike=null,wall=nu
  const times=plan.kind==='physics'?plan.frames.map(frame=>frame.t):Array.from({length:67},(_,n)=>n/66),duration=plan.duration;
  const touching=times.map(t=>(sampleDiePlan(plan,t).air??0)<1.5),contacts=plan.contacts||[];
  const run=(v,limits,block)=>{
-  let x=from[0],y=from[1],vx=v[0],vy=v[1],next=0,struck=null;const path=[{t:0,x,y}];
+  let x=from[0],y=from[1],vx=v[0],vy=v[1],next=0,struck=null;const path=[{t:0,x,y}],walls=[];
   for(let n=1;n<times.length;n++){
    const dt=(times[n]-times[n-1])*duration/1000;
    while(next<contacts.length&&contacts[next]<=times[n]){vx*=DIE_TRAVEL.keep;vy*=DIE_TRAVEL.keep;next++;}
@@ -277,12 +277,14 @@ function dieTravel(plan,{from=[0,0],velocity=null,reach=null,strike=null,wall=nu
     if(side&&!struck)struck={ms:times[n]*duration,x,y,side};
    }
    if(limits){
-    if(x<limits[0]){x=limits[0];vx=Math.abs(vx)*DIE_TRAVEL.bounce;}else if(x>limits[2]){x=limits[2];vx=-Math.abs(vx)*DIE_TRAVEL.bounce;}
-    if(y<limits[1]){y=limits[1];vy=Math.abs(vy)*DIE_TRAVEL.bounce;}else if(y>limits[3]){y=limits[3];vy=-Math.abs(vy)*DIE_TRAVEL.bounce;}
+    let hitSpeed=0;
+    if(x<limits[0]){hitSpeed=Math.max(hitSpeed,Math.abs(vx));x=limits[0];vx=Math.abs(vx)*DIE_TRAVEL.bounce;}else if(x>limits[2]){hitSpeed=Math.max(hitSpeed,Math.abs(vx));x=limits[2];vx=-Math.abs(vx)*DIE_TRAVEL.bounce;}
+    if(y<limits[1]){hitSpeed=Math.max(hitSpeed,Math.abs(vy));y=limits[1];vy=Math.abs(vy)*DIE_TRAVEL.bounce;}else if(y>limits[3]){hitSpeed=Math.max(hitSpeed,Math.abs(vy));y=limits[3];vy=-Math.abs(vy)*DIE_TRAVEL.bounce;}
+    if(hitSpeed>120&&(!walls.length||times[n]*duration-walls.at(-1).ms>60))walls.push({ms:times[n]*duration,x,y,strength:Math.min(1,hitSpeed/1400)});
    }
    path.push({t:times[n]*duration,x,y});
   }
-  return {path,struck};
+  return {path,struck,walls};
  };
  if(strike&&contacts.length){
   const k=contacts[0]*DIE_TRAVEL.strike,home=k+(1-k)*.8,pin=(n,lo,hi)=>bounds?Math.min(hi,Math.max(lo,n)):n;
@@ -297,7 +299,7 @@ function dieTravel(plan,{from=[0,0],velocity=null,reach=null,strike=null,wall=nu
  // From the hand: the way the hand went, and as far as the hand asked for.
  let v=velocity||[0,0];
  if(reach!=null){const speed=Math.hypot(v[0],v[1]),unit=run([1,0],null,null).path.at(-1).x-from[0];v=speed>1e-6&&unit>1e-6?[v[0]/speed*reach/unit,v[1]/speed*reach/unit]:[0,0];}
- const {path,struck}=run(v,bounds,wall),rest=path.at(-1),far=Math.hypot(rest.x,rest.y);
+ const {path,struck,walls}=run(v,bounds,wall),rest=path.at(-1),far=Math.hypot(rest.x,rest.y);
  // Home again: where it stopped a pointer comes for it, picks it up, carries it to its tray and lets go.
  let total=duration,hand=null;
  if(far>4){
@@ -306,7 +308,7 @@ function dieTravel(plan,{from=[0,0],velocity=null,reach=null,strike=null,wall=nu
   total=grab+carry+DIE_TRAVEL.leave;path.push({t:total,x:0,y:0});
   hand={start:duration+DIE_TRAVEL.pause,grab,drop:grab+carry};
  }
- return {path,duration:total,rest:[rest.x,rest.y],restAt:duration,strike:struck,hand};
+ return {path,duration:total,rest:[rest.x,rest.y],restAt:duration,strike:struck,hand,walls};
 }
 function sampleDieTravel(travel,ms){
  const path=travel.path;
