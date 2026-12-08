@@ -85,8 +85,38 @@ const stampStart=nodes.length;vm.runInContext('playRefineStamp()',context);await
 const pass=nodes.slice(stampStart).find(n=>n.kind==='filter');assert.ok(pass.frequency.events.at(-1).value<pass.frequency.events[0].value,'the print pass descends');
 assert.ok(nodes.slice(stampStart).some(n=>n.kind==='tone'&&n.frequency.events[0].value<=130),'the print lands with a press');
 assert.ok(nodes.some(n=>n.kind==='room'),'hits share a small room');
+// Travel-driven page strikes and immediate launch at t=0 work when plan.knock is null.
+const strikeStart=nodes.length;
+vm.runInContext('Math.random=()=>.9;playDiceClatter(0,{contacts:[.5,.75],duration:1000,turns:2,knock:null},100,{strikeMs:210,wound:.8})',context);
+await settle();
+const strikeNodes=nodes.slice(strikeStart);
+assert.ok(strikeNodes.some(n=>n.kind==='noise'&&Math.abs(n.started-10)<1e-8),'a throw answers immediately on launch');
+const travelKnock=strikeNodes.find(n=>n.kind==='tone'&&n.frequency.events[0].value>=200&&n.frequency.events[0].value<=225);
+assert.ok(travelKnock&&Math.abs(travelKnock.started-10.21)<1e-8,'a travel strike lands its board knock at strikeMs');
+// Physics telemetry shapes flat vs corner, coaster vs bare desk, dynamic stereo pan, wall ricochets, and animation clock lock.
+const physStart=nodes.length;
+vm.runInContext(`Math.random=()=>.1;playDiceClatter(0,{kind:'physics',contacts:[.35,.7],levels:[1,.35],duration:1000,turns:2,knock:null},100,{
+ launchPan:-.42,homePan:-.42,
+ contacts:[{flat:.95,air:.9,onTray:true,pan:-.36},{flat:.15,air:.4,onTray:false,pan:.28}],
+ walls:[{ms:520,strength:.8,pan:.56}],
+ clock:{ready:Promise.resolve(),currentTime:0}
+})`,context);
+await settle();await settle();
+const physNodes=nodes.slice(physStart),physClicks=physNodes.filter(n=>n.kind==='noise'&&n.target?.type==='highpass'&&n.target.frequency.value>2000&&n.target.frequency.value<4600);
+assert.equal(physClicks.filter(n=>n.started>10.35&&n.started<10.7).length,0,'flat physics landing adds no fake mid-air rattles');
+assert.equal(physClicks.length,3,'sharp corner landing adds one tight edge-tip slap, no mid-air chatter');
+assert.ok(physClicks[2].started-physClicks[1].started>=.013&&physClicks[2].started-physClicks[1].started<=.024,'edge-tip slap stays within the 14-22 ms corner settle window');
+assert.ok(physClicks[1].target.frequency.value>physClicks[0].target.frequency.value,'sharp corner on bare desk clicks brighter than flat face on felt coaster');
+const physPans=physClicks.map(n=>n.target.target.target.pan.value);
+assert.ok(physPans[0]<0&&physPans[1]>0,'stereo pan follows the die across the table');
+assert.ok(physNodes.some(n=>n.kind==='noise'&&n.target?.type==='highpass'&&n.target.frequency.value===4650&&Math.abs(n.started-10.52)<1e-8),'viewport wall ricochet clicks at the wall hit');
+// Tactile micro-sounds and discovery chimes.
+const microStart=nodes.length;
+vm.runInContext('playDieTick(0,"press");playDieTick(1,"bat",.7);playDieTick(0,"charged",1);playDieTick(0,"detent",.6);playDieTick(0,"face",1,4);playDieArrive(1,200);playPairChime("new",120);playPairChime("row")',context);
+await settle();
+assert.ok(nodes.length>microStart+20,'press, bat, full charge, slider detent, face pitch, second-die arrival and pair chimes all render voices');
 cancelDieSoundSafe();
 function cancelDieSoundSafe(){vm.runInContext('[0,1,2].forEach(cancelDieSound)',context);}
 
 const muted=vm.createContext({window:{AudioContext},document:{querySelector:()=>button},localStorage:{getItem:()=> 'off'}});vm.runInContext(source+'\ninitDiceSound();',muted);assert.equal(button.attrs['aria-pressed'],'false');
-console.log('PASS: no autoplay; per-die materials; landings on their contacts, fading, first with weight; varied rattles; page knock at the strike; drag ticks; travelling paper swish; rising first-roll chime; descending refine print; shared room; contact vibrations; mute and cancellation stop sound and vibration; hidden-page guard; stored mute. Audio graph doubles, not a listening test.');
+console.log('PASS: no autoplay; immediate launch; per-die materials; landings on their contacts, fading, first with weight; varied rattles; travel and plan page knocks at the strike; press, bat, charge, detent and pitched drag ticks; second-die arrival; travelling paper swish; warm first-roll and discovery chimes; descending refine print; damped studio room; contact vibrations; mute and cancellation stop sound and vibration; hidden-page guard; stored mute. Audio graph doubles, not a listening test.');

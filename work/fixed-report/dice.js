@@ -327,6 +327,26 @@ function prepareThrows(i){
  };
  preparing[i]=requestIdleCallback(step,{timeout:2000});
 }
+// Map a die's horizontal position in its arena to stereo pan so every knock, bounce and fetch tracks where it is.
+function dieScreenPan(i,gx,arena){
+ const bounds=arena?.bounds;
+ if(!bounds||bounds[2]-bounds[0]<40)return (i?1:-1)*.34;
+ return Math.max(-.68,Math.min(.68,((gx-bounds[0])/(bounds[2]-bounds[0])*2-1)*.56));
+}
+// Physical contact telemetry for sound: exact flatness (corner vs flat face), drop air height, felt-coaster vs bare desk, and stereo pan.
+function dieSoundDetails(i,plan,journey,arena,width,thrown,clock){
+ const from=plan.from?.g||[0,0],contacts=plan.contacts.map((contact,n)=>{
+  const ms=contact*plan.duration,pose=sampleDiePlan(plan,contact),M=quatMatrix(pose.q);
+  const flat=dieClamp((Math.max(Math.abs(M[3]),Math.abs(M[4]),Math.abs(M[5]))-.57735)/(1-.57735));
+  const prev=n?plan.contacts[n-1]:0;let peakAir=0;
+  for(let s=1;s<=6;s++)peakAir=Math.max(peakAir,sampleDiePlan(plan,prev+(contact-prev)*s/7).air||0);
+  const g=journey?sampleDieTravel(journey,ms):from,onTray=Math.hypot(g[0],g[1])<width*.7;
+  return {flat,air:dieClamp(peakAir/(width*.45)),onTray,pan:dieScreenPan(i,g[0],arena)};
+ });
+ const strike=journey?.strike?{ms:journey.strike.ms,pan:dieScreenPan(i,journey.strike.x,arena)}:null;
+ const walls=(journey?.walls||[]).map(hit=>({ms:hit.ms,strength:hit.strength,pan:dieScreenPan(i,hit.x,arena)}));
+ return {strikeMs:strike?.ms??null,strikePan:strike?.pan??null,launchPan:dieScreenPan(i,from[0],arena),homePan:dieScreenPan(i,0,arena),restPan:journey?.rest?dieScreenPan(i,journey.rest[0],arena):null,wound:thrown?.wound??0,drop:!!thrown?.drop,hand:journey?.hand??null,contacts,walls,clock:clock??null};
+}
 // impact: the page change this throw causes (from reportImpactFor); it lands when the die reaches the page.
 function tumbleDice(indices,values,complete,gesture=null,impact=null){
  // Snapshot the current pose before cancelling: a second throw continues in flight.
@@ -355,7 +375,7 @@ function tumbleDice(indices,values,complete,gesture=null,impact=null){
   const start=from[i].g||[0,0],block=dieBlock(arena,width);
   const journey=!arena?null:hand?dieTravel(plan,{from:start,velocity:hand,reach:dieReach(start,hand,block,!!thrown.flick),wall:block,bounds:arena.bounds}):dieTravel(plan,{from:start,strike:aim,bounds:arena.bounds});
   animateDiePlan(i,plan,values[i],journey);
-  if(typeof playDiceClatter==='function')playDiceClatter(i,plan,performance.now());
+  if(typeof playDiceClatter==='function')playDiceClatter(i,plan,performance.now(),dieSoundDetails(i,plan,journey,arena,width,thrown,dieStates[i].running?.clock));
   // The page reacts where and when the die first lands on it; thrown clear of the page, when it first lands.
   const spot=dieImpactSpot(i,plan,journey,arena),knock=!!spot.point;
   const hit={side:spot.side,knock,die:i,strength:dieClamp(thrown?.strength||0),x:spot.point?.[0]??0,y:spot.point?.[1]??0,point:spot.edge?null:spot.point};

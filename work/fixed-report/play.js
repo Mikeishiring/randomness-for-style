@@ -137,6 +137,7 @@ function syncSecondDieEntrance(landing){
  $('#prompt-line').style?.setProperty?.('--held-delay',Math.round(secondDieWait+320)+'ms');
  if(view==='dice'&&secondWaits){
   moveDice(true,[1],secondDieWait);
+  if(typeof playDieArrive==='function')playDieArrive(1,secondDieWait+474);
   const chip=$('#die-call');
   if(chip&&!chip.hidden&&chip.dataset.for==='1'&&chip.animate&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    dieCallAnimation?.cancel();
@@ -312,45 +313,46 @@ function renderPromptLine(){
  promptLineKey=key;togglePromptLine(false);row.dataset.empty=String(!state);row.dataset.pending=String(!!state?.pending);row.dataset.half=String(!!state&&!state.pending&&state.b===null);
  if(!state){line.replaceChildren();return;}
  const part=(tag,content,className,flag)=>{const node=document.createElement(tag);node.textContent=content;if(className)node.className=className;if(flag)node.dataset[flag]='true';return node;};
- const gap=()=>{const node=part('span','','prompt-gap');node.setAttribute('aria-hidden','true');return node;};
+ const gap=(fill)=>{const node=part('span','','prompt-gap',fill?'fill':'');node.dataset.die='1';node.setAttribute('aria-hidden','true');return node;};
  // The line is a recipe: the same data, plus what each die added, each ingredient a token in its die's colour
  // with the picture from the face that came up.
  const plus=()=>part('span',' + ','prompt-plus');
+ const promptHint=()=>{const hint=part('span','1 sentence added to the prompt ','prompt-hint');const arrow=part('span','↗');arrow.setAttribute('aria-hidden','true');hint.append(arrow);return hint;};
  const pushLine=state=>{const push=part('span','','prompt-push');push.append(part('span','Then asked, '+PUSH_TIMES[state.pushes]+': ','prompt-line-label'),part('span',state.ask.replace(/[.!?]$/,'')+'…'));if(state.same)push.append(part('em',' This pass changed nothing.'));return push;};
  const token=(index,value,name,tag,className,fill)=>{const node=part(tag,name,className,fill?'fill':'');node.dataset.die=String(index);if(node.insertAdjacentHTML&&typeof diePicture==='function')node.insertAdjacentHTML('afterbegin',diePicture(index,value));return node;};
  if(state.pending){
   // Each sentence of the lead stays whole, so a narrow screen breaks between them.
   const lead=part('span','','prompt-lead');lead.append(...PROMPT_LEAD.flatMap((sentence,n)=>n?[' ',part('span',sentence,'prompt-phrase')]:[part('span',sentence,'prompt-phrase')]));
-  line.replaceChildren(lead,gap(),plus(),gap());
+  line.replaceChildren(lead);
   line.setAttribute('aria-label',PROMPT_LEAD.join(' ')+' Add randomness: throw the die.');
   return;
  }
  // One die thrown: its ingredient is in. The second gap stays open and names the face the waiting die shows,
  // because the saved page on screen was made with it. A word a throw brings drops in; nothing is underlined.
  if(state.b===null&&state.held===null){
-  const parts=[part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),gap()];
-  if(state.pushes>0)parts.push(pushLine(state));
+  const parts=[part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),gap(state.fresh===0)];
+  parts.push(state.pushes>0?pushLine(state):promptHint());
   line.replaceChildren(...parts);
-  line.setAttribute('aria-label','Same data, redesigned with '+state.a+'.'+(state.pushes>0?' Then asked, '+PUSH_TIMES[state.pushes]+': '+state.ask+(state.same?' This pass changed nothing.':''):'')+' Throw the second die to add another ingredient.');
+  line.setAttribute('aria-label','Same data, redesigned with '+state.a+'.'+(state.pushes>0?' Then asked, '+PUSH_TIMES[state.pushes]+': '+state.ask+(state.same?' This pass changed nothing.':''):' One sentence added to the prompt.')+' Throw the second die to add another ingredient, or show the whole prompt.');
   return;
  }
  if(state.b===null){
-  line.replaceChildren(part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),token(1,b,state.held,'span','prompt-gap prompt-held',state.fresh===0));
-  line.setAttribute('aria-label','Same data, redesigned with '+state.a+' and, until the second die is thrown, the face it shows: '+state.held+'.');
+  line.replaceChildren(part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),token(1,b,state.held,'span','prompt-gap prompt-held',state.fresh===0),promptHint());
+  line.setAttribute('aria-label','Same data, redesigned with '+state.a+' and, until the second die is thrown, the face it shows: '+state.held+'. Show the whole prompt.');
   return;
  }
  const parts=[part('span','Same data'),plus(),token(0,a,state.a,'b','',state.changed===0||state.fresh===0),plus(),token(1,b,state.b,'b','',state.changed===1||state.fresh!==null)];
  // After a push, a second line says what was asked: the same sentence each time, so only the count changes.
- if(state.pushes>0)parts.push(pushLine(state));
+ parts.push(state.pushes>0?pushLine(state):promptHint());
  line.replaceChildren(...parts);
- line.setAttribute('aria-label','Same data, redesigned with '+state.a+' and '+state.b+'.'+(state.pushes>0?' Then asked, '+PUSH_TIMES[state.pushes]+': '+state.ask+(state.same?' This pass changed nothing.':''):'')+' Show the whole prompt.');
+ line.setAttribute('aria-label','Same data, redesigned with '+state.a+' and '+state.b+'.'+(state.pushes>0?' Then asked, '+PUSH_TIMES[state.pushes]+': '+state.ask+(state.same?' This pass changed nothing.':''):' One sentence added to the prompt.')+' Show the whole prompt.');
 }
 function togglePromptLine(open){
  const line=$('#prompt-line'),panel=$('#prompt-full'),show=open??panel.hidden;
- if(show&&$('#prompt-row').dataset.empty!=='true'&&$('#prompt-row').dataset.pending!=='true'&&$('#prompt-row').dataset.half!=='true'){
-  const first=selected.steps[0];panel.replaceChildren();
-  const body=document.createElement('span');body.className='pointer-prompt-text';showPrompt(body,first.prompt,ingredientLine(INGREDIENTS_A[a],INGREDIENTS_B[b]));panel.append(body);
-  if(stage>1){const then=document.createElement('span');then.className='pointer-prompt-text';showPrompt(then,'\n\nThen, '+PUSH_TIMES[stage-1]+':\n'+selected.steps[stage-1].prompt);panel.append(then);}
+ if(show&&$('#prompt-row').dataset.empty!=='true'&&$('#prompt-row').dataset.pending!=='true'){
+  const steps=shownSteps(),first=steps[0],added=firstDieRun()?first.ingredient:ingredientLine(INGREDIENTS_A[a],INGREDIENTS_B[b]);panel.replaceChildren();
+  const body=document.createElement('span');body.className='pointer-prompt-text';showPrompt(body,first.prompt,added);panel.append(body);
+  if(stage>1){const then=document.createElement('span');then.className='pointer-prompt-text';showPrompt(then,'\n\nThen, '+PUSH_TIMES[stage-1]+':\n'+steps[stage-1].prompt);panel.append(then);}
   panel.hidden=false;line.setAttribute('aria-expanded','true');
  }else{panel.hidden=true;line.setAttribute('aria-expanded','false');}
 }
@@ -566,7 +568,7 @@ function paintBeforeAfter(value){
  const box=$('#before-after'),handle=$('#ba-handle'),container=$('#report-view');
  const was=beforeAfter.value;beforeAfter.value=Math.max(0,Math.min(1,value));
  // Pulled by hand, the divider clicks as it passes the middle and as it reaches either edge.
- if(beforeAfter.drag&&typeof playDieTick==='function'){const now=beforeAfter.value;if(now!==was&&(now===0||now===1))playDieTick(0,'set');else if((was<.5)!==(now<.5))playDieTick(0,'face');}
+ if(beforeAfter.drag&&typeof playDieTick==='function'){const now=beforeAfter.value;if(now!==was&&(now===0||now===1))playDieTick(0,'detent',1);else if((was<.5)!==(now<.5))playDieTick(0,'detent',.6);}
  box.style.setProperty('--ba',beforeAfter.value.toFixed(4));
  box.toggleAttribute?.('data-active',beforeAfter.value>0);
  const percent=Math.round(beforeAfter.value*100);
@@ -618,13 +620,13 @@ function renderBeforeAfter(){
  // Once both dice are in, the handle asks to be pulled, now and then, until the visitor has pulled it once.
  box.toggleAttribute?.('data-invite',!!item&&!secondWaits&&!beforeAfter.used);
 }
-// The first time a roll's page lands it is left alone to be looked at. Then the original is wiped in from the
+// Once both dice have been thrown and the page settles, let it sit for a beat, then wipe the original in from the
 // left and away again, once: the same figures in two designs teach the mechanism without a word, and the
-// handle is left at the edge to be pulled. Nothing else arrives until that is over; then the controls do.
-const FIRST_HOLD=2500,FIRST_PEEK=1700;
+// handle is left at the edge to be pulled.
+const FIRST_HOLD=1100,FIRST_PEEK=1700;
 function reportHandoffSettled(container){
  if(container===$('#report-view'))warmReports();
- if(container!==$('#report-view')||!beforeAfter.item||beforeAfter.value||beforeAfter.drag||beforeAfter.hinted||beforeAfter.hinting)return;
+ if(container!==$('#report-view')||secondWaits||!beforeAfter.item||beforeAfter.value||beforeAfter.drag||beforeAfter.hinted||beforeAfter.hinting)return;
  beforeAfter.hinting=true;
  const ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
  tweenBeforeAfter(0,FIRST_PEEK,t=>{
@@ -767,6 +769,7 @@ function celebrateFound(id){
    dot.animate?.([{scale:'1'},{scale:'2.3',backgroundColor:'#c2432a',offset:.4},{scale:'1'}],{duration:520,delay:all?(a+b)*55:(inRow?b:a)*70,iterations:all?2:1,easing:'cubic-bezier(.23,1,.32,1)'});
   }
   if(all)[0,1].forEach(i=>{if(typeof celebrateDie==='function')celebrateDie(i);});
+  else if(typeof playPairChime==='function')playPairChime('row');
   else if(typeof playDieTick==='function'){playDieTick(0,'set');setTimeout(()=>playDieTick(1,'set'),150);}
  },FOUND_CELEBRATE);
 }
@@ -776,7 +779,10 @@ function renderFoundMap(){
   const dot=document.createElement('button');dot.type='button';dot.className='found-dot';dot.dataset.pair=run.id;dot.title=run.label;dot.setAttribute('aria-label',run.label);
   dot.addEventListener('click',event=>{event.stopPropagation?.();selectPair(currentExperiment().runs.find(item=>item.id===run.id));});map.append(dot);
  }
- if(!introMode&&!firstDieItem()&&!found.has(selected.id)){found.add(selected.id);try{if(typeof localStorage!=='undefined')localStorage.setItem('found-pairs',JSON.stringify([...found]));}catch{}celebrateFound(selected.id);}
+ if(!introMode&&!firstDieItem()&&!found.has(selected.id)){
+  found.add(selected.id);try{if(typeof localStorage!=='undefined')localStorage.setItem('found-pairs',JSON.stringify([...found]));}catch{}
+  celebrateFound(selected.id);
+ }
  for(const dot of map.children){dot.dataset.found=String(found.has(dot.dataset.pair));dot.setAttribute('aria-current',String(!introMode&&!firstDieItem()&&dot.dataset.pair===selected.id));}
  map.setAttribute('aria-label',found.size+' of '+EXPERIMENT.runs.length+' combinations found');
 }

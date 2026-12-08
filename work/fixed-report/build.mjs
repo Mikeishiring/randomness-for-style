@@ -33,7 +33,7 @@ constants.FIRST_DIE=Object.fromEntries(Object.entries(constants.FIRST_DIE).map((
 for(const name of ['EXPERIMENT','STRONGER_EXPERIMENT','NEWER_EXPERIMENT'])constants[name]={...constants[name],runs:constants[name].runs.map(run=>({...run,steps:run.steps.map(({html,critique,...step})=>({...step,stored:{html:store(html),critique:store(critique)}}))}))};
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const payload=Object.entries(constants).map(([name,value])=>'const '+name+'='+json(value)+';').join('\n')+'\n'+read('report-store.js');
-const javascript=(payload+'\n'+read('dice-math.js')+'\n'+read('dice.js')+'\n'+read('dice-interaction.js')+'\n'+read('dice-sound.js')+'\n'+read('prompt-peek.js')+'\n'+read('report-handoff.js')+'\n'+read('play.js')+'\n'+read('demo.js')).replace(/<\/script/gi,'<\\/script');
+const javascript=(payload+'\n'+read('dice-math.js')+'\n'+read('dice.js')+'\n'+read('dice-interaction.js')+'\n'+read('dice-sound.js')+'\n'+read('prompt-peek.js')+'\n'+read('report-handoff.js')+'\n'+read('play.js')).replace(/<\/script/gi,'<\\/script');
 const html=read('play.html').replace('/* SHELL_CSS */',read('shell.css')+'\n'+read('play.css')).replace('/* APP_JS */',()=>javascript).replace('/* REPORTS_JS */',()=>('receiveReports('+json(reports)+');').replace(/<\/script/gi,'<\\/script'));
 const output=new URL('../../outputs/',import.meta.url);mkdirSync(output,{recursive:true});
 writeFileSync(new URL('index.html',output),html);
